@@ -68,7 +68,7 @@ function headerHTML() {
   const a = (r, icon) => `<a href="#/${r}" class="${S.route === r ? 'on' : ''}" title="${esc(T('t.' + r))}">${icon}<span>${H('t.' + r)}</span></a>`;
   return `<header class="topbar"><div class="topbar-in">
     <a class="brand" href="index.html"><span class="brand-mark">${I.net}</span><span class="brand-name">${H('t.title')}</span></a>
-    <nav class="topnav">${a('present', I.screen)}${a('share', I.qr)}${a('test', I.print)}${BE.enabled ? a('class', I.users) : ''}<a href="index.html">${I.prev}<span>${H('t.back')}</span></a></nav>
+    <nav class="topnav tc-nav">${a('present', I.screen)}${a('share', I.qr)}${a('test', I.print)}${BE.enabled ? a('class', I.users) : ''}<a href="index.html">${I.prev}<span>${H('t.back')}</span></a></nav>
     <div class="topbar-right">${langSelect(L(), T('nav.language'))}</div>
   </div></header>`;
 }

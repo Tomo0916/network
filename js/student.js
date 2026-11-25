@@ -106,7 +106,7 @@ function render() {
      for the same page and language, e.g. after a class update */
   const keep = new Map();
   app.querySelectorAll('[data-demo-key]').forEach(el => keep.set(el.dataset.demoKey, el));
-  app.innerHTML = headerHTML() + liveBanner() + body + footerHTML();
+  app.innerHTML = headerHTML() + liveBanner() + body + footerHTML() + tabbarHTML();
   const slots = v === 'demos' ? [...app.querySelectorAll('#demo-root')] : v === 'lesson' ? [...app.querySelectorAll('[data-demo]')] : [];
   slots.forEach((el, i) => {
     const id = v === 'demos' ? S.route.id : el.dataset.demo, key = `${location.hash}|${i}|${id}|${L()}`;
@@ -119,22 +119,28 @@ function render() {
   if (v === 'quick') afterQuickRender();
   if (v === 'words') { const s = document.getElementById('search'); if (s && S.query) { s.focus(); s.setSelectionRange(S.query.length, S.query.length); } }
 }
+/* the menu: on wide screens at the top (full names, or short names when the screen is narrower),
+   on phones as a tab bar at the bottom (icon + short name) */
+function navItems() {
+  const due = dueWords(S.progress).length;
+  const items = [['', I.home, 'home'], ['text', I.book, 'text'], ['words', I.list, 'words'],
+    ['practice', I.quiz, 'practice', due ? `<b class="badge">${due}</b>` : ''], ['demos/' + DEMOS[0], I.play, 'demos']];
+  if (S.cls && S.klass && S.klass.task) items.push(['task', I.flag, 'task', taskDone() ? '' : '<b class="badge dot"></b>']);
+  const rv = S.route.view, v = rv === 'lesson' ? 'text' : ['cards', 'quiz', 'sort', 'review'].includes(rv) ? 'practice' : rv;
+  return items.map(([r, icon, k, extra = '']) => ({ r, icon, extra, on: v === (r.split('/')[0] || 'home'), full: k === 'task' ? 'cls.task' : 'nav.' + k, short: 'nav.s.' + k }));
+}
 function headerHTML() {
-  const due = dueWords(S.progress).length, rv = S.route.view;
-  const v = rv === 'lesson' ? 'text' : ['cards', 'quiz', 'sort', 'review'].includes(rv) ? 'practice' : rv;
-  const a = (r, icon, key, extra = '') => `<a href="#/${r}" class="${v === (r.split('/')[0] || 'home') ? 'on' : ''}" title="${esc(T(key))}">${icon}<span>${H(key)}</span>${extra}</a>`;
   return `<header class="topbar"><div class="topbar-in">
     <a class="brand" href="#/"><span class="brand-mark">${I.net}</span><span class="brand-name">${H('app.name')}</span></a>
-    <nav class="topnav">
-      ${a('', I.home, 'nav.home')}${a('text', I.book, 'nav.text')}${a('words', I.list, 'nav.words')}
-      ${a('practice', I.quiz, 'nav.practice', due ? `<b class="badge">${due}</b>` : '')}${a('demos/' + DEMOS[0], I.play, 'nav.demos')}
-      ${S.cls && S.klass && S.klass.task ? a('task', I.flag, 'cls.task', taskDone() ? '' : '<b class="badge dot"></b>') : ''}
-    </nav>
+    <nav class="topnav" aria-label="${esc(T('app.name'))}">${navItems().map(n => `<a href="#/${n.r}" class="${n.on ? 'on' : ''}" ${n.on ? 'aria-current="page"' : ''} title="${esc(T(n.full))}">${n.icon}<span class="nl">${H(n.full)}</span><span class="ns">${H(n.short)}</span>${n.extra}</a>`).join('')}</nav>
     <div class="topbar-right">
       ${langSelect(L(), T('nav.language'))}
       <button class="icon-btn" data-act="settings" aria-label="${esc(T('set.title'))}" title="${esc(T('set.title'))}">${I.gear}</button>
     </div>
   </div></header>`;
+}
+function tabbarHTML() {
+  return `<nav class="tabbar" aria-label="${esc(T('app.name'))}">${navItems().map(n => `<a href="#/${n.r}" class="${n.on ? 'on' : ''}" ${n.on ? 'aria-current="page"' : ''} aria-label="${esc(T(n.full))}"><span class="ti">${n.icon}${n.extra}</span><span class="tl">${H(n.short)}</span></a>`).join('')}</nav>`;
 }
 function footerHTML() {
   return `<footer class="foot"><span>${H(S.cls && BE.enabled ? 'cls.synced' : 'foot.saved')}</span><span><a href="teacher.html">${H('foot.teacher')}</a> · <a href="https://github.com/Tomo0916/network">GitHub</a></span></footer>`;
@@ -170,13 +176,12 @@ function homeHTML() {
           <div class="stat"><b>${pct}</b><span>${H('home.accuracy')}</span></div>
         </div>
         <div class="bar"><i style="width:${ws.length ? Math.round(known / ws.length * 100) : 0}%"></i></div>
-        <div class="glist">${groupsIn(S.settings.range).map(groupTag).join('')}</div>
       </div>
     </section>
     ${classCardHTML()}
     ${textEntryHTML(false)}
     <h2 class="sec-title">${H('home.modes')}</h2>
-    <section class="modes">
+    <section class="modes home-modes">
       ${mode('text', I.book, 'nav.text', 'lsn.homeSub')}
       ${mode('words', I.list, 'nav.words', 'mode.words')}
       ${mode('cards', I.cards, 'nav.cards', 'mode.cards')}
@@ -184,7 +189,8 @@ function homeHTML() {
       ${mode('sort', I.sort, 'nav.sort', 'mode.sort')}
       ${mode('demos/' + DEMOS[0], I.play, 'nav.demos', 'mode.demos')}
     </section>
-    <h2 class="sec-title">${H('home.byGroup')}</h2>
+    <details class="gprog-box" id="gprog" ${gprogOpen() ? 'open' : ''}>
+    <summary><h2 class="sec-title">${H('home.byGroup')}</h2><span class="gprog-sum mono">${known} / ${ws.length}</span></summary>
     <section class="card gprog">${groupsIn(S.settings.range).map(g => {
       const gw = ws.filter(w => w.group === g.id), gk = gw.filter(w => S.progress.known[w.id]).length;
       let o = 0, n = 0; gw.forEach(w => { const st = S.progress.stats[w.id]; if (st) { o += st.ok; n += st.ok + st.ng; } });
@@ -196,10 +202,13 @@ function homeHTML() {
         <a class="btn btn-ghost btn-xs" href="?range=g-${g.id}#/quiz">${I.quiz}${H('nav.quiz')}</a>
       </div>`;
     }).join('')}
-      <p class="muted small">${H('home.byGroupTip')}</p>
-    </section>
+      <p class="muted small gprog-tip">${H('home.byGroupTip')}</p>
+    </section></details>
   </main>`;
 }
+/* 「グループ別の進み具合」: open on wide screens, folded on phones, until the student opens or closes it */
+const gprogOpen = () => { const v = Store.get('netw.ui.gprog', null); return v === null ? matchMedia('(min-width: 900px)').matches : v; };
+document.addEventListener('toggle', e => { if (e.target.id === 'gprog') Store.set('netw.ui.gprog', e.target.open); }, true);
 
 /* ---------- class (joined with a class code from the teacher) ----------
  * The class row says what the assignment is ({range, mode, n, seed}) and whether the
@@ -637,7 +646,7 @@ function quizStartHTML() {
   return `<main class="wrap narrow">${pageHead('quiz.title')}
     <div class="qcount-row"><span>${H('quiz.count')}</span><div class="seg small-seg">${[10, 20, 40].map(radio).join('')}</div>${autoNextBtn()}</div>
     <div class="qmodes">${QUIZ_MODES.map(card).join('')}</div>
-    <p class="muted small">${H('quiz.keys')}</p></main>`;
+    <p class="muted small kbd-hint">${H('quiz.keys')}</p></main>`;
 }
 /* auto-next: after an answer the next question comes by itself (longer wait after a wrong answer, to read the explanation) */
 const AUTO_MS = { ok: 1800, ng: 5000 };
@@ -703,7 +712,7 @@ function quizHTML() {
   if (Q.state === 'done') {
     const n = Q.list.length, pct = Q.score / n, missed = [...new Set(Q.missed)];
     return `<main class="wrap narrow"><section class="card empty">
-      <div class="empty-icon">${pct === 1 ? I.fire : I.check}</div>
+      <div class="empty-icon ${pct < .7 && !task && !review ? 'retry' : ''}">${pct === 1 ? I.fire : pct >= .7 || task || review ? I.check : I.repeat}</div>
       <h1>${H(task ? 'cls.taskFinished' : review ? 'review.finished' : pct === 1 ? 'quiz.perfect' : pct >= .7 ? 'quiz.good' : 'quiz.tryAgain')}</h1>
       <p class="big-score">${Q.score} / ${n}</p>
       ${missed.length ? `<div class="missed"><h2>${H('quiz.missed')}</h2><p class="muted small">${H('quiz.toReview')}</p>
@@ -736,6 +745,8 @@ function quizHTML() {
   </main>`;
 }
 /* a listening question speaks once when it appears */
+/* after answering on a phone: bring the feedback (and the next button) into view */
+const showFeedback = () => { const fb = document.querySelector('main .fb'); if (fb && innerHeight < 900) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
 function afterQuizRender() {
   const Q = S.quiz;
   if (!Q || Q.state !== 'q' || !Q.list.length) return;
@@ -755,6 +766,7 @@ function answer(id) {
   }
   render();
   const nb = document.getElementById('next-btn'); if (nb) nb.focus({ preventScroll: true });
+  showFeedback();
   scheduleAuto();
 }
 
@@ -823,8 +835,9 @@ function textHTML() {
       ${Array.from({ length: c.to - c.from + 1 }, (_, i) => c.from + i).map(n => {
         const ws = lessonWords(n), page = hasPage(n);
         const inner = `<span class="toc-n">${H('range.lesson', { n })}</span><span class="toc-t">${H('lesson.' + n)}</span>`;
-        const tag = page ? (readMap()[n] ? `<span class="tag ok">${I.check}${H('lsn.done')}</span>` : `<span class="tag accent">${I.book}${H('lsn.read')}</span>`) : '';
-        return `<li class="${page ? 'has-page' : ''}">${LESSON_NAV.includes(n) ? `<a href="#/lesson/${n}">${inner}${tag}${ws.length ? `<span class="tag">${I.list}${ws.length}</span>` : ''}</a>` : `<div>${inner}</div>`}</li>`;
+        const tag = page ? (readMap()[n] ? `<span class="tag ok" title="${esc(T('lsn.done'))}">${I.check}<span class="tg-l">${H('lsn.done')}</span></span>` : `<span class="tag accent" title="${esc(T('lsn.read'))}">${I.book}<span class="tg-l">${H('lsn.read')}</span></span>`) : '';
+        const cnt = ws.length ? `<span class="tag cnt" title="${esc(T('lsn.tabWords'))}: ${ws.length}">${I.list}${ws.length}</span>` : '';
+        return `<li class="${page ? 'has-page' : ''}">${LESSON_NAV.includes(n) ? `<a href="#/lesson/${n}">${inner}<span class="toc-tags">${tag}${cnt}</span></a>` : `<div>${inner}</div>`}</li>`;
       }).join('')}</ol></section>`).join('')}
   </main>`;
 }
@@ -868,14 +881,14 @@ function lessonPN(n, tab) {
       ${pv ? `<a class="card lsn-pn-a prev" href="${go(pv)}"><span class="muted small">${I.prev}${H('lsn.prev')}</span><b>${H('range.lesson', { n: pv })} ${H('lesson.' + pv)}</b></a>` : '<span></span>'}
       ${nx ? `<a class="card lsn-pn-a next" href="${go(nx)}"><span class="muted small">${H('lsn.next')}${I.next}</span><b>${H('range.lesson', { n: nx })} ${H('lesson.' + nx)}</b></a>` : '<span></span>'}
     </nav>
-    <nav class="lsn-nav"><a class="btn btn-ghost" href="#/text">${I.list}${H('lsn.toc')}</a><span class="muted small">${H('lsn.keys')}</span></nav></div>`;
+    <nav class="lsn-nav"><a class="btn btn-ghost" href="#/text">${I.list}${H('lsn.toc')}</a><span class="muted small kbd-hint">${H('lsn.keys')}</span></nav></div>`;
 }
 /* 練習: the four ways to practise with the chosen range */
 function practiceHTML() {
   const due = dueWords(S.progress).length;
   const mode = (r, icon, key, sub, extra = '') => `<a class="card mode" href="#/${r}"><span class="mode-icon">${icon}</span><span><b>${H(key)}${extra}</b><span class="muted">${bi(sub)}</span></span>${I.next}</a>`;
-  return `<main class="wrap">${pageHead('nav.practice', bi('practice.sub'))}
-    <section class="modes">
+  return `<main class="wrap narrow">${pageHead('nav.practice', bi('practice.sub'))}
+    <section class="modes modes-2">
       ${mode('cards', I.cards, 'nav.cards', 'mode.cards')}
       ${mode('quiz', I.quiz, 'nav.quiz', 'mode.quiz')}
       ${mode('sort', I.sort, 'nav.sort', 'mode.sort')}
@@ -893,7 +906,7 @@ function lessonHTML() {
     if (b.lead) return `<p class="lsn-lead">${linkTerms(bi(k(b.lead)))}</p>`;
     if (b.h) return `<h2 class="lsn-h">${bi(k(b.h))}</h2>`;
     if (b.p) return `<p class="lsn-p">${linkTerms(bi(k(b.p)))}</p>`;
-    if (b.fig) { fig++; return `<figure class="lsn-fig card">${FIGURES[b.fig](T)}<figcaption><b>${H('lsn.fig', { n: fig })}</b> ${bi(k(b.cap))}</figcaption></figure>`; }
+    if (b.fig) { fig++; return `<figure class="lsn-fig card" data-act="figZoom">${FIGURES[b.fig](T)}<button class="fig-zoom" data-act="figZoom" aria-label="${esc(T('lsn.zoom'))}" title="${esc(T('lsn.zoom'))}">${I.expand}</button><figcaption><b>${H('lsn.fig', { n: fig })}</b> ${bi(k(b.cap))}</figcaption></figure>`; }
     if (b.demo) return `<section class="lsn-demo"><h3 class="lsn-demo-h">${I.play}${H('lsn.try')} — ${H('demo.' + b.demo)}</h3><div data-demo="${b.demo}" data-opts='${esc(JSON.stringify(b.opts || {}))}'><div class="loading"><div class="spinner"></div></div></div></section>`;
     if (b.points) return `<section class="lsn-points"><h2>${I.bulb}${H('lsn.points')}</h2><ol>${Array.from({ length: b.points }, (_, i) => `<li>${linkTerms(bi(k('pt' + (i + 1))))}</li>`).join('')}</ol></section>`;
     return '';
@@ -917,14 +930,39 @@ function textEntryHTML(onToc) {
   const last = Store.get('netw.lastLesson', null), read = readMap();
   const cont = hasPage(last) ? last : PAGE_LIST[0];
   const nRead = PAGE_LIST.filter(n => read[n]).length;
+  const contA = `<a class="tx-cont" href="#/lesson/${cont}"><span class="muted small">${H(hasPage(last) ? 'lsn.continue' : 'lsn.start')}</span><b>${H('range.lesson', { n: cont })} ${H('lesson.' + cont)}</b>${I.next}</a>`;
+  if (onToc) return `<section class="card tx-entry toc-entry">${contA}
+    <div class="tx-prog"><div class="bar"><i style="width:${Math.round(nRead / PAGE_LIST.length * 100)}%"></i></div><span class="muted small">${H('lsn.readN', { n: `${nRead} / ${PAGE_LIST.length}` })}</span></div></section>`;
   const chips = CHAPTERS.map(c => { const ps = LESSON_NAV.filter(n => n >= c.from && n <= c.to); return ps.length ? `<div class="tx-ch"><span class="ch-no">${c.n}</span>
     <span class="tx-chips">${ps.map(n => `<a class="tx-chip ${hasPage(n) ? 'page' : ''} ${read[n] ? 'read' : ''} ${n === last ? 'last' : ''}" href="#/lesson/${n}" title="${esc(T('lesson.' + n))}">${n}</a>`).join('')}</span></div>` : ''; }).join('');
   return `<section class="card tx-entry">
-    <div class="tx-head">${I.book}<div><b>${H(onToc ? 'lsn.title' : 'lsn.homeTitle')}</b><span class="muted small">${bi('lsn.homeSub')} · ${H('lsn.readN', { n: nRead })}</span></div></div>
-    <a class="tx-cont" href="#/lesson/${cont}"><span class="muted small">${H(hasPage(last) ? 'lsn.continue' : 'lsn.start')}</span><b>${H('range.lesson', { n: cont })} ${H('lesson.' + cont)}</b>${I.next}</a>
+    <div class="tx-head">${I.book}<div><b>${H(onToc ? 'lsn.title' : 'lsn.homeTitle')}</b><span class="muted small">${bi('lsn.homeSub')} · ${H('lsn.readN', { n: `${nRead} / ${PAGE_LIST.length}` })}</span></div></div>
+    ${contA}
     <div class="tx-chs">${chips}</div>
   </section>`;
 }
+/* a figure, big, over the page: as big as the screen allows (on the projector too);
+   on a phone bigger than the screen — move it with a finger */
+function figZoom(fig) {
+  const src = fig.querySelector('svg[role=img], .hframe'); if (!src) return;
+  const r = src.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+  let z = Math.min((vw - 48) / r.width, (vh - 170) / r.height);
+  if (vw < 700) z = Math.max(z, 1.7);
+  z = Math.max(1.15, Math.min(z, 3));
+  const cap = fig.querySelector('figcaption');
+  const d = document.createElement('div');
+  d.className = 'fz'; d.id = 'fz'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+  d.innerHTML = `<div class="fz-bar"><p class="fz-cap">${cap ? cap.innerHTML : ''}</p><button class="icon-btn" data-act="fzClose" aria-label="${esc(T('btn.close'))}">${I.x}</button></div>
+    <div class="fz-body"><div class="fz-fig"></div></div>`;
+  const box = d.querySelector('.fz-fig'), c = src.cloneNode(true);
+  if (c.tagName.toLowerCase() === 'svg') { c.style.width = Math.round(r.width * z) + 'px'; c.removeAttribute('aria-hidden'); }
+  else { box.style.width = Math.round(r.width) + 'px'; box.style.zoom = z; }
+  box.appendChild(c);
+  d.addEventListener('click', e => { if (e.target === d || e.target.classList.contains('fz-body')) d.remove(); });
+  document.body.appendChild(d);
+  d.querySelector('[data-act=fzClose]').focus({ preventScroll: true });
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const z = document.getElementById('fz'); if (z) z.remove(); } });
 function termPop(id) {
   const w = WORD_BY_ID[id];
   modal(`<div class="modal-head"><h2 class="term-row">${termHTML(w)}${speakBtn(w)}</h2><button class="icon-btn" data-act="closeModal" aria-label="${esc(T('btn.close'))}">${I.x}</button></div>
@@ -951,6 +989,8 @@ const actions = {
   },
   cardsReset() { words().forEach(w => delete S.progress.known[w.id]); save(); S.cards.i = 0; render(); },
   termPop(el) { termPop(el.dataset.id); },
+  figZoom(el) { figZoom(el.closest('figure')); },
+  fzClose() { const z = document.getElementById('fz'); if (z) z.remove(); },
   toggleKnown(el) { const id = el.dataset.id; if (S.progress.known[id]) delete S.progress.known[id]; else S.progress.known[id] = Date.now(); save(); const on = !!S.progress.known[id]; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); },
   printWords() { window.print(); },
   goLesson(el) { closeModal(); location.hash = '#/lesson/' + el.dataset.n; },
@@ -987,6 +1027,7 @@ const actions = {
     if (ok) R.score++;
     recordAnswer(S.progress, w, ok, false); save(); render();
     const nb = document.getElementById('next-btn'); if (nb) nb.focus({ preventScroll: true });
+    showFeedback();
   },
   sortNext() { const R = S.sort; if (R.i < R.list.length - 1) { R.i++; R.ans = null; } else R.state = 'done'; render(); window.scrollTo(0, 0); },
   resetProgress() {
