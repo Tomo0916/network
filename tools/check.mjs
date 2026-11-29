@@ -12,6 +12,8 @@
  * Errors (✗) must be fixed. Warnings (!) are allowed (e.g. a language not translated yet).
  * ========================================================= */
 import fs from 'fs';
+/* texts that quote a Japanese example inside “…” on purpose (the character あ in lesson 43) */
+const QUOTES_JA = new Set(['ls.43.p2', 'ls.43.cap2', 'fg.dataFormatAlt']);
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 
@@ -113,7 +115,7 @@ for (const l of LANGS) {
     if (k in en && ph(v) !== ph(en[k])) err(`${l}.js "${k}": placeholders {${ph(v)}} ≠ English {${ph(en[k])}}`);
     const plain = v.replace(RUBY, '');
     /* the roadmap may quote what a Japanese Windows shows, in “…” */
-    const own = k.startsWith('rd.') ? plain.replace(/[“«][^”»]*[”»]/g, '') : plain;
+    const own = (k.startsWith('rd.') || QUOTES_JA.has(k)) ? plain.replace(/[“«][^”»]*[”»]/g, '') : plain;
     if (l !== 'ja' && l !== 'easy' && (l === 'zh' ? KANA.test(own) : CJK.test(own))) err(`${l}.js "${k}" contains Japanese: ${v}`);
     if (l !== 'easy' && RUBY.test(v)) err(`${l}.js "${k}" uses furigana markup (only easy.js may)`);
     RUBY.lastIndex = 0;

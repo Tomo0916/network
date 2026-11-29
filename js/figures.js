@@ -973,3 +973,174 @@ Object.assign(FIGURES, {
     </svg>`;
   }
 });
+
+/* ---------- chapter 5 (lessons 36–44) ---------- */
+Object.assign(FIGURES, {
+  /* L36: IP finds the computer, the port number finds the app */
+  l4Role(T) {
+    const apps = [['fg.browser', 443, 1], ['fg.mailApp', 25, 0], ['fg.gameApp', 50000, 0]];
+    return `${svgOpen(470, 210, T('fg.l4RoleAlt'))}
+      <rect class="fzone" x="230" y="20" width="236" height="182" rx="12"/>${txt(348, 40, 'PC  192.168.1.10', 'small mono b')}
+      ${apps.map(([k, p, on], i) => { const y = 56 + i * 48; return `${box(330, y, 126, 38, T(k), on ? 'hl' : '')}${box(256, y + 6, 62, 26, ':' + p, on ? 'mono-ok hl' : 'mono-ok dim')}`; }).join('')}
+      ${arrow(14, 104, 222, 104, 'hot')}${txt(110, 90, 'IP → 192.168.1.10', 'small mono b')}${txt(110, 124, T('fg.toPc'), 'small')}
+      ${arrow(222, 104, 252, 80, 'hot')}${txt(110, 170, T('fg.toApp'), 'small b accent')}
+    </svg>`;
+  },
+  /* L36: TCP and UDP side by side */
+  tcpUdpCmp(T) {
+    const R = [['fg.connS', 'fg.yes', 'fg.no'], ['fg.reliable', '◎', '△'], ['fg.speedS', '○', '◎'], ['fg.useFor', 'Web · ' + T('fg.mailS'), 'DNS · ' + T('fg.videoS')]];
+    const v = s => s.startsWith('fg.') ? T(s) : s;
+    return `${svgOpen(470, 220, T('fg.tcpUdpCmpAlt'))}
+      ${box(150, 8, 150, 34, 'TCP', 'dev')}${box(310, 8, 150, 34, 'UDP', 'dev')}
+      ${R.map(([k, a, b], i) => { const y = 50 + i * 40;
+        return `${txt(138, y + 21, T(k), 'small b', 'end')}<g class="ftable"><rect x="150" y="${y}" width="150" height="34"/></g><g class="ftable"><rect x="310" y="${y}" width="150" height="34"/></g>${txt(225, y + 22, v(a), 'small' + (i === 3 ? '' : ' b'))}${txt(385, y + 22, v(b), 'small accent' + (i === 3 ? '' : ' b'))}`; }).join('')}
+    </svg>`;
+  },
+  /* L37: the three-way handshake */
+  handshake(T) {
+    const m = [['SYN', 1, ''], ['SYN + ACK', 0, 'ok'], ['ACK', 1, '']];
+    return `${svgOpen(470, 236, T('fg.handshakeAlt'))}
+      ${pcIco(70, 28, '')}${box(350, 12, 100, 32, T('fg.server'), 'dev')}
+      ${line(70, 48, 70, 224, 'dash')}${line(400, 48, 400, 224, 'dash')}
+      ${m.map(([k, right, c], i) => { const y = 78 + i * 50;
+        return `${right ? arrow(76, y, 394, y + 20, c) : arrow(394, y, 76, y + 20, c)}${txt(235, y + 4, `${'①②③'[i]} ${k}`, 'small mono b ' + c)}`; }).join('')}
+      ${txt(235, 228, T('fg.connected'), 'small b accent')}
+    </svg>`;
+  },
+  /* L37: data cut into segments with sequence numbers */
+  segmentFig(T) {
+    return `${svgOpen(470, 170, T('fg.segmentFigAlt'))}
+      ${cells(60, 10, 34, [{ w: 350, label: T('fg.data') + '  3000 B', cls: 'c1' }])}
+      ${[0, 1, 2].map(i => arrow(140 + i * 95, 46, 40 + i * 152 + 70, 82)).join('')}
+      ${[0, 1, 2].map(i => cells(10 + i * 152, 86, 40, [{ w: 40, label: 'TCP', cls: 'c2 tiny' }, { w: 100, label: '1000 B', sub: 'seq ' + (1 + i * 1000), cls: 'c1' }])).join('')}
+      ${txt(235, 156, T('fg.segS') + ' × 3', 'small b accent')}
+    </svg>`;
+  },
+  /* L38: waiting for each ACK vs sending a window at once */
+  ackFig(T) {
+    const lane = (x0, items, title) => `${txt(x0 + 100, 16, title, 'small b')}${line(x0 + 20, 28, x0 + 20, 214, 'dash')}${line(x0 + 180, 28, x0 + 180, 214, 'dash')}${items}`;
+    const one = [0, 1, 2].map(i => { const y = 42 + i * 60; return `${arrow(x(0) + 24, y, x(0) + 176, y + 12)}${txt(x(0) + 100, y - 3, 'seq ' + (i + 1), 'tiny mono')}${arrow(x(0) + 176, y + 22, x(0) + 24, y + 34, 'ok')}${txt(x(0) + 28, y + 46, 'ACK', 'tiny mono ok', 'start')}`; }).join('');
+    function x(k) { return k ? 250 : 10; }
+    const win = [0, 1, 2, 3].map(i => `${arrow(x(1) + 24, 40 + i * 14, x(1) + 176, 52 + i * 14)}${txt(x(1) + 204, 50 + i * 14, String(i + 1), 'tiny mono', 'start')}`).join('') + `${arrow(x(1) + 176, 120, x(1) + 24, 136, 'ok')}${txt(x(1) + 100, 152, 'ACK', 'tiny mono ok')}`;
+    return `${svgOpen(470, 224, T('fg.ackFigAlt'))}${lane(10, one, T('fg.oneByOne'))}${lane(250, win, T('fg.windowN', { n: 4 }))}
+      ${txt(350, 196, T('fg.faster'), 'small b accent')}
+    </svg>`;
+  },
+  /* L38: a lost segment is sent again */
+  retransmit(T) {
+    return `${svgOpen(470, 220, T('fg.retransmitAlt'))}
+      ${pcIco(70, 24, '')}${box(350, 8, 100, 32, T('fg.receiver'), 'dev')}
+      ${line(70, 44, 70, 210, 'dash')}${line(400, 44, 400, 210, 'dash')}
+      ${arrow(76, 64, 394, 76)}${txt(235, 60, 'seq 1', 'small mono')}${arrow(394, 90, 76, 102, 'ok')}${txt(235, 112, 'ACK', 'small mono ok')}
+      ${line(76, 124, 230, 132, 'hot')}${txt(240, 138, '×', 'big bad')}${txt(300, 132, T('fg.lost'), 'small b bad', 'start')}
+      ${arrow(76, 172, 394, 184, 'hot')}${txt(235, 168, 'seq 2  ' + T('fg.again'), 'small mono b accent')}
+      ${txt(14, 150, T('fg.noAck'), 'small', 'start')}
+    </svg>`;
+  },
+  /* L39: the port number chooses the service */
+  portFig(T) {
+    const S = [[80, 'HTTP'], [443, 'HTTPS'], [25, 'SMTP'], [53, 'DNS']];
+    return `${svgOpen(470, 220, T('fg.portFigAlt'))}
+      <rect class="fzone" x="200" y="14" width="266" height="200" rx="12"/>${txt(333, 32, T('fg.server') + '  203.0.113.10', 'small mono b')}
+      ${S.map(([p, n], i) => { const y = 44 + i * 42; return `${box(216, y, 72, 32, String(p), (i === 1 ? 'hl ' : '') + 'mono-ok')}${box(300, y, 150, 32, n, i === 1 ? 'hl' : '')}`; }).join('')}
+      ${pcIco(40, 116, 'PC')}${arrow(64, 110, 210, 100, 'hot')}${txt(130, 86, '203.0.113.10 : 443', 'small mono b accent')}
+    </svg>`;
+  },
+  /* L39: the three ranges of port numbers */
+  portRanges(T) {
+    return `${svgOpen(470, 150, T('fg.portRangesAlt'))}
+      <rect class="fcellbg c2" x="10" y="40" width="80" height="40" rx="4"/><rect class="fcellbg c1" x="90" y="40" width="210" height="40" rx="4"/><rect class="fcellbg c3" x="300" y="40" width="160" height="40" rx="4"/>
+      ${txt(50, 65, '0–1023', 'small mono b')}${txt(195, 65, '1024–49151', 'small mono b')}${txt(380, 65, '49152–65535', 'small mono b')}
+      ${txt(50, 104, T('fg.wellKnownS'), 'small b accent')}${txt(195, 104, T('fg.registered'), 'small b')}${txt(380, 104, T('fg.dynamicS'), 'small b')}
+      ${txt(50, 124, 'HTTP 80 · HTTPS 443', 'tiny mono')}${txt(380, 124, T('fg.clientSide'), 'tiny')}
+      ${txt(10, 26, T('fg.portRangeT'), 'small b', 'start')}
+    </svg>`;
+  },
+  /* L40: UDP sends without a handshake and does not resend */
+  udpFlow(T) {
+    return `${svgOpen(470, 210, T('fg.udpFlowAlt'))}
+      ${pcIco(70, 24, '')}${box(350, 8, 100, 32, T('fg.receiver'), 'dev')}
+      ${line(70, 44, 70, 200, 'dash')}${line(400, 44, 400, 200, 'dash')}
+      ${[0, 1, 2, 3].map(i => i === 2 ? `${line(76, 66 + i * 30, 230, 72 + i * 30, 'hot')}${txt(240, 78 + i * 30, '×', 'big bad')}` : arrow(76, 66 + i * 30, 394, 78 + i * 30)).join('')}
+      ${txt(14, 60, T('fg.noHandshake'), 'small b accent', 'start')}${txt(300, 150, T('fg.noResend'), 'small b bad', 'start')}
+      ${txt(235, 196, T('fg.goOn'), 'small b')}
+    </svg>`;
+  },
+  /* L40: the UDP header is small */
+  udpHeader(T) {
+    return `${svgOpen(470, 160, T('fg.udpHeaderAlt'))}
+      ${txt(10, 22, 'UDP  8 B', 'small mono b', 'start')}
+      ${cells(10, 30, 34, [{ w: 100, label: T('fg.srcPortS'), cls: 'c2 tiny' }, { w: 100, label: T('fg.dstPortS'), cls: 'c2 tiny' }, { w: 80, label: T('fg.lenS'), cls: 'c3 tiny' }, { w: 90, label: 'Checksum', cls: 'c3 tiny' }])}
+      ${txt(10, 100, 'TCP  20 B', 'small mono b', 'start')}
+      ${cells(10, 108, 34, [{ w: 100, label: T('fg.srcPortS'), cls: 'c2 tiny' }, { w: 100, label: T('fg.dstPortS'), cls: 'c2 tiny' }, { w: 60, label: 'seq', cls: 'c1 tiny' }, { w: 60, label: 'ack', cls: 'c1 tiny' }, { w: 70, label: 'window', cls: 'c1 tiny' }, { w: 60, label: '…', cls: 'c3 tiny' }])}
+    </svg>`;
+  },
+  /* L41: NAT changes a private address into a global one */
+  natFig(T) {
+    return `${svgOpen(470, 210, T('fg.natFigAlt'))}
+      <rect class="fzone" x="4" y="24" width="190" height="130" rx="12"/>${txt(99, 16, T('fg.privateS'), 'small b')}
+      ${pcIco(50, 100, '')}${txt(50, 138, '192.168.1.10', 'tiny mono b')}
+      ${line(80, 100, 190, 100)}${box(190, 82, 60, 36, 'NAT', 'dev')}${txt(220, 140, '203.0.113.5', 'tiny mono b accent')}
+      ${line(250, 100, 330, 100)}<ellipse class="fzone" cx="400" cy="100" rx="62" ry="40"/>${txt(400, 96, T('fg.internet'), 'small b')}${txt(400, 114, T('fg.globalS'), 'tiny')}
+      ${cells(70, 170, 28, [{ w: 150, label: '192.168.1.10', cls: 'c1 tiny' }, { w: 30, label: '⇔', cls: 'c0 tiny' }, { w: 150, label: '203.0.113.5', cls: 'c2 tiny' }])}
+    </svg>`;
+  },
+  /* L41: the private address ranges */
+  privRanges(T) {
+    const R = [['10.0.0.0/8', '10.0.0.0 – 10.255.255.255', 'fg.bigOrg'], ['172.16.0.0/12', '172.16.0.0 – 172.31.255.255', 'fg.midOrg'], ['192.168.0.0/16', '192.168.0.0 – 192.168.255.255', 'fg.homeS']];
+    return `${svgOpen(470, 160, T('fg.privRangesAlt'))}
+      ${R.map(([a, b, k], i) => { const y = 12 + i * 46; return `${box(10, y, 140, 36, a, 'hl mono-ok')}${txt(162, y + 16, b, 'small mono', 'start')}${txt(162, y + 32, T(k), 'tiny', 'start')}`; }).join('')}
+    </svg>`;
+  },
+  /* L42: NAPT tells the PCs apart by port number */
+  naptFig(T) {
+    const R = [['192.168.1.10 : 50001', '203.0.113.5 : 61001'], ['192.168.1.11 : 50001', '203.0.113.5 : 61002'], ['192.168.1.12 : 50002', '203.0.113.5 : 61003']];
+    return `${svgOpen(470, 200, T('fg.naptFigAlt'))}
+      ${cells(10, 10, 32, [{ w: 215, label: T('fg.insideS'), cls: 'c1' }, { w: 30, label: '', cls: 'c0' }, { w: 215, label: T('fg.outsideS'), cls: 'c2' }])}
+      ${R.map(([a, b], i) => { const y = 48 + i * 38; return `<g class="ftable"><rect x="10" y="${y}" width="450" height="32"/></g>${txt(117, y + 21, a, 'small mono')}${txt(235, y + 21, '→', 'small b')}${txt(352, y + 21, b, 'small mono b accent')}`; }).join('')}
+      ${txt(235, 186, T('fg.oneGlobal'), 'small b')}
+    </svg>`;
+  },
+  /* L42: port forwarding lets the outside reach a server inside */
+  portFwd(T) {
+    return `${svgOpen(470, 180, T('fg.portFwdAlt'))}
+      <ellipse class="fzone" cx="60" cy="90" rx="54" ry="36"/>${txt(60, 94, T('fg.internet'), 'small b')}
+      ${arrow(116, 90, 186, 90, 'hot')}${box(190, 70, 70, 40, 'R', 'dev')}${txt(225, 132, '203.0.113.5:80', 'tiny mono b accent')}
+      <rect class="fzone" x="300" y="20" width="166" height="150" rx="12"/>${arrow(262, 90, 326, 90, 'hot')}
+      ${box(330, 70, 104, 40, 'Web', 'dev')}${txt(382, 132, '192.168.1.20:80', 'tiny mono b')}
+      ${txt(150, 40, T('fg.forward'), 'small b accent')}
+    </svg>`;
+  },
+  /* L43: what the top three layers do */
+  upperLayers(T) {
+    const L = [['L7', 'fg.osi7', 'fg.l7Do', 'HTTP · SMTP · DNS'], ['L6', 'fg.osi6', 'fg.l6Do', 'UTF-8 · JPEG · TLS'], ['L5', 'fg.osi5', 'fg.l5Do', 'login · logout']];
+    return `${svgOpen(470, 170, T('fg.upperLayersAlt'))}
+      ${L.map(([n, k, d, e], i) => { const y = 10 + i * 52; return `${box(10, y, 150, 44, `${n} ${T(k)}`, 'hl')}${txt(176, y + 20, T(d), 'small b', 'start')}${txt(176, y + 38, e, 'tiny mono', 'start')}`; }).join('')}
+    </svg>`;
+  },
+  /* L43: the same thing in different forms */
+  dataFormat(T) {
+    return `${svgOpen(470, 170, T('fg.dataFormatAlt'))}
+      ${box(10, 60, 70, 44, 'あ', 'hl')}${arrow(84, 82, 128, 82)}
+      ${cells(132, 64, 36, [{ w: 60, label: 'E3', cls: 'c1 bit' }, { w: 60, label: '81', cls: 'c1 bit' }, { w: 60, label: '82', cls: 'c1 bit' }])}${txt(222, 118, 'UTF-8', 'small mono b')}
+      ${arrow(316, 82, 352, 82, 'hot')}${box(356, 60, 104, 44, '7f 2a c9 …', 'mono-ok dim')}${txt(408, 118, T('fg.encrypted'), 'small b accent')}
+      ${txt(235, 30, T('fg.formS'), 'small b')}${txt(235, 156, T('fg.sameMeaning'), 'small')}
+    </svg>`;
+  },
+  /* L44: the seven layers at a glance */
+  osiSummary(T) {
+    const R = [['L7–5', T('fg.data'), 'HTTP · DNS', T('fg.server')], ['L4', T('fg.segS'), 'TCP · UDP', '—'], ['L3', T('fg.pktS'), 'IP · ICMP', term('router')], ['L2', T('fg.frame'), term('ethernet'), term('switch')], ['L1', T('fg.bitS'), T('fg.ex1'), term('hub')]];
+    return `${svgOpen(470, 236, T('fg.osiSummaryAlt'))}
+      ${cells(10, 6, 30, [{ w: 60, label: '', cls: 'c0' }, { w: 110, label: T('fg.unitS'), cls: 'c1 tiny' }, { w: 150, label: T('fg.proto'), cls: 'c2 tiny' }, { w: 130, label: T('fg.deviceS'), cls: 'c3 tiny' }])}
+      ${R.map(([l, u, p, d], i) => { const y = 40 + i * 38; return `<g class="ftable"><rect x="10" y="${y}" width="450" height="34"/></g>${txt(40, y + 22, l, 'small mono b')}${txt(125, y + 22, u, 'small')}${txt(245, y + 22, p, 'small')}${txt(395, y + 22, d, 'small')}`; }).join('')}
+    </svg>`;
+  },
+  /* L44: check from the bottom layer up */
+  troubleshoot(T) {
+    const S = [['L1', 'fg.ts1'], ['L2', 'fg.ts2'], ['L3', 'fg.ts3'], ['L4–7', 'fg.ts4']];
+    return `${svgOpen(470, 240, T('fg.troubleshootAlt'))}
+      ${S.map(([l, k], i) => { const y = 192 - i * 50; return `${box(40, y, 70, 38, l, 'hl mono-ok')}${box(124, y, 300, 38, T(k), '')}`; }).join('')}
+      ${arrow(20, 228, 20, 44, 'hot')}${txt(12, 28, '↑ ' + T('fg.startHere'), 'small b accent', 'start')}
+    </svg>`;
+  }
+});

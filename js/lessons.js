@@ -260,6 +260,69 @@ export const LESSON_PAGES = {
     { h: 'h2' }, { p: 'p2' }, { fig: 'tracertFig', cap: 'cap2' },
     { h: 'h3' }, { p: 'p3' },
     { points: 3 }
+  ],
+  36: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'l4Role', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'tcpUdpCmp', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  37: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'handshake', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'segmentFig', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  38: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'ackFig', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'retransmit', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  39: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'portFig', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'portRanges', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  40: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'udpFlow', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'udpHeader', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  41: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'natFig', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'privRanges', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  42: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'naptFig', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'portFwd', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  43: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'upperLayers', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'dataFormat', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  44: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'osiSummary', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'troubleshoot', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
   ]
 };
 export const hasPage = n => !!LESSON_PAGES[n];
