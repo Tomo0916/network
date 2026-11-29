@@ -204,6 +204,62 @@ export const LESSON_PAGES = {
     { h: 'h2' }, { p: 'p2' }, { fig: 'domainTree', cap: 'cap2' },
     { h: 'h3' }, { p: 'p3' }, { fig: 'dnsResolve', cap: 'cap3' },
     { points: 3 }
+  ],
+  28: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'addrRoute', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'hopFig', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' }, { demo: 'route' },
+    { points: 3 }
+  ],
+  29: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'routerSplit', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'routerVsSw', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  30: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'gwFig', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'gwDecide', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  31: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'rtTableFig', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'staticDyn', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' }, { demo: 'route' },
+    { points: 3 }
+  ],
+  32: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'rtExchange', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'asFig', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  33: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'ripHops', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'ripLimit', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  34: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'icmpInIp', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'ttlFig', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  35: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'pingFig', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'tracertFig', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
   ]
 };
 export const hasPage = n => !!LESSON_PAGES[n];

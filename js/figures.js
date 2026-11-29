@@ -794,3 +794,182 @@ Object.assign(FIGURES, {
     </svg>`;
   }
 });
+
+/* ---------- chapter 4 (lessons 28–35) ---------- */
+/* a row of devices along y: PC, routers, server; returns the x of each */
+const chain = (y, xs, labels) => xs.map((x, i) => i === 0 ? pcIco(x, y, labels[i]) : i === xs.length - 1 ? box(x - 30, y - 16, 60, 32, labels[i], 'dev') : box(x - 22, y - 15, 44, 30, labels[i], 'dev')).join('');
+Object.assign(FIGURES, {
+  /* L28: the IP addresses stay, the MAC addresses change at each link */
+  addrRoute(T) {
+    const X = [40, 170, 300, 430];
+    return `${svgOpen(470, 220, T('fg.addrRouteAlt'))}
+      ${X.slice(0, 3).map((x, i) => line(x + 22, 110, X[i + 1] - 30, 110)).join('')}
+      ${chain(110, X, ['PC', 'R1', 'R2', T('fg.server')])}
+      ${arrow(40, 40, 424, 40, 'hot')}${txt(235, 28, T('fg.ipSame'), 'small b accent')}
+      ${txt(235, 62, 'IP: 192.168.1.10 → 203.0.113.10', 'small mono')}
+      ${X.slice(0, 3).map((x, i) => `${arrow(x + 6, 172, X[i + 1] - 8, 172, '')}${txt((x + X[i + 1]) / 2, 196, ['PC→R1', 'R1→R2', 'R2→' + T('fg.server')][i], 'small mono')}`).join('')}
+      ${txt(235, 160, T('fg.macHop'), 'small b ok')}
+    </svg>`;
+  },
+  /* L28: count the routers on the way */
+  hopFig(T) {
+    const X = [36, 140, 235, 330, 434];
+    return `${svgOpen(470, 150, T('fg.hopFigAlt'))}
+      ${X.slice(0, 4).map((x, i) => line(x + 22, 70, X[i + 1] - 26, 70, 'hot')).join('')}
+      ${chain(70, X, ['PC', 'R1', 'R2', 'R3', T('fg.server')])}
+      ${[1, 2, 3].map(i => `<circle class="fdot on" cx="${X[i]}" cy="28" r="12"/>${txt(X[i], 33, String(i), 'small b')}`).join('')}
+      ${txt(235, 136, T('fg.hopsN', { n: 3 }), 'b accent')}
+    </svg>`;
+  },
+  /* L29: a router divides broadcast domains */
+  routerSplit(T) {
+    const side = (x0, n) => `<rect class="fzone" x="${x0}" y="30" width="180" height="170" rx="12"/>${txt(x0 + 90, 22, T('fg.bdN', { n }), 'small b')}
+      ${[x0 + 36, x0 + 90, x0 + 144].map(x => line(x, 150, x0 + 90, 96) + pcIco(x, 160)).join('')}${box(x0 + 64, 80, 52, 30, 'SW', 'dev')}`;
+    return `${svgOpen(470, 236, T('fg.routerSplitAlt'))}
+      ${side(4, 1)}${side(286, 2)}
+      ${line(184, 95, 210, 95)}${line(260, 95, 286, 95)}${box(210, 78, 50, 34, 'R', 'dev')}
+      ${arrow(120, 64, 200, 64, 'hot')}${txt(150, 52, T('fg.bcast'), 'small b accent')}
+      ${txt(235, 140, '×', 'big bad')}${txt(235, 160, T('fg.stopHere'), 'small b bad')}
+    </svg>`;
+  },
+  /* L29: switch and router side by side */
+  routerVsSw(T) {
+    const R = [['fg.looksAt', 'MAC', 'IP'], ['fg.connects', 'fg.oneNet', 'fg.betweenNets'], ['fg.layerS', 'L2', 'L3']];
+    const v = s => s.startsWith('fg.') ? T(s) : s;
+    return `${svgOpen(470, 176, T('fg.routerVsSwAlt'))}
+      ${box(130, 8, 160, 34, term('switch'), 'dev')}${box(300, 8, 160, 34, term('router'), 'dev')}
+      ${R.map(([k, a, b], i) => { const y = 52 + i * 40;
+        return `${txt(118, y + 21, T(k), 'small b', 'end')}<g class="ftable"><rect x="130" y="${y}" width="160" height="34"/></g><g class="ftable"><rect x="300" y="${y}" width="160" height="34"/></g>${txt(210, y + 22, v(a), 'small' + (i !== 1 ? ' mono b' : ''))}${txt(380, y + 22, v(b), 'small accent' + (i !== 1 ? ' mono b' : ' b'))}`; }).join('')}
+    </svg>`;
+  },
+  /* L30: same network directly, other networks through the gateway */
+  gwFig(T) {
+    return `${svgOpen(470, 236, T('fg.gwFigAlt'))}
+      <rect class="fzone" x="4" y="24" width="270" height="200" rx="12"/>${txt(139, 16, '192.168.1.0/24', 'small mono b')}
+      ${pcIco(60, 70, '')}${txt(86, 100, '.10', 'small mono b', 'start')}${pcIco(60, 172, '')}${txt(86, 178, '.20', 'small mono', 'start')}
+      ${box(210, 104, 50, 34, 'R', 'dev')}${txt(235, 156, '.1', 'small mono b accent')}${txt(235, 172, T('fg.gwS'), 'small accent')}
+      ${arrow(60, 92, 60, 152, 'ok')}${txt(50, 126, T('fg.sameNet'), 'small b ok', 'end')}
+      ${arrow(80, 70, 204, 112, 'hot')}${line(260, 121, 330, 121, 'hot')}
+      <ellipse class="fzone" cx="396" cy="121" rx="66" ry="36"/>${txt(396, 116, T('fg.otherNetS'), 'small b')}${txt(396, 134, '203.0.113.10', 'small mono')}
+      ${txt(150, 60, T('fg.otherNet'), 'small b accent')}
+    </svg>`;
+  },
+  /* L30: the decision a PC makes before sending */
+  gwDecide(T) {
+    return `${svgOpen(470, 220, T('fg.gwDecideAlt'))}
+      ${box(120, 8, 230, 34, T('fg.dstIp') + ' + ' + T('fg.mask'), '')}${arrow(235, 42, 235, 64)}
+      ${box(90, 66, 290, 40, T('fg.inMyNet'), 'hl')}
+      ${arrow(170, 106, 110, 150, 'ok')}${arrow(300, 106, 360, 150, 'hot')}
+      ${txt(122, 128, T('fg.yes'), 'small b ok', 'end')}${txt(348, 128, T('fg.no'), 'small b accent', 'start')}
+      ${box(10, 152, 200, 48, T('fg.direct'), 'ok', T('fg.arpDst'))}${box(260, 152, 200, 48, T('fg.toGw'), 'hl', T('fg.arpGw'))}
+    </svg>`;
+  },
+  /* L31: a routing table */
+  rtTableFig(T) {
+    const rows = [['192.168.1.0/24', T('fg.connectedS'), 'G0/0'], ['192.168.2.0/24', '10.0.0.2', 'G0/1'], ['0.0.0.0/0', '10.0.0.254', 'G0/2']];
+    return `${svgOpen(470, 200, T('fg.rtTableAlt'))}
+      ${cells(10, 10, 34, [{ w: 180, label: T('fg.destNet'), cls: 'c2' }, { w: 160, label: T('fg.nextHop'), cls: 'c1' }, { w: 110, label: T('fg.ifS'), cls: 'c3' }])}
+      ${rows.map(([a, b, c], i) => `<g class="ftable"><rect x="10" y="${48 + i * 36}" width="450" height="32"/></g>${txt(100, 69 + i * 36, a, 'small mono' + (i === 2 ? ' b accent' : ''))}${txt(270, 69 + i * 36, b, 'small' + (i ? ' mono' : ''))}${txt(405, 69 + i * 36, c, 'small mono')}`).join('')}
+      ${txt(10, 180, T('fg.defRoute'), 'small b accent', 'start')}
+    </svg>`;
+  },
+  /* L31: static (written by hand) and dynamic (routers tell each other) */
+  staticDyn(T) {
+    return `${svgOpen(470, 200, T('fg.staticDynAlt'))}
+      <rect class="fpanel" x="4" y="28" width="210" height="166" rx="12"/><rect class="fpanel" x="226" y="28" width="240" height="166" rx="12"/>
+      ${jt(109, 18, term('staticrt'), 'b')}${jt(346, 18, term('dynamicrt'), 'b')}
+      ${pcIco(56, 90, T('fg.admin'))}${arrow(82, 90, 132, 90, 'hot')}${box(136, 74, 50, 32, 'R', 'dev')}
+      ${txt(109, 170, T('fg.writeHand'), 'small b accent')}
+      ${line(286, 90, 406, 90)}${line(286, 90, 346, 146)}${line(406, 90, 346, 146)}
+      ${[[262, 74], [382, 74], [322, 130]].map(([x, y]) => box(x, y, 48, 30, 'R', 'dev')).join('')}
+      ${arrow(312, 78, 376, 78, 'hot')}${arrow(392, 108, 360, 132, 'hot')}
+      ${txt(346, 182, T('fg.exchange'), 'small b accent')}
+    </svg>`;
+  },
+  /* L32: a router tells its neighbour what it can reach */
+  rtExchange(T) {
+    return `${svgOpen(470, 170, T('fg.rtExchangeAlt'))}
+      <rect class="fzone" x="4" y="50" width="110" height="90" rx="10"/>${txt(59, 160, '192.168.1.0/24', 'small mono')}${pcIco(59, 95, '')}
+      ${line(114, 95, 160, 95)}${box(160, 78, 50, 34, 'R1', 'dev')}${line(210, 95, 300, 95)}${box(300, 78, 50, 34, 'R2', 'dev')}
+      ${arrow(214, 66, 296, 66, 'hot')}${txt(255, 30, T('fg.iKnow', { net: '192.168.1.0/24' }), 'small b accent')}
+      ${arrow(354, 95, 384, 95)}${box(388, 70, 76, 50, T('fg.tableS'), 'hl', '+1')}
+      ${txt(426, 140, T('fg.addTable'), 'small b ok')}
+    </svg>`;
+  },
+  /* L32: inside an AS and between ASes */
+  asFig(T) {
+    const as = (x0, n) => `<rect class="fzone" x="${x0}" y="30" width="180" height="150" rx="40"/>${txt(x0 + 90, 22, 'AS ' + n, 'small b')}
+      ${line(x0 + 50, 80, x0 + 130, 80)}${line(x0 + 50, 80, x0 + 90, 140)}${line(x0 + 130, 80, x0 + 90, 140)}
+      ${[[x0 + 30, 66], [x0 + 110, 66], [x0 + 70, 126]].map(([x, y]) => box(x, y, 40, 28, 'R', 'dev')).join('')}
+      ${txt(x0 + 90, 112, 'IGP', 'small mono b ok')}`;
+    return `${svgOpen(470, 236, T('fg.asFigAlt'))}
+      ${as(4, 65001)}${as(286, 65002)}${line(150, 80, 316, 80, 'hot thick')}
+      ${txt(235, 70, 'EGP (BGP)', 'small mono b accent')}
+      ${txt(94, 206, T('fg.insideAs') + ': RIP · OSPF', 'small')}${txt(235, 228, T('fg.betweenAs') + ': BGP', 'small b accent')}
+    </svg>`;
+  },
+  /* L33: RIP chooses the path with fewer hops */
+  ripHops(T) {
+    return `${svgOpen(470, 220, T('fg.ripHopsAlt'))}
+      ${pcIco(30, 110, 'A')}${box(410, 94, 54, 32, 'B', 'dev')}
+      ${line(48, 104, 150, 50, 'hot thick')}${line(196, 50, 280, 50, 'hot thick')}${line(326, 50, 416, 94, 'hot thick')}
+      ${line(48, 118, 120, 170)}${line(166, 170, 214, 170)}${line(260, 170, 308, 170)}${line(354, 170, 420, 126)}
+      ${[[150, 36, 'R1'], [280, 36, 'R2']].map(([x, y, l]) => box(x, y, 46, 28, l, 'dev')).join('')}
+      ${[[120, 156, 'R3'], [214, 156, 'R4'], [308, 156, 'R5']].map(([x, y, l]) => box(x, y, 46, 28, l, 'dev')).join('')}
+      ${txt(240, 22, T('fg.hopsN', { n: 2 }) + ' ✓ ' + T('fg.chosen'), 'small b accent')}
+      ${txt(237, 210, T('fg.hopsN', { n: 3 }), 'small b')}
+    </svg>`;
+  },
+  /* L33: 1–15 reachable, 16 = unreachable; tables every 30 s */
+  ripLimit(T) {
+    const bw = 26, x0 = 14;
+    return `${svgOpen(470, 150, T('fg.ripLimitAlt'))}
+      ${cells(x0, 30, 30, [...Array(17)].map((_, i) => ({ w: bw, label: String(i), cls: (i === 16 ? 'c3' : 'c2') + ' bit tiny' })))}
+      ${brace(x0 + bw, x0 + 16 * bw, 64, T('fg.reach'))}${txt(x0 + 16.5 * bw, 96, T('fg.unreach'), 'small b bad')}
+      ${txt(x0, 20, T('fg.metricHops'), 'small b', 'start')}
+      ${txt(235, 136, '⟳ ' + T('fg.every30'), 'small b accent')}
+    </svg>`;
+  },
+  /* L34: ICMP travels inside IP */
+  icmpInIp(T) {
+    const types = [['0', 'Echo Reply'], ['3', 'Destination Unreachable'], ['8', 'Echo Request'], ['11', 'Time Exceeded']];
+    return `${svgOpen(470, 236, T('fg.icmpInIpAlt'))}
+      ${cells(10, 14, 40, [{ w: 130, label: T('fg.ipHeader'), cls: 'c2' }, { w: 80, label: T('fg.typeS'), cls: 'c1' }, { w: 80, label: T('fg.codeS'), cls: 'c1' }, { w: 160, label: T('fg.data'), cls: 'c1' }])}
+      ${brace(140, 460, 58, T('fg.icmpMsg'))}
+      ${types.map(([n, l], i) => `<g class="ftable"><rect x="80" y="${102 + i * 32}" width="310" height="28"/></g>${txt(110, 121 + i * 32, n, 'small mono b accent')}${txt(150, 121 + i * 32, l, 'small mono', 'start')}`).join('')}
+    </svg>`;
+  },
+  /* L34: TTL goes down by one at each router */
+  ttlFig(T) {
+    const X = [36, 150, 260, 370];
+    return `${svgOpen(470, 190, T('fg.ttlFigAlt'))}
+      ${X.slice(0, 3).map((x, i) => line(x + 22, 90, X[i + 1] - 22, 90)).join('')}
+      ${pcIco(36, 90, 'PC')}${box(128, 75, 44, 30, 'R1', 'dev')}${box(238, 75, 44, 30, 'R2', 'dev')}${box(348, 75, 44, 30, 'R3', 'ng')}
+      ${[3, 2, 1, 0].map((n, i) => txt([93, 205, 315, 370][i], 58, 'TTL=' + n, 'small mono b' + (n === 0 ? ' bad' : ''))).join('')}
+      ${txt(370, 130, T('fg.discard'), 'small b bad')}
+      ${arrow(360, 152, 46, 152, 'hot')}${txt(200, 176, 'ICMP Time Exceeded → ' + T('fg.backToSender'), 'small b accent')}
+    </svg>`;
+  },
+  /* L35: ping = Echo Request and Echo Reply */
+  pingFig(T) {
+    return `${svgOpen(470, 220, T('fg.pingFigAlt'))}
+      ${pcIco(60, 30, '')}${box(350, 14, 100, 32, T('fg.server'), 'dev')}
+      ${line(60, 50, 60, 140, 'dash')}${line(400, 50, 400, 140, 'dash')}
+      ${arrow(66, 76, 394, 76)}${txt(230, 66, '① Echo Request', 'small mono b')}
+      ${arrow(394, 120, 66, 120, 'ok')}${txt(230, 110, '② Echo Reply', 'small mono b ok')}
+      <rect class="fcellbg c0" x="10" y="154" width="450" height="56" rx="6"/>
+      ${txt(20, 176, '> ping 203.0.113.10', 'small mono b', 'start')}${txt(20, 198, 'Reply from 203.0.113.10: time=12ms TTL=55', 'small mono', 'start')}
+    </svg>`;
+  },
+  /* L35: tracert sends TTL = 1, 2, 3 … and lists who answered */
+  tracertFig(T) {
+    const X = [40, 160, 280, 410];
+    return `${svgOpen(470, 256, T('fg.tracertFigAlt'))}
+      ${X.slice(0, 3).map((x, i) => line(x + 22, 30, X[i + 1] - 30, 30)).join('')}
+      ${chain(30, X, ['PC', 'R1', 'R2', T('fg.server')])}
+      ${[1, 2, 3].map(n => { const y = 94 + (n - 1) * 52, to = X[n];
+        return `${txt(10, y + 4, 'TTL=' + n, 'small mono b', 'start')}${arrow(76, y - 6, to - 8, y - 6)}${arrow(to - 8, y + 12, 76, y + 12, n === 3 ? 'ok' : 'hot')}${txt((76 + to) / 2, y + 30, n === 3 ? 'Echo Reply' : 'Time Exceeded', 'small mono ' + (n === 3 ? 'ok' : 'accent'))}`; }).join('')}
+      ${txt(235, 250, T('fg.routeList'), 'small b')}
+    </svg>`;
+  }
+});
