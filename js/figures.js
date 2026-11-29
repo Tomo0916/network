@@ -633,3 +633,164 @@ Object.assign(FIGURES, {
     </svg>`;
   }
 });
+
+/* ---------- chapter 1 (lessons 1–10) ---------- */
+const phoneIco = (x, y) => `<g class="fpc"><rect x="${x - 10}" y="${y - 17}" width="20" height="34" rx="4"/><path d="M${x - 3} ${y + 12}h6"/></g>`;
+const printerIco = (x, y) => `<g class="fpc"><rect x="${x - 18}" y="${y - 6}" width="36" height="18" rx="3"/><rect x="${x - 11}" y="${y - 16}" width="22" height="10" rx="1"/><path d="M${x - 9} ${y + 12}v6h18v-6"/></g>`;
+const OSI = T => [T('fg.osi7'), T('fg.osi6'), T('fg.osi5'), T('fx.osi4'), T('fx.osi3'), T('fx.osi2'), T('fx.osi1')];
+Object.assign(FIGURES, {
+  /* L1: what a network connects */
+  netExamples(T) {
+    const D = [[80, 60, 'pc'], [380, 60, 'phone'], [80, 190, 'printer'], [380, 190, 'server']];
+    const ico = (k, x, y) => k === 'pc' ? pcIco(x, y) : k === 'phone' ? phoneIco(x, y) : k === 'printer' ? printerIco(x, y) : box(x - 22, y - 16, 44, 32, '', 'dev');
+    return `${svgOpen(460, 250, T('fg.netExamplesAlt'))}
+      ${D.map(([x, y]) => { const dx = x - 230, dy = y - 125, t = 1 / Math.sqrt((dx / 88) ** 2 + (dy / 40) ** 2); return line(x + (x < 230 ? 22 : -22), y, 230 + dx * t, 125 + dy * t, 'hot'); }).join('')}
+      <ellipse class="fzone" cx="230" cy="125" rx="86" ry="38"/>${jt(230, 130, term('network'), 'b accent')}
+      ${D.map(([x, y, k]) => ico(k, x, y) + txt(x, y + 38, k === 'pc' ? 'PC' : T('fg.' + k), 'small b')).join('')}
+    </svg>`;
+  },
+  /* L1: the three things a network is made of */
+  netParts(T) {
+    const P = [['fg.devices', 'fg.devicesSub'], ['fg.media', 'fg.mediaSub'], ['fg.rules', 'fg.rulesSub']];
+    return `${svgOpen(470, 140, T('fg.netPartsAlt'))}
+      ${P.map(([a, b], i) => `${box(10 + i * 155, 30, 140, 78, T(a), i === 2 ? 'hl' : '', T(b))}${txt(80 + i * 155, 20, String(i + 1), 'small b accent')}`).join('')}
+      ${jt(390, 130, '= ' + term('protocol'), 'small b')}
+    </svg>`;
+  },
+  /* L1: small networks join into the Internet */
+  netScale(T) {
+    const Z = [[20, 'fg.home'], [170, 'fg.school'], [320, 'fg.office']];
+    return `${svgOpen(470, 220, T('fg.netScaleAlt'))}
+      <rect class="fpanel" x="6" y="6" width="458" height="208" rx="16"/>${txt(235, 200, T('fg.internet'), 'b accent')}
+      ${Z.map(([x, k]) => `<rect class="fzone" x="${x}" y="22" width="130" height="104" rx="12"/>${txt(x + 65, 42, T(k), 'small b')}${pcIco(x + 38, 76)}${pcIco(x + 92, 76)}${line(x + 65, 126, 235, 164)}`).join('')}
+      ${box(205, 152, 60, 26, 'R', 'dev')}
+    </svg>`;
+  },
+  /* L2: one printer for everyone */
+  shareRes(T) {
+    const xs = [70, 170, 290, 390];
+    return `${svgOpen(460, 220, T('fg.shareResAlt'))}
+      ${xs.map(x => pcIco(x, 36) + line(x, 52, 230, 110)).join('')}
+      ${box(200, 100, 60, 28, 'SW', 'dev')}${line(230, 128, 230, 160)}
+      ${printerIco(230, 182)}${txt(300, 190, T('fg.printer'), 'small b', 'start')}
+    </svg>`;
+  },
+  /* L3: "A" as 8 bits = 1 byte */
+  byteFig(T) {
+    const b = '01000001';
+    return `${svgOpen(460, 150, T('fg.byteFigAlt'))}
+      ${txt(40, 72, 'A', 'big mono')}${arrow(62, 64, 92, 64)}
+      ${cells(100, 40, 44, [...b].map(x => ({ w: 42, label: x, cls: (x === '1' ? 'c1' : 'c0') + ' bit' })))}
+      ${brace(100, 436, 92, T('fg.byte8'))}
+    </svg>`;
+  },
+  /* L3: the same file, two speeds */
+  bpsFig(T) {
+    return `${svgOpen(460, 150, T('fg.bpsFigAlt'))}
+      ${txt(10, 22, T('fg.file100'), 'b', 'start')}
+      ${txt(10, 64, '100 Mbps', 'mono b', 'start')}<rect class="fcellbg c2" x="110" y="48" width="34" height="24" rx="4"/>${txt(154, 65, T('fg.secN', { n: 8 }), 'small b ok', 'start')}
+      ${txt(10, 114, '10 Mbps', 'mono b', 'start')}<rect class="fcellbg c3" x="110" y="98" width="340" height="24" rx="4"/>${txt(280, 115, T('fg.secN', { n: 80 }), 'small b')}
+      ${txt(450, 146, '100 MB = 800 Mbit', 'small mono', 'end')}
+    </svg>`;
+  },
+  /* L4: circuit switching and packet switching */
+  switching(T) {
+    const pk = (x, y, c) => `<rect class="fcellbg ${c}" x="${x}" y="${y - 7}" width="16" height="14" rx="3"/>`;
+    return `${svgOpen(470, 200, T('fg.switchingAlt'))}
+      <rect class="fpanel" x="4" y="24" width="224" height="170" rx="12"/><rect class="fpanel" x="242" y="24" width="224" height="170" rx="12"/>
+      ${jt(116, 16, term('circuitsw'), 'b')}${jt(354, 16, term('packetsw'), 'b')}
+      ${pcIco(34, 70, 'A')}${pcIco(198, 70, 'B')}${line(54, 70, 178, 70, 'hot thick')}${txt(116, 62, T('fg.reserved'), 'small b accent')}
+      ${pcIco(34, 150, 'C')}${pcIco(198, 150, 'D')}${line(54, 150, 178, 150, 'dash')}${txt(116, 142, T('fg.cannotUse'), 'small bad')}
+      ${pcIco(272, 70, 'A')}${pcIco(272, 150, 'C')}${pcIco(436, 70, 'B')}${pcIco(436, 150, 'D')}
+      ${line(292, 70, 320, 110)}${line(292, 150, 320, 110)}${line(320, 110, 390, 110)}${line(390, 110, 416, 70)}${line(390, 110, 416, 150)}
+      ${pk(326, 110, 'c1')}${pk(346, 110, 'c2')}${pk(366, 110, 'c1')}${txt(354, 134, T('fg.shared'), 'small b ok')}
+    </svg>`;
+  },
+  /* L4: data cut into numbered packets */
+  packetSplit(T) {
+    return `${svgOpen(470, 160, T('fg.packetSplitAlt'))}
+      ${cells(80, 12, 34, [{ w: 310, label: T('fg.data'), cls: 'c2' }])}
+      ${[0, 1, 2].map(i => { const x = 20 + i * 150; return `${arrow(150 + i * 85, 50, x + 64, 84)}${cells(x, 90, 36, [{ w: 46, label: 'H', sub: '#' + (i + 1), cls: 'c1' }, { w: 84, label: T('fg.data') + ' ' + (i + 1), cls: 'c2' }])}`; }).join('')}
+      ${txt(43, 150, T('fg.hdrShort'), 'small b')}
+    </svg>`;
+  },
+  /* L5: the NIC is the PC's way in */
+  nicIf(T) {
+    return `${svgOpen(470, 170, T('fg.nicIfAlt'))}
+      <rect class="fpanel" x="20" y="20" width="200" height="130" rx="14"/>${txt(40, 44, 'PC', 'small mono b', 'start')}
+      ${box(130, 84, 80, 40, 'NIC', 'hl')}${line(210, 104, 340, 104, 'hot thick')}
+      ${box(340, 86, 90, 36, 'SW', 'dev')}
+      ${jt(170, 145, term('interface'), 'small b accent')}${txt(275, 96, 'LAN', 'small mono')}
+    </svg>`;
+  },
+  /* L5: point-to-point and multi-access */
+  p2pMulti(T) {
+    return `${svgOpen(470, 190, T('fg.p2pMultiAlt'))}
+      <rect class="fpanel" x="4" y="24" width="200" height="160" rx="12"/><rect class="fpanel" x="218" y="24" width="248" height="160" rx="12"/>
+      ${jt(104, 16, term('p2p'), 'b')}${jt(342, 16, term('multiaccess'), 'b')}
+      ${box(24, 88, 50, 32, 'R', 'dev')}${line(74, 104, 134, 104, 'hot thick')}${box(134, 88, 50, 32, 'R', 'dev')}${txt(104, 150, '1 : 1', 'mono b')}
+      ${[[250, 56], [434, 56], [250, 154], [434, 154]].map(([x, y]) => line(x, y, 342, 104) + pcIco(x, y)).join('')}${box(312, 90, 60, 28, 'SW', 'dev')}
+    </svg>`;
+  },
+  /* L6: two LANs joined by a WAN */
+  lanWan(T) {
+    const lan = (x, k) => `<rect class="fzone" x="${x}" y="20" width="150" height="150" rx="14"/>${txt(x + 75, 40, T(k), 'small b')}${txt(x + 75, 160, 'LAN', 'mono b accent')}
+      ${pcIco(x + 40, 76)}${pcIco(x + 110, 76)}${line(x + 40, 92, x + 75, 116)}${line(x + 110, 92, x + 75, 116)}${box(x + 55, 110, 40, 26, 'R', 'dev')}`;
+    return `${svgOpen(470, 200, T('fg.lanWanAlt'))}
+      ${lan(10, 'fg.hq')}${lan(310, 'fg.branch')}
+      ${line(105, 123, 190, 123, 'hot thick')}${line(280, 123, 365, 123, 'hot thick')}
+      <rect class="fpanel" x="182" y="92" width="106" height="62" rx="30"/>${txt(235, 120, T('fg.carrier'), 'small b')}${txt(235, 140, 'WAN', 'mono b accent')}
+    </svg>`;
+  },
+  /* L7: the 7 layers, with an example each */
+  osi7(T) {
+    const ex = ['HTTP · DNS', T('fg.ex6'), T('fg.ex5'), 'TCP · UDP', 'IP', term('ethernet'), T('fg.ex1')];
+    return `${svgOpen(470, 270, T('fg.osi7Alt'))}
+      ${OSI(T).map((n, i) => `${box(10, 8 + i * 36, 250, 31, `L${7 - i}  ${n}`, '')}${txt(276, 29 + i * 36, ex[i], 'small', 'start')}`).join('')}
+    </svg>`;
+  },
+  /* L7: down on the sender, up on the receiver */
+  osiPass(T) {
+    const st = x => OSI(T).map((n, i) => box(x, 26 + i * 26, 150, 22, `L${7 - i}`, 'dim')).join('');
+    return `${svgOpen(470, 250, T('fg.osiPassAlt'))}
+      ${txt(85, 18, T('fg.sender'), 'small b')}${txt(385, 18, T('fg.receiver'), 'small b')}
+      ${st(10)}${st(310)}
+      ${arrow(172, 32, 172, 200, 'hot')}${arrow(298, 200, 298, 32, 'hot')}
+      ${line(85, 208, 85, 232, 'hot thick')}${line(85, 232, 385, 232, 'hot thick')}${line(385, 232, 385, 208, 'hot thick')}
+    </svg>`;
+  },
+  /* L8: headers are added on the way down */
+  encapSteps(T) {
+    const R = [['L7', [['', T('fg.data'), 'c2', 140]]], ['L4', [['TCP', '', 'c1', 50], ['', T('fg.data'), 'c2', 140]]], ['L3', [['IP', '', 'c3', 50], ['TCP', '', 'c1', 50], ['', T('fg.data'), 'c2', 140]]],
+      ['L2', [['Eth', '', 'c0', 50], ['IP', '', 'c3', 50], ['TCP', '', 'c1', 50], ['', T('fg.data'), 'c2', 140], ['FCS', '', 'c0', 44]]]];
+    return `${svgOpen(470, 200, T('fg.encapStepsAlt'))}
+      ${R.map(([l, segs], i) => `${txt(24, 34 + i * 46, l, 'small mono b')}${cells(50, 14 + i * 46, 32, segs.map(([h, d, c, w]) => ({ w, label: h || d, cls: c + (h ? ' mono' : '') })))}`).join('')}
+      ${arrow(450, 20, 450, 150, 'hot')}
+    </svg>`;
+  },
+  /* L9: browser and web server keep to the same rules */
+  protoTalk(T) {
+    return `${svgOpen(470, 190, T('fg.protoTalkAlt'))}
+      ${pcIco(60, 30)}${txt(60, 70, T('fg.browser'), 'small b')}${box(360, 14, 90, 34, 'Web', 'dev')}${txt(405, 70, T('fg.server'), 'small b')}
+      ${line(60, 80, 60, 180, 'dash')}${line(405, 80, 405, 180, 'dash')}
+      ${arrow(66, 104, 399, 104)}${txt(232, 96, '① GET /index.html', 'small mono b')}${txt(232, 122, T('fg.give'), 'small')}
+      ${arrow(399, 152, 66, 152)}${txt(232, 144, '② 200 OK', 'small mono b ok')}${txt(232, 170, T('fg.here'), 'small')}
+    </svg>`;
+  },
+  /* L9: protocols, layer by layer */
+  protoLayers(T) {
+    const R = [['L7', OSI(T)[0], 'HTTP · DNS · SMTP'], ['L4', OSI(T)[3], 'TCP · UDP'], ['L3', OSI(T)[4], 'IP · ICMP · ARP'], ['L2', OSI(T)[5], term('ethernet') + ' · ' + T('fg.wifi')]];
+    return `${svgOpen(470, 170, T('fg.protoLayersAlt'))}
+      ${R.map(([l, n, p], i) => `${box(10, 8 + i * 40, 200, 34, `${l}  ${n}`, 'dim')}${cells(214, 8 + i * 40, 34, [{ w: 246, label: p, cls: 'c1' }])}`).join('')}
+    </svg>`;
+  },
+  /* L10: OSI's 7 layers and TCP/IP's 4 */
+  tcpipMap(T) {
+    const G = [[0, 3, 'fg.tcpApp', 'hl'], [3, 1, 'fg.tcpTrans', ''], [4, 1, 'fg.tcpNet', ''], [5, 2, 'fg.tcpLink', '']];
+    return `${svgOpen(470, 290, T('fg.tcpipMapAlt'))}
+      ${txt(110, 16, 'OSI', 'small b')}${txt(355, 16, 'TCP/IP', 'small b')}
+      ${OSI(T).map((n, i) => box(10, 24 + i * 37, 200, 32, `L${7 - i}  ${n}`, 'dim')).join('')}
+      ${G.map(([s, k, key, c]) => `${box(250, 24 + s * 37, 210, k * 37 - 5, T(key), c)}${line(212, 24 + s * 37 + (k * 37 - 5) / 2, 248, 24 + s * 37 + (k * 37 - 5) / 2, 'dash')}`).join('')}
+    </svg>`;
+  }
+});

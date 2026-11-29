@@ -14,6 +14,76 @@
  * After the blocks the page always shows the terms of the lesson and a button to its quiz.
  * ========================================================= */
 export const LESSON_PAGES = {
+  1: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'netExamples', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'netParts', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' }, { fig: 'netScale', cap: 'cap3' },
+    { points: 3 }
+  ],
+  2: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'shareRes', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  3: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'byteFig', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'bpsFig', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  4: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'switching', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'packetSplit', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  5: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'nicIf', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'p2pMulti', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  6: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'lanWan', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  7: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'osi7', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' },
+    { h: 'h3' }, { p: 'p3' }, { fig: 'osiPass', cap: 'cap3' },
+    { points: 3 }
+  ],
+  8: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'encapSteps', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  9: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'protoTalk', cap: 'cap1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'protoLayers', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
+  10: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'tcpipMap', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' },
+    { points: 3 }
+  ],
   11: [
     { lead: 'lead' },
     { h: 'h1' }, { p: 'p1' }, { fig: 'l1Stack', cap: 'cap1' }, { fig: 'bitsSignal', cap: 'cap2' },
