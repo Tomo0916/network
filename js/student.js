@@ -15,6 +15,7 @@ import { WORDS, WORD_BY_ID } from './words.js';
 import { GROUP_BY_ID, DEMOS, CHAPTERS, LESSONS } from './groups.js';
 import { LESSON_PAGES, hasPage, termRefs, PAGE_LIST } from './lessons.js';
 import { FIGURES } from './figures.js';
+import { STAGES, CMDS, FLOW, LINKS, JOURNEY } from './roadmap.js';
 import { RANGES, RANGE_SETS, isRange, wordsIn, groupsIn, makeQuiz, makeSort, poolSize, taskQuiz, taskKey, qidOf } from './quiz.js';
 import { FACT_BY_ID } from './facts.js';
 import { Store, loadSettings, saveSettings, loadProgress, saveProgress, recordAnswer, dueWords } from './store.js';
@@ -79,6 +80,7 @@ function parseRoute() {
   if (['words', 'cards', 'quiz', 'sort', 'review', 'class', 'task', 'quick', 'practice'].includes(h[0])) return { view: h[0] };
   if (h[0] === 'demos') return { view: 'demos', id: DEMOS.includes(h[1]) ? h[1] : DEMOS[0] };
   if (h[0] === 'text') return { view: 'text' };
+  if (h[0] === 'roadmap') { const i = STAGES.findIndex(st => st.id === h[1]); return { view: 'roadmap', stage: i < 0 ? null : i }; }
   /* a lesson: its explanation (if written) and its own words, cards and quiz */
   const n = Number(h[1]);
   if (h[0] === 'lesson' && LESSON_NAV.includes(n)) {
@@ -100,8 +102,8 @@ window.addEventListener('hashchange', () => {
 function render() {
   applySettings(S.settings, htmlLang(L()));
   const v = S.route.view;
-  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, text: textHTML, lesson: lessonView, practice: practiceHTML }[v]();
-  document.title = (v === 'home' ? '' : (v === 'lesson' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : 'nav.' + v)) + ' · ') + T('app.name');
+  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, text: textHTML, lesson: lessonView, practice: practiceHTML, roadmap: roadmapView }[v]();
+  document.title = (v === 'home' ? '' : (v === 'lesson' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'roadmap' ? 'rd.title' : 'nav.' + v)) + ' · ') + T('app.name');
   /* an animation keeps running (and keeps its state, e.g. a switch's MAC table) when the page is drawn again
      for the same page and language, e.g. after a class update */
   const keep = new Map();
@@ -119,6 +121,88 @@ function render() {
   if (v === 'quick') afterQuickRender();
   if (v === 'words') { const s = document.getElementById('search'); if (s && S.query) { s.focus(); s.setSelectionRange(S.query.length, S.query.length); } }
 }
+/* ---------- learning roadmap: 7 stages along the packet's journey, with commands to try ---------- */
+const roadChecks = () => Store.get('netw.road', {}) || {};
+function roadReady() {
+  const langs = [...new Set([L(), 'en', S.settings.second].filter(Boolean))];
+  if (langs.every(l => textReady(l, 'road'))) return true;
+  Promise.all(langs.map(l => loadText(l, 'road'))).then(() => { if (S.route.view === 'roadmap' || S.route.view === 'text' || S.route.view === 'home') render(); });
+  return false;
+}
+function stageStat(st) {
+  const ls = st.ext ? [] : LESSONS.filter(n => n >= st.from && n <= st.to);
+  const pages = ls.filter(hasPage), read = readMap(), ws = WORDS.filter(w => ls.includes(w.lesson));
+  const ch = roadChecks()[st.id] || {};
+  const done = Object.values(ch).filter(Boolean).length;
+  const parts = [pages.length ? pages.filter(n => read[n]).length / pages.length : null, ws.length ? ws.filter(w => S.progress.known[w.id]).length / ws.length : null, done / st.checks].filter(x => x !== null);
+  return { ls, pages, nRead: pages.filter(n => read[n]).length, ws, nKnown: ws.filter(w => S.progress.known[w.id]).length, done, pct: Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100) };
+}
+/* the journey: PC → LAN → router → Internet → server; the parts of a stage are lit */
+const journeyHTML = (on = JOURNEY) => `<div class="journey">${JOURNEY.map((j, i) => `${i ? '<i class="jr-line"></i>' : ''}<span class="jr ${on.includes(j) ? 'on' : ''}"><b>${H('rd.j.' + j)}</b></span>`).join('')}</div>`;
+function roadCardHTML() {
+  if (!roadReady()) return '';
+  const st = STAGES.map(stageStat), cur = Math.max(0, st.findIndex(x => x.pct < 100));
+  return `<a class="card road-card" href="#/roadmap"><span class="mode-icon">${I.flag}</span><span class="rc-body"><b>${H('rd.title')}</b><span class="muted small">${bi('rd.homeSub')}</span>
+    <span class="rc-dots">${STAGES.map((x, i) => `<i class="${st[i].pct >= 100 ? 'done' : i === cur ? 'cur' : ''}" title="${esc(T('rd.' + x.id + '.t'))}">${i}</i>`).join('')}</span></span>${I.next}</a>`;
+}
+function roadmapView() {
+  if (!roadReady()) return `<main class="wrap narrow"><p class="muted">…</p></main>`;
+  return S.route.stage === null ? roadmapHTML() : stageHTML(S.route.stage);
+}
+function roadmapHTML() {
+  return `<main class="wrap narrow road">
+    <div class="page-head"><div><h1 class="page-title">${H('rd.title')}</h1><p class="muted">${bi('rd.sub')}</p></div></div>
+    <section class="card road-j"><h2 class="sec-mini">${H('rd.journey')}</h2>${journeyHTML()}</section>
+    <ol class="road-list">${STAGES.map((st, i) => { const x = stageStat(st);
+      return `<li class="${x.pct >= 100 ? 'done' : ''}"><a class="card road-st" href="#/roadmap/${st.id}">
+        <span class="rs-no">${x.pct >= 100 ? I.check : i}</span>
+        <span class="rs-body"><span class="muted small">${H('rd.stage', { n: i })}${st.ext ? '' : ` · ${st.from === st.to ? H('range.lesson', { n: st.from }) : `${H('range.lesson', { n: st.from })}–${H('range.lesson', { n: st.to })}`}`}</span>
+          <b class="rs-t">${H('rd.' + st.id + '.t')}</b><span class="rs-goal">${bi('rd.' + st.id + '.goal')}</span>
+          <span class="rs-meta">${st.parts.length && st.parts.length < JOURNEY.length ? st.parts.map(p => `<span class="tag">${H('rd.j.' + p)}</span>`).join('') : ''}${(st.cmds || []).map(c => `<code class="rs-cmd">${esc(CMDS[c].cmd)}</code>`).join('')}</span>
+          <span class="rs-bar"><span class="bar"><i style="width:${x.pct}%"></i></span><span class="mono small">${x.pct}%</span></span></span>${I.next}</a></li>`; }).join('')}</ol>
+    ${howOpenHTML()}
+  </main>`;
+}
+const howOpenHTML = () => `<section class="card road-how"><h2 class="sec-mini">${I.screen || ''}${H('rd.howOpen')}</h2><ol>${[1, 2, 3].map(i => `<li>${bi('rd.howOpen' + i)}</li>`).join('')}</ol><p class="muted small">${bi('rd.howNote')}</p></section>`;
+function cmdHTML(id) {
+  const c = CMDS[id], k = 'rd.c.' + id;
+  const out = c.out.map(l => { const m = /^(\d)\|/.exec(l); return m ? `<span class="ol mk"><b class="om">${m[1]}</b>${esc(l.slice(2))}</span>` : `<span class="ol">${esc(l) || ' '}</span>`; }).join('');
+  const reads = [];
+  const nr = Math.max(...c.out.map(l => +((/^(\d)\|/.exec(l) || [])[1] || 0)));
+  for (let i = 1; i <= nr; i++) reads.push(`<li><b class="om">${i}</b><span>${linkLessons(bi(`${k}.r${i}`))}</span></li>`);
+  return `<section class="card cmd-card">
+    <div class="cmd-line"><code class="cmd">${esc(c.cmd)}</code><button class="btn btn-ghost btn-sm" data-act="copyCmd" data-cmd="${esc(c.cmd)}">${I.cards}${H('rd.copy')}</button></div>
+    <p class="cmd-p">${linkLessons(bi(k + '.p'))}</p>
+    <div class="cmd-out-h muted small">${H('rd.output')}</div><pre class="cmd-out">${out}</pre>
+    <h4 class="sec-mini">${H('rd.reading')}</h4><ol class="cmd-reads">${reads.join('')}</ol>
+    <p class="cmd-task"><b>${I.flag}${H('rd.task')}</b> ${linkLessons(bi(k + '.task'))}</p>
+  </section>`;
+}
+/* "[L23]" in a roadmap text becomes a link to that lesson ("第23回", "Lesson 23" …) */
+const linkLessons = html => html.replace(/\[L(\d{1,2})\]/g, (m, n) => `<a class="lref" href="#/lesson/${n}">${H('range.lesson', { n: +n })}</a>`);
+function stageHTML(i) {
+  const st = STAGES[i], x = stageStat(st), ch = roadChecks()[st.id] || {}, read = readMap();
+  const lessons = x.ls.length ? `<section class="card road-ls"><h2 class="sec-mini">${H('rd.lessons')}</h2><ol class="toc-list">${x.ls.map(n => `<li>${LESSON_NAV.includes(n) ? `<a href="#/lesson/${n}"><span class="toc-n">${H('range.lesson', { n })}</span><span class="toc-t">${H('lesson.' + n)}</span><span class="toc-tags">${hasPage(n) ? (read[n] ? `<span class="tag ok">${I.check}</span>` : `<span class="tag accent">${I.book}</span>`) : ''}</span></a>` : `<div><span class="toc-n">${H('range.lesson', { n })}</span><span class="toc-t">${H('lesson.' + n)}</span><span></span></div>`}</li>`).join('')}</ol></section>` : '';
+  const flow = st.flow ? `<section class="road-sec"><h2 class="sec-title">${H('rd.u.t')}</h2><ol class="card url-steps">${[1, 2, 3, 4, 5, 6].map(j => `<li><span class="fl-no">${j}</span><span>${linkLessons(bi('rd.u' + j))}</span></li>`).join('')}</ol></section>
+    <section class="road-sec"><h2 class="sec-title">${H('rd.flowTitle')}</h2><p class="muted">${bi('rd.flowSub')}</p>
+    <ol class="flow">${FLOW.map((f, j) => `<li class="card"><span class="fl-no">${j + 1}</span><div class="fl-b"><div class="fl-top"><b>${bi('rd.f' + (j + 1) + '.t')}</b><span class="tag">${f.layer}</span></div><code class="cmd">${esc(f.cmd)}</code><p class="muted small"><b>${H('rd.flowNg')}:</b> ${bi('rd.f' + (j + 1) + '.ng')}</p></div></li>`).join('')}</ol></section>` : '';
+  const links = st.ext ? ['free', 'cert'].map(kd => `<section class="road-sec"><h2 class="sec-title">${H('rd.' + kd)}</h2><div class="road-links">${LINKS.filter(l => l.kind === kd).map(l => `<a class="card road-link" href="${l.url}" target="_blank" rel="noopener"><b>${H('rd.l.' + l.id + '.n')}</b><span class="muted small">${bi('rd.l.' + l.id + '.d')}</span><span class="rl-url mono small">${esc(l.url.replace(/^https:\/\//, '').split('/')[0])} ↗</span></a>`).join('')}</div>${kd === 'cert' ? `<p class="muted small">${bi('rd.asOf')}</p>` : ''}</section>`).join('') : '';
+  const cmds = (st.cmds || []).length ? `<section class="road-sec"><h2 class="sec-title">${I.play}${H('rd.try')}</h2>${i === 0 ? howOpenHTML() : ''}${st.cmds.map(cmdHTML).join('')}</section>` : '';
+  return `<main class="wrap narrow road">
+    <div class="lsn-top"><nav class="crumb"><a href="#/roadmap">${H('rd.all')}</a></nav>
+      <div class="lsn-arrows">${i > 0 ? `<a class="icon-btn" href="#/roadmap/${STAGES[i - 1].id}" aria-label="${esc(T('rd.prev'))}">${I.prev}</a>` : ''}<span class="mono small">${i} / ${STAGES.length - 1}</span>${i < STAGES.length - 1 ? `<a class="icon-btn" href="#/roadmap/${STAGES[i + 1].id}" aria-label="${esc(T('rd.next'))}">${I.next}</a>` : ''}</div></div>
+    <span class="tag accent">${H('rd.stage', { n: i })}</span>
+    <h1 class="page-title">${H('rd.' + st.id + '.t')}</h1>
+    <p class="lead">${bi('rd.' + st.id + '.goal')}</p>
+    ${st.parts.length ? journeyHTML(st.parts) : ''}
+    ${x.ls.length ? `<p class="muted small">${H('rd.progress', { a: x.nRead, b: x.pages.length, c: x.nKnown, d: x.ws.length, e: x.done, f: st.checks })}</p>` : ''}
+    ${lessons}${cmds}${flow}${links}
+    <section class="card road-checks"><h2 class="sec-mini">${H('rd.checks')}</h2>
+      ${Array.from({ length: st.checks }, (_, j) => `<label class="chk"><input type="checkbox" data-act="roadCheck" data-st="${st.id}" data-j="${j + 1}" ${ch[j + 1] ? 'checked' : ''}><span>${bi('rd.' + st.id + '.c' + (j + 1))}</span></label>`).join('')}</section>
+    <nav class="lsn-pn">${i > 0 ? `<a class="btn btn-ghost" href="#/roadmap/${STAGES[i - 1].id}">${I.prev}${H('rd.' + STAGES[i - 1].id + '.t')}</a>` : '<span></span>'}${i < STAGES.length - 1 ? `<a class="btn btn-primary" href="#/roadmap/${STAGES[i + 1].id}">${H('rd.' + STAGES[i + 1].id + '.t')}${I.next}</a>` : `<a class="btn btn-ghost" href="#/roadmap">${H('rd.all')}</a>`}</nav>
+  </main>`;
+}
+
 /* the menu: on wide screens at the top (full names, or short names when the screen is narrower),
    on phones as a tab bar at the bottom (icon + short name) */
 function navItems() {
@@ -126,7 +210,7 @@ function navItems() {
   const items = [['', I.home, 'home'], ['text', I.book, 'text'], ['words', I.list, 'words'],
     ['practice', I.quiz, 'practice', due ? `<b class="badge">${due}</b>` : ''], ['demos/' + DEMOS[0], I.play, 'demos']];
   if (S.cls && S.klass && S.klass.task) items.push(['task', I.flag, 'task', taskDone() ? '' : '<b class="badge dot"></b>']);
-  const rv = S.route.view, v = rv === 'lesson' ? 'text' : ['cards', 'quiz', 'sort', 'review'].includes(rv) ? 'practice' : rv;
+  const rv = S.route.view, v = rv === 'lesson' || rv === 'roadmap' ? 'text' : ['cards', 'quiz', 'sort', 'review'].includes(rv) ? 'practice' : rv;
   return items.map(([r, icon, k, extra = '']) => ({ r, icon, extra, on: v === (r.split('/')[0] || 'home'), full: k === 'task' ? 'cls.task' : 'nav.' + k, short: 'nav.s.' + k }));
 }
 function headerHTML() {
@@ -179,6 +263,7 @@ function homeHTML() {
       </div>
     </section>
     ${classCardHTML()}
+    ${roadCardHTML()}
     ${textEntryHTML(false)}
     <h2 class="sec-title">${H('home.modes')}</h2>
     <section class="modes home-modes">
@@ -226,7 +311,7 @@ let stopWatch = null, pulse = null, wasLive = false;
 /* ---------- learning records follow the class account (supabase/network-progress.sql) ----------
  * In a class, this browser's records are also kept on the server, so a student can go on
  * on another PC or phone (log in again with nickname + PIN). Without a class nothing is sent. */
-const SYNC_KEYS = ['netw.read', 'netw.lastLesson', 'netw.quicks', 'netw.tasks'];
+const SYNC_KEYS = ['netw.read', 'netw.lastLesson', 'netw.quicks', 'netw.tasks', 'netw.road'];
 const localBundle = () => ({ v: 1, at: S.progress.at || 0, progress: S.progress, extra: Object.fromEntries(SYNC_KEYS.map(k => [k, Store.get(k, null)])) });
 function applyBundle(b) {
   S.progress = Object.assign({ known: {}, review: {}, stats: {} }, b.progress || {}, { at: b.at || 0 });
@@ -241,7 +326,7 @@ function mergeBundles(a, b) {
   wp.stats = Object.assign({}, wp.stats);
   Object.entries(lp.stats || {}).forEach(([id, st]) => { const w = wp.stats[id]; if (!w || st.ok + st.ng > w.ok + w.ng) wp.stats[id] = st; });
   const we = Object.assign({}, win.extra), le = lose.extra || {};
-  ['netw.read', 'netw.quicks', 'netw.tasks'].forEach(k => { we[k] = Object.assign({}, le[k], we[k]); });
+  ['netw.read', 'netw.quicks', 'netw.tasks', 'netw.road'].forEach(k => { we[k] = Object.assign({}, le[k], we[k]); });
   if (we['netw.lastLesson'] == null) we['netw.lastLesson'] = le['netw.lastLesson'];
   return { v: 1, at: Math.max(a.at || 0, b.at || 0), progress: wp, extra: we };
 }
@@ -830,6 +915,7 @@ const linkTerms = html => html.replace(/\[\[([a-z0-9]+):(.*?)\]\]/g, (m, id, txt
 const lessonWords = n => WORDS.filter(w => w.lesson === n);
 function textHTML() {
   return `<main class="wrap narrow"><div class="page-head"><div><h1 class="page-title">${H('lsn.title')}</h1><p class="muted">${bi('lsn.sub')}</p></div></div>
+    ${roadCardHTML()}
     ${textEntryHTML(true)}
     ${CHAPTERS.map(c => `<section class="card toc"><h2 class="toc-ch"><span class="ch-no">${c.n}</span>${H('ch.' + c.n)}</h2><ol class="toc-list">
       ${Array.from({ length: c.to - c.from + 1 }, (_, i) => c.from + i).map(n => {
@@ -990,6 +1076,7 @@ const actions = {
   cardsReset() { words().forEach(w => delete S.progress.known[w.id]); save(); S.cards.i = 0; render(); },
   termPop(el) { termPop(el.dataset.id); },
   figZoom(el) { figZoom(el.closest('figure')); },
+  copyCmd(el) { const c = el.dataset.cmd; const ok = () => toast(T('rd.copied')); if (navigator.clipboard) navigator.clipboard.writeText(c).then(ok, () => {}); },
   fzClose() { const z = document.getElementById('fz'); if (z) z.remove(); },
   toggleKnown(el) { const id = el.dataset.id; if (S.progress.known[id]) delete S.progress.known[id]; else S.progress.known[id] = Date.now(); save(); const on = !!S.progress.known[id]; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); },
   printWords() { window.print(); },
@@ -1044,6 +1131,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.matches('[data-act="lang"]')) { setLang(el.value); return; }
+  if (el.matches('[data-act="roadCheck"]')) { const r = roadChecks(), st = el.dataset.st; r[st] = Object.assign({}, r[st], { [el.dataset.j]: el.checked }); Store.set('netw.road', r); S.progress.at = Date.now(); pushSoon(); render(); return; }
   if (el.matches('[data-act="range"]')) {
     S.settings.range = el.value; saveSettings(S.settings);
     S.cards.i = 0; S.quiz = null; S.sort = null;

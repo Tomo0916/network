@@ -90,7 +90,7 @@ for (const l of LANGS) {
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort()) {
     const part = (await imp(`text/${l}/${f}`)).default;
     for (const k of Object.keys(part)) if (k in dicts[l]) err(`${l}: "${k}" is in i18n/${l}.js and in text/${l}/${f}`);
-    const want = f === 'fig.js' ? 'fg.' : `ls.${f.replace('.js', '')}.`;
+    const want = f === 'fig.js' ? 'fg.' : f === 'road.js' ? 'rd.' : `ls.${f.replace('.js', '')}.`;
     for (const k of Object.keys(part)) if (!k.startsWith(want)) err(`text/${l}/${f}: "${k}" belongs in another file (keys here start with ${want})`);
     Object.assign(dicts[l], part);
   }
@@ -112,7 +112,9 @@ for (const l of LANGS) {
     if (typeof v !== 'string' || !v.trim()) { err(`${l}.js "${k}" is empty`); continue; }
     if (k in en && ph(v) !== ph(en[k])) err(`${l}.js "${k}": placeholders {${ph(v)}} ≠ English {${ph(en[k])}}`);
     const plain = v.replace(RUBY, '');
-    if (l !== 'ja' && l !== 'easy' && (l === 'zh' ? KANA.test(plain) : CJK.test(plain))) err(`${l}.js "${k}" contains Japanese: ${v}`);
+    /* the roadmap may quote what a Japanese Windows shows, in “…” */
+    const own = k.startsWith('rd.') ? plain.replace(/[“«][^”»]*[”»]/g, '') : plain;
+    if (l !== 'ja' && l !== 'easy' && (l === 'zh' ? KANA.test(own) : CJK.test(own))) err(`${l}.js "${k}" contains Japanese: ${v}`);
     if (l !== 'easy' && RUBY.test(v)) err(`${l}.js "${k}" uses furigana markup (only easy.js may)`);
     RUBY.lastIndex = 0;
     if (l === 'easy') {

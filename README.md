@@ -177,3 +177,9 @@ sw.js, manifest.webmanifest, icons/   オフライン対応・ホーム画面に
 ## GitHub Pages の設定
 
 Settings → Pages → Source を「Deploy from a branch」、Branch を `main` / `/ (root)` にする。
+
+## 学習ロードマップ（#/roadmap）
+- 7つの段階（パケットの旅：自分のPC → LAN → ルーター → インターネット → サーバー）。段階ごとに教科書の回、Windowsのコマンド演習（出力例と読み方・課題）、「できたらチェック」。
+- データは `js/roadmap.js`（STAGES・CMDS・FLOW・LINKS）、文章は `text/<言語>/road.js`（キーは rd.*）。文章の中の `[L23]` は第23回へのリンクになる。
+- 出力例は日本語のWindowsの表示。ほかの言語の説明では、画面の日本語を “…” で引用してよい（check.mjs が許可）。
+- 資格の情報は2026年11月時点。ときどき見直す。

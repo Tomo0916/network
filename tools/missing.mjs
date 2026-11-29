@@ -25,7 +25,7 @@ const all = {};
 for (const l of LANGS) all[l] = await load(l);
 const ja = all.ja.d, en = all.en.d;
 /* the file a missing key should go to */
-const target = (l, k) => k.startsWith('fg.') ? `text/${l}/fig.js` : /^ls\.(\d+)\./.test(k) ? `text/${l}/${k.split('.')[1]}.js` : `i18n/${l}.js`;
+const target = (l, k) => k.startsWith('fg.') ? `text/${l}/fig.js` : k.startsWith('rd.') ? `text/${l}/road.js` : /^ls\.(\d+)\./.test(k) ? `text/${l}/${k.split('.')[1]}.js` : `i18n/${l}.js`;
 const want = process.argv[2];
 if (want) {
   const out = {};
