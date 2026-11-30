@@ -1201,3 +1201,9 @@ svg tspan.ftr { font-size: .74em; font-weight: 500; fill-opacity: .78; font-fami
 .ck-x b { margin-right: 4px; }
 .ck-x.ok b { color: var(--ok); } .ck-x.ng b { color: var(--bad, #c0392b); }
 .ck-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 700; }
+/* subnet demo: the 32 bits always stay on one line; the stage gets more room and the cells shrink on narrow screens */
+.demo.sn-wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.sn-bits { flex-wrap: nowrap; }
+.sn-bits .b { flex: 1 1 0; min-width: 0; width: auto; max-width: 1.25em; }
+@media (max-width: 860px) { .demo.sn-wide { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .sn-stage { padding: 12px 10px; } .sn-bits { font-size: .74rem; } .sn-bits .b.dot { margin-right: 3px; } }

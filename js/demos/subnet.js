@@ -10,7 +10,7 @@ export default {
   id: 'subnet',
   mount(el, ctx) {
     const st = { ip: IPS[0], p: 24 };
-    el.innerHTML = `<div class="demo">
+    el.innerHTML = `<div class="demo sn-wide">
       <div class="stage card sn-stage"></div>
       <div class="demo-side">
         <div class="narr" aria-live="polite">${ctx.H('dm.snIntro')}</div>
