@@ -10,5 +10,15 @@ export default {
   "ls.2.p3": "Dengan email, chat, dan rapat video, kita bisa langsung menghubungi orang yang jauh. Tetapi karena semuanya terhubung, virus bisa menyebar dan informasi bisa bocor. Cara memakai jaringan dengan aman (keamanan) juga penting.",
   "ls.2.pt1": "Informasi bisa dibagi dan data terbaru selalu bisa dipakai.",
   "ls.2.pt2": "Perangkat seperti printer bisa dipakai bersama.",
-  "ls.2.pt3": "Bisa cepat berkomunikasi dengan orang jauh, tetapi harus memperhatikan keamanan."
+  "ls.2.pt3": "Bisa cepat berkomunikasi dengan orang jauh, tetapi harus memperhatikan keamanan.",
+  "ls.2.c1q": "Apa untungnya berbagi printer lewat jaringan?",
+  "ls.2.c1a": "Banyak orang memakai satu printer, hemat uang dan tempat",
+  "ls.2.c1b": "Pencetakan selalu lebih cepat",
+  "ls.2.c1c": "Tidak terkena virus",
+  "ls.2.c1x": "Dengan berbagi, tidak perlu satu untuk setiap orang. Kecepatan dan keamanan adalah hal lain.",
+  "ls.2.c2q": "Apa yang harus diperhatikan saat memakai jaringan?",
+  "ls.2.c2a": "Keamanan: virus dan kebocoran informasi",
+  "ls.2.c2b": "Kecerahan layar",
+  "ls.2.c2c": "Susunan keyboard",
+  "ls.2.c2x": "Karena terhubung, virus bisa menyebar dan informasi bisa bocor.",
 };

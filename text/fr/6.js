@@ -10,5 +10,15 @@ export default {
   "ls.6.p3": "Le LAN de la maison est lui aussi relié à Internet par la ligne d'un fournisseur d'accès (FAI). L'intérieur de la maison est un LAN ; la ligne à l'extérieur est un WAN. L'Internet que nous utilisons chaque jour est fait de LAN et de WAN ensemble.",
   "ls.6.pt1": "Un [[lan:LAN]] est un réseau dans une zone limitée, comme un bâtiment, géré par nous.",
   "ls.6.pt2": "Un [[wan:WAN]] relie des lieux éloignés avec les lignes d'un opérateur.",
-  "ls.6.pt3": "Internet est une combinaison de LAN et de WAN."
+  "ls.6.pt3": "Internet est une combinaison de LAN et de WAN.",
+  "ls.6.c1q": "Qu'est-ce qui relie un siège à Tokyo et une agence à Osaka ?",
+  "ls.6.c1a": "Un WAN",
+  "ls.6.c1b": "Un LAN",
+  "ls.6.c1c": "Une NIC",
+  "ls.6.c1x": "Un réseau qui relie des lieux éloignés est un WAN, avec des lignes louées à un opérateur.",
+  "ls.6.c2q": "Qu'est-ce qui décrit un LAN ?",
+  "ls.6.c2a": "Une petite zone comme un bâtiment, gérée par nous-mêmes",
+  "ls.6.c2b": "Il loue toujours une ligne d'opérateur",
+  "ls.6.c2c": "Il relie le monde entier",
+  "ls.6.c2x": "Un LAN couvre une petite zone (maison, école, étage de bureau) avec des appareils qu'on gère soi-même.",
 };

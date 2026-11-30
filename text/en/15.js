@@ -12,5 +12,15 @@ export default {
   "ls.15.cap3": "A NIC looks only at the destination MAC address to decide whether to take or drop a frame.",
   "ls.15.pt1": "A [[mac:MAC address]] is 48 bits: 24 bits of maker number and 24 bits of serial number.",
   "ls.15.pt2": "To one = [[unicast:unicast]], to everyone = [[broadcast:broadcast]], to a group = [[multicast:multicast]].",
-  "ls.15.pt3": "A NIC looks at the destination MAC address and drops the frame if it is not for it."
+  "ls.15.pt3": "A NIC looks at the destination MAC address and drops the frame if it is not for it.",
+  "ls.15.c1q": "How many bits is a MAC address?",
+  "ls.15.c1a": "48 bits",
+  "ls.15.c1b": "32 bits",
+  "ls.15.c1c": "8 bits",
+  "ls.15.c1x": "A MAC address is 48 bits: the first 24 are the maker's number, the last 24 the serial number.",
+  "ls.15.c2q": "Which sends to everyone on the same network?",
+  "ls.15.c2a": "Broadcast",
+  "ls.15.c2b": "Unicast",
+  "ls.15.c2c": "Multicast",
+  "ls.15.c2x": "To one device: unicast. To everyone: broadcast. To a group: multicast.",
 };

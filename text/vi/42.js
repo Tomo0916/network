@@ -11,5 +11,15 @@ export default {
   "ls.42.p3": "NAPT còn được gọi là IP masquerade. Hầu như router gia đình nào cũng có chức năng này, nên hằng ngày ta dùng nó mà không để ý.",
   "ls.42.pt1": "[[napt:NAPT]] đổi cùng lúc địa chỉ IP và số cổng.",
   "ls.42.pt2": "Nhiều thiết bị dùng chung một địa chỉ IP công cộng.",
-  "ls.42.pt3": "Muốn kết nối từ ngoài vào trong thì cài [[portfwd:chuyển tiếp cổng]]."
+  "ls.42.pt3": "Muốn kết nối từ ngoài vào trong thì cài [[portfwd:chuyển tiếp cổng]].",
+  "ls.42.c1q": "NAPT chuyển đổi gì?",
+  "ls.42.c1a": "Địa chỉ IP và số cổng",
+  "ls.42.c1b": "Chỉ địa chỉ MAC",
+  "ls.42.c1c": "Tên miền",
+  "ls.42.c1x": "Đổi cả số cổng nên nhiều máy dùng chung một địa chỉ công cộng.",
+  "ls.42.c2q": "Cài đặt nào cho bên ngoài kết nối tới máy chủ trong nhà?",
+  "ls.42.c2a": "Chuyển tiếp cổng",
+  "ls.42.c2b": "DHCP",
+  "ls.42.c2c": "ARP",
+  "ls.42.c2x": "Báo cho router: tới cổng này thì gửi cho máy này.",
 };

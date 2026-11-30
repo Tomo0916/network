@@ -12,5 +12,15 @@ export default {
   "ls.17.cap3": "hub တွင် အားလုံး collision domain တစ်ခုတည်း၊ switch တွင် port အလိုက် ခွဲသည်။",
   "ls.17.pt1": "switch သည် ပို့သူ MAC လိပ်စာနှင့် port ကို [[mactable:MAC လိပ်စာ ဇယား]] တွင် မှတ်သည်။",
   "ls.17.pt2": "ဦးတည်ရာ သိလျှင် port တစ်ခု ([[macfilter:filtering]])၊ မသိလျှင် port အားလုံး ([[flooding:flooding]])။",
-  "ls.17.pt3": "switch သည် အလွှာ 2 စက်။ port တစ်ခုစီ collision domain ခွဲသည်။"
+  "ls.17.pt3": "switch သည် အလွှာ 2 စက်။ port တစ်ခုစီ collision domain ခွဲသည်။",
+  "ls.17.c1q": "Switch က MAC လိပ်စာဇယားတွင် ဘာမှတ်သလဲ?",
+  "ls.17.c1a": "Source MAC လိပ်စာနှင့် ဝင်လာသော port",
+  "ls.17.c1b": "ဦးတည်ရာ IP လိပ်စာ",
+  "ls.17.c1c": "Domain အမည်",
+  "ls.17.c1x": "Frame ဝင်လာသော port နှင့် source MAC လိပ်စာကို ချိတ်၍ မှတ်သည်။",
+  "ls.17.c2q": "ဦးတည်ရာ MAC ဇယားတွင် မရှိလျှင် switch?",
+  "ls.17.c2a": "Port အားလုံးသို့ ပို့ (flooding)",
+  "ls.17.c2b": "Frame လွှင့်ပစ်",
+  "ls.17.c2c": "Router ကို မေး",
+  "ls.17.c2x": "မသိသော ဦးတည်ရာကို ဝင်လာသော port မှလွဲ၍ အားလုံးသို့ ပို့သည်။",
 };

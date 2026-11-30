@@ -11,5 +11,15 @@ export default {
   "ls.5.p3": "Saat menghubungkan ke tempat jauh dengan jalur dari operator, di pintu masuk jalur dipasang alat yang menyesuaikan sinyal dengan jalur. Alat ini disebut [[dce:DCE]] (perangkat terminal sirkuit data). ONU serat optik dan modem adalah contohnya. Perangkat yang mengirim data, seperti PC dan router, disebut DTE.",
   "ls.5.pt1": "Pintu ke jaringan adalah [[interface:antarmuka]]; di PC, itu adalah [[nic:NIC]].",
   "ls.5.pt2": "[[p2p:Point-to-point]] menghubungkan satu ke satu; pada [[multiaccess:multi-akses]], banyak perangkat terhubung.",
-  "ls.5.pt3": "[[dce:DCE]] dipasang di titik temu dengan jalur operator."
+  "ls.5.pt3": "[[dce:DCE]] dipasang di titik temu dengan jalur operator.",
+  "ls.5.c1q": "Bagian PC mana yang menjadi pintu ke jaringan?",
+  "ls.5.c1a": "NIC",
+  "ls.5.c1b": "CPU",
+  "ls.5.c1c": "Memori",
+  "ls.5.c1x": "NIC (kartu antarmuka jaringan) adalah antarmuka jaringan PC.",
+  "ls.5.c2q": "Banyak PC terhubung ke switch dan bisa berkomunikasi dengan siapa saja: jaringan apa ini?",
+  "ls.5.c2a": "Jaringan multi-akses",
+  "ls.5.c2b": "Point-to-point",
+  "ls.5.c2c": "Circuit switching",
+  "ls.5.c2x": "Point-to-point hanya menghubungkan dua perangkat; multi-akses: banyak perangkat berbagi satu jaringan.",
 };

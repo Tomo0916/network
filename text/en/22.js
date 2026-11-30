@@ -12,5 +12,15 @@ export default {
   "ls.22.cap3": "Data sent to 127.0.0.1 does not go out; it comes back to the same computer.",
   "ls.22.pt1": "In [[ipclass:classes]] A, B and C the network part is 8, 16 and 24 bits.",
   "ls.22.pt2": "Host part all 0s is the [[netaddr:network address]]; all 1s is the [[bcastaddr:broadcast address]].",
-  "ls.22.pt3": "[[loopback:Loopback addresses]] such as 127.0.0.1 mean the device itself."
+  "ls.22.pt3": "[[loopback:Loopback addresses]] such as 127.0.0.1 mean the device itself.",
+  "ls.22.c1q": "What is the address whose host portion is all 1s?",
+  "ls.22.c1a": "The broadcast address",
+  "ls.22.c1b": "The network address",
+  "ls.22.c1c": "The loopback address",
+  "ls.22.c1x": "Host portion all 0s: network address. All 1s: broadcast address.",
+  "ls.22.c2q": "What does 127.0.0.1 mean?",
+  "ls.22.c2a": "Yourself (the loopback address)",
+  "ls.22.c2b": "The router",
+  "ls.22.c2c": "The DNS server",
+  "ls.22.c2x": "Loopback addresses starting with 127 mean the device itself.",
 };

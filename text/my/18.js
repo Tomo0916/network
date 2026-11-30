@@ -12,5 +12,15 @@ export default {
   "ls.18.cap3": "A နှင့် B မှ တပြိုင်နက် ရောက်သော C အတွက် frame များကို switch က buffer တွင် ထား၍ တစ်ခုစီ ပို့သည်။",
   "ls.18.pt1": "[[halfduplex:Half duplex]] - ပို့ သို့မဟုတ် လက်ခံ တစ်ခုစီ။ [[fullduplex:Full duplex]] - နှစ်ခုလုံး တပြိုင်နက်။",
   "ls.18.pt2": "full duplex တွင် ပို့ကြိုးနှင့် လက်ခံကြိုး သီးခြား၍ တိုက်မိမှု မဖြစ်၊ [[csmacd:CSMA/CD]] မလို။",
-  "ls.18.pt3": "switch သည် [[buffering:buffering]] ဖြင့် တပြိုင်နက် ရောက်သော frame များကို အလှည့်ကျ ပို့သည်။"
+  "ls.18.pt3": "switch သည် [[buffering:buffering]] ဖြင့် တပြိုင်နက် ရောက်သော frame များကို အလှည့်ကျ ပို့သည်။",
+  "ls.18.c1q": "Full duplex တွင် CSMA/CD ဘာကြောင့် မလိုသလဲ?",
+  "ls.18.c1a": "ပို့လိုင်းနှင့် လက်ခံလိုင်း သီးခြားဖြစ်၍ မတိုက်",
+  "ls.18.c1b": "နှေးသောကြောင့်",
+  "ls.18.c1c": "Hub သုံးသောကြောင့်",
+  "ls.18.c1x": "Full duplex တွင် တစ်ပြိုင်နက် ပို့လည်း မတိုက်ပါ။",
+  "ls.18.c2q": "တစ်ပြိုင်နက် ရောက်လာသော frame များကို switch က အလှည့်ကျ ပို့ပုံ?",
+  "ls.18.c2a": "Buffering",
+  "ls.18.c2b": "Encapsulation",
+  "ls.18.c2c": "Flooding",
+  "ls.18.c2x": "Switch က frame ကို ခဏသိမ်း၍ အလှည့်ကျ ပို့သည်။",
 };

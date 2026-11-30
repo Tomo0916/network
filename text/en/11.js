@@ -13,5 +13,15 @@ export default {
   "ls.11.cap4": "The sending NIC turns bits into a signal; the receiving NIC turns the signal back into bits.",
   "ls.11.pt1": "Layer 1 turns bits into signals and carries them to the next device.",
   "ls.11.pt2": "What carries a signal is the [[media:transmission medium]]: LAN cable, optical fiber, radio waves and so on.",
-  "ls.11.pt3": "The [[nic:NIC]] converts between bits and signals. Speed is shown in [[bps:bps]]."
+  "ls.11.pt3": "The [[nic:NIC]] converts between bits and signals. Speed is shown in [[bps:bps]].",
+  "ls.11.c1q": "What is the job of layer 1?",
+  "ls.11.c1a": "Turning bits into signals and carrying them to the next device",
+  "ls.11.c1b": "Choosing the way to the destination",
+  "ls.11.c1c": "Handing data to the app",
+  "ls.11.c1x": "Layer 1 (physical) turns 0s and 1s into electric, light or radio signals and carries them.",
+  "ls.11.c2q": "Which part converts between bits and signals?",
+  "ls.11.c2a": "The NIC",
+  "ls.11.c2b": "The router",
+  "ls.11.c2c": "The DNS server",
+  "ls.11.c2x": "A PC's NIC turns bits into signals and signals back into bits.",
 };

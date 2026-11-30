@@ -11,5 +11,15 @@ export default {
   "ls.28.p3": "There is not always just one way to the destination. Each time a router receives a packet, it looks at the destination IP address and decides which router to pass it to next. This is called [[routing:routing]]. Watch a packet travel from router to router in the animation below.",
   "ls.28.pt1": "The [[ipaddress:IP address]] stays the same; the [[mac:MAC address]] changes on each link.",
   "ls.28.pt2": "Passing one router is one [[hop:hop]].",
-  "ls.28.pt3": "Deciding where to send a packet next is [[routing:routing]]."
+  "ls.28.pt3": "Deciding where to send a packet next is [[routing:routing]].",
+  "ls.28.c1q": "Which is rewritten each time a router is passed?",
+  "ls.28.c1a": "The MAC addresses",
+  "ls.28.c1b": "The destination IP address",
+  "ls.28.c1c": "The source IP address",
+  "ls.28.c1x": "The IP addresses stay the same to the end; the MAC addresses are rewritten on each link.",
+  "ls.28.c2q": "A packet passed three routers to arrive. What is the hop count?",
+  "ls.28.c2a": "3",
+  "ls.28.c2b": "1",
+  "ls.28.c2c": "4",
+  "ls.28.c2x": "Passing one router is one hop.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.35.p3": "Saat tidak bisa berkomunikasi, periksa dari yang terdekat dulu. Apakah ping sampai ke default gateway? Lalu ke server di luar? Jika tidak, tracert menunjukkan sampai router mana paket pergi, sehingga lokasi masalah bisa dipersempit. Ingat, ada perangkat yang tidak menjawab ICMP demi keamanan.",
   "ls.35.pt1": "[[ping:ping]] memeriksa apakah paket sampai, dengan Echo Request dan Echo Reply.",
   "ls.35.pt2": "[[tracert:tracert]] menaikkan TTL bertahap untuk mencari jalan.",
-  "ls.35.pt3": "Memeriksa dari yang terdekat mempersempit lokasi masalah."
+  "ls.35.pt3": "Memeriksa dari yang terdekat mempersempit lokasi masalah.",
+  "ls.35.c1q": "Apa yang bisa diketahui dengan ping?",
+  "ls.35.c1a": "Apakah lawan terjangkau, dan waktu pulang-pergi",
+  "ls.35.c1b": "Alamat MAC lawan",
+  "ls.35.c1c": "Jalan yang dilewati",
+  "ls.35.c1x": "ping mengirim Echo Request dan melihat Echo Reply serta waktunya. Jalannya dengan tracert.",
+  "ls.35.c2q": "Mengapa tracert menaikkan TTL satu per satu?",
+  "ls.35.c2a": "Agar setiap router di jalan bergiliran mengirim Time Exceeded",
+  "ls.35.c2b": "Agar lebih cepat",
+  "ls.35.c2c": "Agar lawan tidak terbebani",
+  "ls.35.c2x": "TTL=1 dibuang di router pertama, TTL=2 di router kedua… jawaban menunjukkan jalannya.",
 };

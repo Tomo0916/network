@@ -11,5 +11,15 @@ export default {
   "ls.39.p3": "When a browser connects to a web server, the destination port is 443, but the source port is a free number (for example 50123) chosen automatically. The answer comes back to that number, so the browser can tell its tabs apart however many are open.",
   "ls.39.pt1": "A [[port:port number]] tells apart the services inside a computer.",
   "ls.39.pt2": "0–1023 are [[wellknown:well-known ports]] (HTTP 80, HTTPS 443, …).",
-  "ls.39.pt3": "The sender's port number is a free number chosen automatically."
+  "ls.39.pt3": "The sender's port number is a free number chosen automatically.",
+  "ls.39.c1q": "What is the well-known port of HTTPS?",
+  "ls.39.c1a": "443",
+  "ls.39.c1b": "80",
+  "ls.39.c1c": "25",
+  "ls.39.c1x": "HTTP is 80, HTTPS 443 and SMTP 25.",
+  "ls.39.c2q": "Which source port does a browser use?",
+  "ls.39.c2a": "A free number chosen automatically",
+  "ls.39.c2b": "Always 443",
+  "ls.39.c2c": "Always 0",
+  "ls.39.c2x": "The destination is 443, but the source is a free number (e.g. 50123) chosen automatically.",
 };

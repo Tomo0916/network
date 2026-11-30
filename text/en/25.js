@@ -12,5 +12,15 @@ export default {
   "ls.25.cap3": "Ask for more time at about half of the lease. Give it back when you stop using it.",
   "ls.25.pt1": "[[dhcp:DHCP]] gives out settings such as IP addresses automatically.",
   "ls.25.pt2": "Four messages: DISCOVER → OFFER → REQUEST → ACK.",
-  "ls.25.pt3": "Addresses are lent for a limited time (the lease)."
+  "ls.25.pt3": "Addresses are lent for a limited time (the lease).",
+  "ls.25.c1q": "In what order are DHCP messages sent?",
+  "ls.25.c1a": "DISCOVER → OFFER → REQUEST → ACK",
+  "ls.25.c1b": "REQUEST → ACK → DISCOVER → OFFER",
+  "ls.25.c1c": "OFFER → DISCOVER → ACK → REQUEST",
+  "ls.25.c1x": "Search, offer, request, confirm.",
+  "ls.25.c2q": "What is an IP address handed out by DHCP?",
+  "ls.25.c2a": "A loan with a time limit (a lease)",
+  "ls.25.c2b": "Yours forever",
+  "ls.25.c2c": "Changed every second",
+  "ls.25.c2x": "The address is leased; when the time is up, it is renewed or returned.",
 };

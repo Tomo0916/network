@@ -15,5 +15,15 @@ export default {
   "ls.12.cap4": "Le répéteur rend sa force d'origine à un signal affaibli et le renvoie.",
   "ls.12.pt1": "[[attenuation:Atténuation]] : le signal s'affaiblit avec la distance ; les câbles ont donc une longueur maximale.",
   "ls.12.pt2": "[[noise:Bruit]] : de l'électricité parasite déforme le signal.",
-  "ls.12.pt3": "[[collision:Collision]] : des signaux envoyés en même temps se superposent et sont détruits. Contre l'atténuation : le [[repeater:répéteur]]."
+  "ls.12.pt3": "[[collision:Collision]] : des signaux envoyés en même temps se superposent et sont détruits. Contre l'atténuation : le [[repeater:répéteur]].",
+  "ls.12.c1q": "Que se passe-t-il si un câble est trop long ?",
+  "ls.12.c1a": "Le signal s'atténue et les 0 et 1 deviennent illisibles",
+  "ls.12.c1b": "La communication est plus rapide",
+  "ls.12.c1c": "Les collisions disparaissent",
+  "ls.12.c1x": "Le signal s'affaiblit avec la distance (atténuation) : la longueur des câbles est limitée.",
+  "ls.12.c2q": "Quel appareil remet un signal affaibli à sa force d'origine ?",
+  "ls.12.c2a": "Un répéteur",
+  "ls.12.c2b": "Un routeur",
+  "ls.12.c2c": "Un serveur DNS",
+  "ls.12.c2x": "Le répéteur nettoie le signal affaibli et le renvoie à pleine force.",
 };

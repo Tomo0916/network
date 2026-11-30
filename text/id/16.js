@@ -12,5 +12,15 @@ export default {
   "ls.16.cap3": "Alur CSMA/CD: dengarkan sebelum kirim; setelah tabrakan, tunggu waktu acak lalu dengarkan lagi.",
   "ls.16.pt1": "Frame Ethernet: preamble, MAC tujuan, MAC asal, tipe, data, FCS.",
   "ls.16.pt2": "[[fcs:FCS]] menemukan frame rusak agar bisa dibuang.",
-  "ls.16.pt3": "[[csmacd:CSMA/CD]]: dengarkan sebelum kirim; setelah tabrakan, tunggu waktu acak lalu kirim ulang."
+  "ls.16.pt3": "[[csmacd:CSMA/CD]]: dengarkan sebelum kirim; setelah tabrakan, tunggu waktu acak lalu kirim ulang.",
+  "ls.16.c1q": "Untuk apa FCS?",
+  "ls.16.c1a": "Menemukan frame yang rusak",
+  "ls.16.c1b": "Menentukan tujuan",
+  "ls.16.c1c": "Menyamakan waktu",
+  "ls.16.c1x": "Penerima menghitung ulang FCS dan membuang frame jika tidak cocok.",
+  "ls.16.c2q": "Pada CSMA/CD, apa yang dilakukan setelah tabrakan?",
+  "ls.16.c2a": "Menunggu waktu acak lalu mengirim ulang",
+  "ls.16.c2b": "Langsung mengirim ulang bersamaan",
+  "ls.16.c2c": "Berhenti mengirim",
+  "ls.16.c2x": "Jika semua menunggu waktu yang sama, akan bertabrakan lagi.",
 };

@@ -10,5 +10,15 @@ export default {
   "ls.6.p3": "LAN ở nhà cũng nối ra Internet qua đường truyền của nhà cung cấp dịch vụ (ISP). Trong nhà là LAN, đường truyền bên ngoài là WAN. Internet ta dùng hằng ngày cũng được tạo nên từ LAN và WAN.",
   "ls.6.pt1": "[[lan:LAN]] là mạng trong phạm vi hẹp như một tòa nhà, do mình tự quản lý.",
   "ls.6.pt2": "[[wan:WAN]] nối những nơi xa nhau bằng đường truyền của nhà mạng.",
-  "ls.6.pt3": "Internet là sự kết hợp của LAN và WAN."
+  "ls.6.pt3": "Internet là sự kết hợp của LAN và WAN.",
+  "ls.6.c1q": "Cái gì nối trụ sở ở Tokyo với chi nhánh ở Osaka?",
+  "ls.6.c1a": "WAN",
+  "ls.6.c1b": "LAN",
+  "ls.6.c1c": "NIC",
+  "ls.6.c1x": "Mạng nối những nơi xa nhau là WAN, thuê đường truyền của nhà mạng.",
+  "ls.6.c2q": "Đặc điểm của LAN là gì?",
+  "ls.6.c2a": "Phạm vi hẹp như một tòa nhà, tự mình quản lý",
+  "ls.6.c2b": "Luôn thuê đường của nhà mạng",
+  "ls.6.c2c": "Nối toàn thế giới",
+  "ls.6.c2x": "LAN là mạng ở nhà, trường, một tầng văn phòng, thiết bị do mình chuẩn bị và quản lý.",
 };

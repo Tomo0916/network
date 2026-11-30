@@ -11,5 +11,15 @@ export default {
   "ls.40.p3": "A DNS question ends in one exchange, so setting up a connection would be wasted work. In video streaming and voice calls, data that arrives late is useless, so sending the next data matters more than resending. Communication like this uses UDP.",
   "ls.40.pt1": "[[udp:UDP]] sends at once without a connection.",
   "ls.40.pt2": "No checking, no resending. The header is only 8 bytes.",
-  "ls.40.pt3": "Used where speed matters: DNS, video, voice calls."
+  "ls.40.pt3": "Used where speed matters: DNS, video, voice calls.",
+  "ls.40.c1q": "How big is the UDP header?",
+  "ls.40.c1a": "8 bytes",
+  "ls.40.c1b": "20 bytes",
+  "ls.40.c1c": "48 bytes",
+  "ls.40.c1x": "The UDP header is just 8 bytes: source port, destination port, length and checksum.",
+  "ls.40.c2q": "What happens if UDP data is lost on the way?",
+  "ls.40.c2a": "It is not resent",
+  "ls.40.c2b": "It is always resent",
+  "ls.40.c2c": "The connection is made again",
+  "ls.40.c2x": "UDP neither checks nor resends, which makes it light and fast.",
 };

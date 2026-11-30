@@ -11,5 +11,15 @@ export default {
   "ls.21.p3": "Bagian jaringan seperti nama kota, dan bagian host seperti nomor rumah. Surat dibawa dulu ke kota, lalu rumah dicari dengan nomornya. [[router:Router]] juga melihat bagian jaringan terlebih dahulu dan membawa paket ke jaringan tujuan.",
   "ls.21.pt1": "[[ipaddress:Alamat IP]] IPv4 panjangnya 32 bit, ditulis sebagai empat angka desimal 8 bit.",
   "ls.21.pt2": "Depan: [[netpart:bagian jaringan]] (jaringan mana). Belakang: [[hostpart:bagian host]] (perangkat mana).",
-  "ls.21.pt3": "Router melihat bagian jaringan terlebih dahulu."
+  "ls.21.pt3": "Router melihat bagian jaringan terlebih dahulu.",
+  "ls.21.c1q": "Alamat IPv4 berapa bit?",
+  "ls.21.c1a": "32 bit",
+  "ls.21.c1b": "48 bit",
+  "ls.21.c1c": "128 bit",
+  "ls.21.c1x": "IPv4 32 bit, ditulis sebagai empat angka desimal 8 bit.",
+  "ls.21.c2q": "Apa yang ditunjukkan bagian jaringan alamat IP?",
+  "ls.21.c2a": "Jaringan yang mana",
+  "ls.21.c2b": "Perangkat yang mana",
+  "ls.21.c2c": "Aplikasi yang mana",
+  "ls.21.c2x": "Bagian jaringan menunjukkan jaringan; bagian host menunjukkan perangkat di dalamnya.",
 };

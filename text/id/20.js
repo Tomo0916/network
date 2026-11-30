@@ -12,5 +12,15 @@ export default {
   "ls.20.cap3": "Router membuka frame, mengeluarkan paket, lalu memasukkannya ke frame baru untuk bagian berikutnya.",
   "ls.20.pt1": "[[ip:IP]] adalah protokol utama lapisan 3. IP tidak memeriksa apakah data sampai.",
   "ls.20.pt2": "[[header:Header]] [[packet:paket]] IP berisi alamat IP sumber dan tujuan, dan lain-lain.",
-  "ls.20.pt3": "Frame dibuat ulang di setiap bagian, tetapi tujuan paket IP tidak berubah."
+  "ls.20.pt3": "Frame dibuat ulang di setiap bagian, tetapi tujuan paket IP tidak berubah.",
+  "ls.20.c1q": "Apakah IP memeriksa data sudah sampai?",
+  "ls.20.c1a": "Tidak (itu tugas lapisan atas)",
+  "ls.20.c1b": "Ya, dan selalu mengirim ulang",
+  "ls.20.c1c": "Hanya jika tujuan dekat",
+  "ls.20.c1x": "IP fokus mengantar; memeriksa dan mengirim ulang diserahkan ke TCP dan lainnya.",
+  "ls.20.c2q": "Saat melewati router, alamat IP tujuan paket bagaimana?",
+  "ls.20.c2a": "Tetap sama",
+  "ls.20.c2b": "Berubah di setiap router",
+  "ls.20.c2c": "Hilang",
+  "ls.20.c2x": "Frame dibuat ulang di setiap ruas, tetapi alamat IP tujuan tetap.",
 };

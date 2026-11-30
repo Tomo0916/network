@@ -10,5 +10,15 @@ export default {
   "ls.10.p3": "Di kelas ini, kita mengikuti lapisan model OSI dan belajar dari bawah ke atas. Bab 2 tentang lapisan 1 dan 2 (sinyal dan Ethernet), bab 3 tentang lapisan 3 (IP), bab 4 tentang routing, dan bab 5 tentang lapisan 4 ke atas (TCP, UDP, dan aplikasi).",
   "ls.10.pt1": "[[tcpip:Model TCP/IP]] adalah model 4 lapisan yang dipakai di Internet.",
   "ls.10.pt2": "3 lapisan atas OSI menjadi lapisan aplikasi; 2 lapisan bawah menjadi lapisan antarmuka jaringan.",
-  "ls.10.pt3": "Kelas ini berjalan dari lapisan bawah ke atas."
+  "ls.10.pt3": "Kelas ini berjalan dari lapisan bawah ke atas.",
+  "ls.10.c1q": "Model TCP/IP punya berapa lapisan?",
+  "ls.10.c1a": "4",
+  "ls.10.c1b": "7",
+  "ls.10.c1c": "2",
+  "ls.10.c1x": "Dari bawah: antarmuka jaringan, internet, transport, aplikasi.",
+  "ls.10.c2q": "Di model TCP/IP, tiga lapisan atas OSI menjadi apa?",
+  "ls.10.c2a": "Satu lapisan aplikasi",
+  "ls.10.c2b": "Lapisan internet",
+  "ls.10.c2c": "Hilang",
+  "ls.10.c2x": "Model TCP/IP menggabungkan tiga lapisan atas menjadi satu lapisan aplikasi.",
 };

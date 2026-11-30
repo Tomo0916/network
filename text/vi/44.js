@@ -11,5 +11,15 @@ export default {
   "ls.44.p3": "Hiểu cơ chế của mạng, bạn sẽ thấy chiếc điện thoại và trang web dùng hằng ngày thật sự hoạt động thế nào. Hãy thử trên máy tính của mình với phần luyện lệnh trong lộ trình.",
   "ls.44.pt1": "Mỗi tầng có tên gọi dữ liệu riêng: bit, frame, gói tin, segment.",
   "ls.44.pt2": "Kiểm tra sự cố từ tầng dưới lên.",
-  "ls.44.pt3": "Hãy thử những gì đã học trên máy của mình với phần luyện lệnh."
+  "ls.44.pt3": "Hãy thử những gì đã học trên máy của mình với phần luyện lệnh.",
+  "ls.44.c1q": "Dữ liệu ở tầng 3 gọi là gì?",
+  "ls.44.c1a": "Gói tin",
+  "ls.44.c1b": "Frame",
+  "ls.44.c1c": "Segment",
+  "ls.44.c1x": "L2: frame. L3: gói tin. L4: segment.",
+  "ls.44.c2q": "Khi không liên lạc được, nên kiểm tra gì trước?",
+  "ls.44.c2a": "Các tầng dưới (cáp, đèn)",
+  "ls.44.c2b": "Cài đặt ứng dụng",
+  "ls.44.c2c": "Chỉ tầng trên cùng",
+  "ls.44.c2x": "Tầng dưới có vấn đề thì mọi tầng trên đều không chạy, nên kiểm tra từ L1.",
 };

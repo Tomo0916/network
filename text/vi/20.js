@@ -12,5 +12,15 @@ export default {
   "ls.20.cap3": "Router mở frame, lấy gói tin ra và đặt vào frame mới cho đoạn tiếp theo.",
   "ls.20.pt1": "[[ip:IP]] là giao thức tiêu biểu của tầng 3, không kiểm tra dữ liệu đã tới chưa.",
   "ls.20.pt2": "[[header:Header]] của [[packet:gói tin]] IP ghi địa chỉ IP nguồn và đích, v.v.",
-  "ls.20.pt3": "Frame được làm lại ở mỗi đoạn, nhưng đích của gói tin IP không đổi."
+  "ls.20.pt3": "Frame được làm lại ở mỗi đoạn, nhưng đích của gói tin IP không đổi.",
+  "ls.20.c1q": "IP có kiểm tra dữ liệu đã tới không?",
+  "ls.20.c1a": "Không (đó là việc của tầng trên)",
+  "ls.20.c1b": "Có, và luôn gửi lại",
+  "ls.20.c1c": "Chỉ khi đích ở gần",
+  "ls.20.c1x": "IP tập trung vào việc chuyển; kiểm tra và gửi lại là việc của TCP…",
+  "ls.20.c2q": "Đi qua router, địa chỉ IP đích của gói tin thế nào?",
+  "ls.20.c2a": "Không đổi",
+  "ls.20.c2b": "Đổi ở mỗi router",
+  "ls.20.c2c": "Biến mất",
+  "ls.20.c2x": "Frame được làm lại ở mỗi đoạn, nhưng địa chỉ IP đích giữ nguyên.",
 };

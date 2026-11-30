@@ -12,5 +12,15 @@ export default {
   "ls.24.cap3": "Quatre réseaux /24 qui se suivent sont regroupés en un seul /22.",
   "ls.24.pt1": "Le [[cidr:CIDR]] choisit librement la longueur de la partie réseau, sans classes.",
   "ls.24.pt2": "Une [[prefix:longueur de préfixe]] comme « /26 » donne le nombre de bits de la partie réseau.",
-  "ls.24.pt3": "On peut regrouper des réseaux voisins pour réduire le nombre de routes."
+  "ls.24.pt3": "On peut regrouper des réseaux voisins pour réduire le nombre de routes.",
+  "ls.24.c1q": "Que signifie « /26 » ?",
+  "ls.24.c1a": "La partie réseau fait 26 bits",
+  "ls.24.c1b": "26 hôtes",
+  "ls.24.c1c": "26 classes",
+  "ls.24.c1x": "Le nombre après / (longueur de préfixe) est le nombre de bits de la partie réseau.",
+  "ls.24.c2q": "Quel est l'avantage de CIDR ?",
+  "ls.24.c2a": "Découper des réseaux à la bonne taille et regrouper les routes",
+  "ls.24.c2b": "Des adresses de 64 bits",
+  "ls.24.c2c": "Plus besoin de DNS",
+  "ls.24.c2x": "Sans classes, on gaspille moins et on peut regrouper des réseaux voisins en une route.",
 };

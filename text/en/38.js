@@ -11,5 +11,15 @@ export default {
   "ls.38.p3": "In each ACK, the receiver tells the window size it can take now. When the receiver is busy, the window gets smaller and the sender sends less. In this way the receiver does not overflow.",
   "ls.38.pt1": "An [[ack:ACK]] is the answer “it arrived”.",
   "ls.38.pt2": "With [[window:window control]], several segments are sent without waiting for each ACK.",
-  "ls.38.pt3": "If no ACK comes, the segment is sent again."
+  "ls.38.pt3": "If no ACK comes, the segment is sent again.",
+  "ls.38.c1q": "What happens when the window size is large?",
+  "ls.38.c1a": "More can be sent without waiting for ACKs, so it is faster",
+  "ls.38.c1b": "It waits after each one",
+  "ls.38.c1c": "Resending increases",
+  "ls.38.c1x": "The window is how much may be sent in a row without waiting for an ACK.",
+  "ls.38.c2q": "What does TCP do when no ACK comes after a set time?",
+  "ls.38.c2a": "Sends that segment again",
+  "ls.38.c2b": "Stops sending",
+  "ls.38.c2c": "Makes a new connection",
+  "ls.38.c2x": "It assumes the segment was lost and resends it.",
 };

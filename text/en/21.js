@@ -11,5 +11,15 @@ export default {
   "ls.21.p3": "The network part is like the name of a town, and the host part is like the house number. Mail is first carried to the town, and then the house is found by its number. A [[router:router]] also looks at the network part first and carries the packet to the destination network.",
   "ls.21.pt1": "An IPv4 [[ipaddress:IP address]] is 32 bits, written as four decimal numbers of 8 bits each.",
   "ls.21.pt2": "The front is the [[netpart:network part]] (which network); the back is the [[hostpart:host part]] (which device).",
-  "ls.21.pt3": "A router looks at the network part first."
+  "ls.21.pt3": "A router looks at the network part first.",
+  "ls.21.c1q": "How many bits is an IPv4 address?",
+  "ls.21.c1a": "32 bits",
+  "ls.21.c1b": "48 bits",
+  "ls.21.c1c": "128 bits",
+  "ls.21.c1x": "IPv4 is 32 bits, written as four decimal numbers of 8 bits each.",
+  "ls.21.c2q": "What does the network portion of an IP address show?",
+  "ls.21.c2a": "Which network",
+  "ls.21.c2b": "Which device",
+  "ls.21.c2c": "Which app",
+  "ls.21.c2x": "The network portion in front shows the network; the host portion behind shows the device in it.",
 };

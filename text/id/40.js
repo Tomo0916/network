@@ -11,5 +11,15 @@ export default {
   "ls.40.p3": "Pertanyaan DNS selesai dalam satu kali tukar pesan, jadi membuat koneksi hanya buang tenaga. Pada streaming video dan panggilan suara, data yang datang terlambat tidak berguna, jadi mengirim data berikutnya lebih penting daripada mengirim ulang. Komunikasi seperti ini memakai UDP.",
   "ls.40.pt1": "[[udp:UDP]] langsung mengirim tanpa koneksi.",
   "ls.40.pt2": "Tanpa pemeriksaan, tanpa kirim ulang. Header hanya 8 byte.",
-  "ls.40.pt3": "Dipakai saat kecepatan penting: DNS, video, panggilan suara."
+  "ls.40.pt3": "Dipakai saat kecepatan penting: DNS, video, panggilan suara.",
+  "ls.40.c1q": "Berapa ukuran header UDP?",
+  "ls.40.c1a": "8 byte",
+  "ls.40.c1b": "20 byte",
+  "ls.40.c1c": "48 byte",
+  "ls.40.c1x": "Hanya 8 byte: port sumber, port tujuan, panjang, checksum.",
+  "ls.40.c2q": "Jika data UDP hilang di jalan?",
+  "ls.40.c2a": "Tidak dikirim ulang",
+  "ls.40.c2b": "Selalu dikirim ulang",
+  "ls.40.c2c": "Koneksi dibuat ulang",
+  "ls.40.c2x": "UDP tidak memeriksa dan tidak mengirim ulang, jadi ringan dan cepat.",
 };

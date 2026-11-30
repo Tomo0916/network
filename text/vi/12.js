@@ -15,5 +15,15 @@ export default {
   "ls.12.cap4": "Bộ lặp đưa tín hiệu đã yếu về cường độ ban đầu rồi gửi tiếp.",
   "ls.12.pt1": "[[attenuation:Suy hao]]: tín hiệu càng đi xa càng yếu, nên cáp có chiều dài tối đa.",
   "ls.12.pt2": "[[noise:Nhiễu]]: dòng điện thừa từ bên ngoài làm méo tín hiệu.",
-  "ls.12.pt3": "[[collision:Xung đột]]: tín hiệu gửi cùng lúc chồng lên nhau và hỏng. Khắc phục suy hao bằng [[repeater:bộ lặp]]."
+  "ls.12.pt3": "[[collision:Xung đột]]: tín hiệu gửi cùng lúc chồng lên nhau và hỏng. Khắc phục suy hao bằng [[repeater:bộ lặp]].",
+  "ls.12.c1q": "Cáp quá dài thì sao?",
+  "ls.12.c1a": "Tín hiệu suy hao, không đọc được 0 và 1",
+  "ls.12.c1b": "Truyền nhanh hơn",
+  "ls.12.c1c": "Hết xung đột",
+  "ls.12.c1x": "Tín hiệu càng đi xa càng yếu (suy hao), nên độ dài cáp có giới hạn.",
+  "ls.12.c2q": "Thiết bị nào khôi phục tín hiệu yếu rồi gửi tiếp?",
+  "ls.12.c2a": "Bộ lặp",
+  "ls.12.c2b": "Router",
+  "ls.12.c2c": "Máy chủ DNS",
+  "ls.12.c2x": "Bộ lặp chỉnh lại tín hiệu yếu và gửi đi với cường độ ban đầu.",
 };

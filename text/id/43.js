@@ -11,5 +11,15 @@ export default {
   "ls.43.p3": "Lapisan aplikasi punya banyak protokol sesuai tujuan: HTTP dan HTTPS untuk web, SMTP untuk mengirim email, POP3 dan IMAP untuk menerimanya, DNS untuk nama, DHCP untuk membagikan alamat. Semuanya dikirim memakai TCP atau UDP di lapisan bawahnya.",
   "ls.43.pt1": "[[session:Lapisan sesi]] mengatur awal dan akhir komunikasi.",
   "ls.43.pt2": "[[presentation:Lapisan presentasi]] menyamakan bentuk data: kode karakter, enkripsi.",
-  "ls.43.pt3": "[[application:Lapisan aplikasi]] berisi aturan layanan, seperti HTTP dan SMTP."
+  "ls.43.pt3": "[[application:Lapisan aplikasi]] berisi aturan layanan, seperti HTTP dan SMTP.",
+  "ls.43.c1q": "Lapisan mana yang menyamakan bentuk data (kode karakter, enkripsi)?",
+  "ls.43.c1a": "Lapisan presentasi",
+  "ls.43.c1b": "Lapisan sesi",
+  "ls.43.c1c": "Lapisan transport",
+  "ls.43.c1x": "Lapisan presentasi menyamakan cara data ditampilkan.",
+  "ls.43.c2q": "Protokol lapisan aplikasi untuk mengirim email?",
+  "ls.43.c2a": "SMTP",
+  "ls.43.c2b": "DNS",
+  "ls.43.c2c": "DHCP",
+  "ls.43.c2x": "Mengirim: SMTP. Menerima: POP3 atau IMAP.",
 };

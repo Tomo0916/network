@@ -12,5 +12,15 @@ export default {
   "ls.25.cap3": "On demande une prolongation vers la moitié du bail. On rend l'adresse quand on ne l'utilise plus.",
   "ls.25.pt1": "[[dhcp:DHCP]] distribue automatiquement des réglages comme l'adresse IP.",
   "ls.25.pt2": "Quatre messages : DISCOVER → OFFER → REQUEST → ACK.",
-  "ls.25.pt3": "Les adresses sont prêtées pour une durée limitée (le bail)."
+  "ls.25.pt3": "Les adresses sont prêtées pour une durée limitée (le bail).",
+  "ls.25.c1q": "Dans quel ordre sont les messages DHCP ?",
+  "ls.25.c1a": "DISCOVER → OFFER → REQUEST → ACK",
+  "ls.25.c1b": "REQUEST → ACK → DISCOVER → OFFER",
+  "ls.25.c1c": "OFFER → DISCOVER → ACK → REQUEST",
+  "ls.25.c1x": "Chercher, proposer, demander, confirmer.",
+  "ls.25.c2q": "Qu'est-ce qu'une adresse IP donnée par DHCP ?",
+  "ls.25.c2a": "Un prêt limité dans le temps (bail)",
+  "ls.25.c2b": "À vous pour toujours",
+  "ls.25.c2c": "Changée chaque seconde",
+  "ls.25.c2x": "L'adresse est prêtée : à l'échéance, on la prolonge ou on la rend.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.30.p3": "Jika default gateway tidak ada atau salah, PC masih bisa berkomunikasi di dalam jaringannya, tetapi tidak bisa ke Internet. Saat “bisa ke PC sebelah tetapi web tidak terbuka”, periksa pengaturan gateway.",
   "ls.30.pt1": "[[gateway:Default gateway]] adalah router pintu keluar dari jaringan.",
   "ls.30.pt2": "Jaringan sama: kirim langsung. Jaringan lain: kirim ke gateway.",
-  "ls.30.pt3": "Jika gateway salah, jaringan luar tidak bisa dijangkau."
+  "ls.30.pt3": "Jika gateway salah, jaringan luar tidak bisa dijangkau.",
+  "ls.30.c1q": "Bagaimana PC mengirim ke lawan di jaringan yang sama?",
+  "ls.30.c1a": "Langsung",
+  "ls.30.c1b": "Selalu ke default gateway",
+  "ls.30.c1c": "Ke server DNS",
+  "ls.30.c1x": "Di jaringan yang sama, PC mencari alamat MAC lalu mengirim langsung.",
+  "ls.30.c2q": "“Bisa ke PC sebelah tetapi web tidak terbuka.” Apa yang dicek dulu?",
+  "ls.30.c2a": "Pengaturan default gateway",
+  "ls.30.c2b": "Kabel monitor",
+  "ls.30.c2c": "Keyboard",
+  "ls.30.c2x": "Tidak bisa keluar jaringan, jadi curigai pintu keluarnya: gateway.",
 };

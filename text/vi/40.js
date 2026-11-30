@@ -11,5 +11,15 @@ export default {
   "ls.40.p3": "Truy vấn DNS kết thúc trong một lần trao đổi, nên tạo kết nối là phí công. Trong phát video và gọi thoại, dữ liệu tới muộn không dùng được, nên gửi dữ liệu tiếp theo quan trọng hơn gửi lại. Những kiểu truyền thông này dùng UDP.",
   "ls.40.pt1": "[[udp:UDP]] gửi ngay mà không tạo kết nối.",
   "ls.40.pt2": "Không kiểm tra, không gửi lại. Header chỉ 8 byte.",
-  "ls.40.pt3": "Dùng khi cần nhanh: DNS, video, gọi thoại."
+  "ls.40.pt3": "Dùng khi cần nhanh: DNS, video, gọi thoại.",
+  "ls.40.c1q": "Header UDP lớn bao nhiêu?",
+  "ls.40.c1a": "8 byte",
+  "ls.40.c1b": "20 byte",
+  "ls.40.c1c": "48 byte",
+  "ls.40.c1x": "Chỉ 8 byte: cổng nguồn, cổng đích, độ dài, checksum.",
+  "ls.40.c2q": "Dữ liệu UDP mất trên đường thì sao?",
+  "ls.40.c2a": "Không gửi lại",
+  "ls.40.c2b": "Luôn gửi lại",
+  "ls.40.c2c": "Kết nối lại",
+  "ls.40.c2x": "UDP không kiểm tra, không gửi lại, nên nhẹ và nhanh.",
 };

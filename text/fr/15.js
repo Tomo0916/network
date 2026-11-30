@@ -12,5 +12,15 @@ export default {
   "ls.15.cap3": "La carte réseau ne regarde que l'adresse MAC de destination pour garder ou jeter une trame.",
   "ls.15.pt1": "Une [[mac:adresse MAC]] fait 48 bits : 24 bits pour le fabricant, 24 bits de numéro de série.",
   "ls.15.pt2": "Vers un seul = [[unicast:unicast]], vers tous = [[broadcast:diffusion]], vers un groupe = [[multicast:multicast]].",
-  "ls.15.pt3": "La carte réseau lit la MAC de destination et jette la trame si elle ne lui est pas destinée."
+  "ls.15.pt3": "La carte réseau lit la MAC de destination et jette la trame si elle ne lui est pas destinée.",
+  "ls.15.c1q": "Combien de bits fait une adresse MAC ?",
+  "ls.15.c1a": "48 bits",
+  "ls.15.c1b": "32 bits",
+  "ls.15.c1c": "8 bits",
+  "ls.15.c1x": "Les 24 premiers bits identifient le fabricant, les 24 derniers le numéro de série.",
+  "ls.15.c2q": "Lequel envoie à tout le monde sur le même réseau ?",
+  "ls.15.c2a": "La diffusion (broadcast)",
+  "ls.15.c2b": "L'unicast",
+  "ls.15.c2c": "Le multicast",
+  "ls.15.c2x": "Vers un appareil : unicast. Vers tous : broadcast. Vers un groupe : multicast.",
 };

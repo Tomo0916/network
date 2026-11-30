@@ -11,5 +11,15 @@ export default {
   "ls.42.p3": "NAPT juga disebut IP masquerade. Hampir semua router rumah punya fungsi ini, jadi kita memakainya setiap hari tanpa menyadarinya.",
   "ls.42.pt1": "[[napt:NAPT]] menerjemahkan alamat IP dan nomor port sekaligus.",
   "ls.42.pt2": "Banyak perangkat bisa berbagi satu alamat IP global.",
-  "ls.42.pt3": "Untuk tersambung dari luar ke dalam, atur [[portfwd:port forwarding]]."
+  "ls.42.pt3": "Untuk tersambung dari luar ke dalam, atur [[portfwd:port forwarding]].",
+  "ls.42.c1q": "Apa yang diterjemahkan NAPT?",
+  "ls.42.c1a": "Alamat IP dan nomor port",
+  "ls.42.c1b": "Hanya alamat MAC",
+  "ls.42.c1c": "Nama domain",
+  "ls.42.c1x": "Karena port juga diterjemahkan, banyak perangkat bisa berbagi satu alamat global.",
+  "ls.42.c2q": "Pengaturan apa agar pihak luar bisa tersambung ke server di rumah?",
+  "ls.42.c2a": "Port forwarding",
+  "ls.42.c2b": "DHCP",
+  "ls.42.c2c": "ARP",
+  "ls.42.c2x": "Beri tahu router: yang datang ke port ini kirim ke PC ini.",
 };

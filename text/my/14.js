@@ -13,5 +13,15 @@ export default {
   "ls.14.cap4": "preamble ၏ \"1010…\" ဖြင့် အချိန်ညှိပြီးမှ ဒေတာ စဖတ်သည်။",
   "ls.14.pt1": "အလွှာ 2 သည် ကွန်ရက်တစ်ခုတည်းအတွင်း ဘေးစက်အထိ ဒေတာ ပို့သည်။",
   "ls.14.pt2": "ဘစ်စီးကြောင်းကို ခွဲခြင်းက [[framing:framing]]။ frame = header + ဒေတာ + trailer။",
-  "ls.14.pt3": "[[async:Asynchronous ဆက်သွယ်မှု]] တွင် [[preamble:preamble]] ဖြင့် အချိန်ညှိပြီးမှ ဖတ်သည်။"
+  "ls.14.pt3": "[[async:Asynchronous ဆက်သွယ်မှု]] တွင် [[preamble:preamble]] ဖြင့် အချိန်ညှိပြီးမှ ဖတ်သည်။",
+  "ls.14.c1q": "Frame ၏ အခြေခံပုံစံ?",
+  "ls.14.c1a": "Header + ဒေတာ + trailer",
+  "ls.14.c1b": "ဒေတာသာ",
+  "ls.14.c1c": "Header + IP လိပ်စာ",
+  "ls.14.c1x": "ရှေ့တွင် header၊ နောက်တွင် trailer၊ အလယ်တွင် ဒေတာ။",
+  "ls.14.c2q": "Asynchronous ဆက်သွယ်မှုတွင် ဖတ်ချိန်ညှိရန် သုံးသည်မှာ?",
+  "ls.14.c2a": "Preamble",
+  "ls.14.c2b": "FCS",
+  "ls.14.c2c": "Port နံပါတ်",
+  "ls.14.c2x": "Frame ရှေ့ရှိ “1010…” preamble က လက်ခံသူကို အချိန်ညှိစေသည်။",
 };

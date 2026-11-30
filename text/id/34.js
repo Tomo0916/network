@@ -11,5 +11,15 @@ export default {
   "ls.34.p3": "Jika tabel routing salah, paket bisa terus berputar di antara router. Dengan TTL, suatu saat pasti menjadi 0 dan paket dibuang, jadi jaringan tidak meluap.",
   "ls.34.pt1": "[[icmp:ICMP]] memberi tahu pengirim tentang kesalahan dan keadaan.",
   "ls.34.pt2": "Jenis pesan ditunjukkan nomor tipe (0, 3, 8, 11, …).",
-  "ls.34.pt3": "[[ttl:TTL]] berkurang 1 di setiap router; pada 0 paket dibuang."
+  "ls.34.pt3": "[[ttl:TTL]] berkurang 1 di setiap router; pada 0 paket dibuang.",
+  "ls.34.c1q": "Kapan TTL berkurang?",
+  "ls.34.c1a": "Berkurang 1 setiap melewati router",
+  "ls.34.c1b": "Berkurang 1 setiap detik",
+  "ls.34.c1c": "Hanya saat diterima",
+  "ls.34.c1x": "Saat TTL 0, paket dibuang dan Time Exceeded dikirim ke pengirim.",
+  "ls.34.c2q": "ICMP tipe 8 adalah?",
+  "ls.34.c2a": "Echo Request",
+  "ls.34.c2b": "Echo Reply",
+  "ls.34.c2c": "Time Exceeded",
+  "ls.34.c2x": "8 adalah pertanyaan (Echo Request), 0 jawabannya (Echo Reply).",
 };

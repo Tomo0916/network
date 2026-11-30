@@ -11,5 +11,15 @@ export default {
   "ls.32.p3": "Giao thức định tuyến chia làm hai loại theo nơi sử dụng. Loại dùng trong một AS gọi là IGP, như RIP và OSPF. Loại dùng giữa các AS gọi là EGP; Internet ngày nay dùng BGP.",
   "ls.32.pt1": "Với [[rtproto:giao thức định tuyến]], các router báo tuyến đường cho nhau.",
   "ls.32.pt2": "Nhóm mạng do một tổ chức quản lý là [[as:AS]].",
-  "ls.32.pt3": "Trong AS: IGP (RIP, OSPF). Giữa các AS: EGP (BGP)."
+  "ls.32.pt3": "Trong AS: IGP (RIP, OSPF). Giữa các AS: EGP (BGP).",
+  "ls.32.c1q": "Nhóm mạng do một tổ chức quản lý gọi là gì?",
+  "ls.32.c1a": "AS",
+  "ls.32.c1b": "LAN",
+  "ls.32.c1c": "VLAN",
+  "ls.32.c1x": "Mỗi AS (hệ tự trị) có một số hiệu.",
+  "ls.32.c2q": "Giao thức định tuyến dùng giữa các AS là?",
+  "ls.32.c2a": "BGP",
+  "ls.32.c2b": "RIP",
+  "ls.32.c2c": "OSPF",
+  "ls.32.c2x": "Trong AS: IGP (RIP, OSPF). Giữa các AS: EGP (BGP).",
 };

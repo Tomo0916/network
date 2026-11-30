@@ -11,5 +11,15 @@ export default {
   "ls.5.p3": "Pour se relier à un lieu éloigné par la ligne d'un opérateur, on place à l'entrée de la ligne un appareil qui adapte le signal à la ligne. C'est le [[dce:DCE]] (équipement de terminaison de circuit). L'ONU de la fibre et le modem en sont des exemples. Les appareils qui envoient les données, comme les PC et les routeurs, s'appellent des DTE.",
   "ls.5.pt1": "L'entrée vers le réseau est une [[interface:interface]] ; dans un PC, c'est la [[nic:carte réseau]].",
   "ls.5.pt2": "Le [[p2p:point à point]] relie un à un ; en [[multiaccess:accès multiple]], plusieurs appareils sont reliés.",
-  "ls.5.pt3": "On place un [[dce:DCE]] au point de rencontre avec la ligne de l'opérateur."
+  "ls.5.pt3": "On place un [[dce:DCE]] au point de rencontre avec la ligne de l'opérateur.",
+  "ls.5.c1q": "Quelle pièce du PC sert de porte vers le réseau ?",
+  "ls.5.c1a": "La carte réseau (NIC)",
+  "ls.5.c1b": "Le processeur",
+  "ls.5.c1c": "La mémoire",
+  "ls.5.c1x": "La NIC (carte d'interface réseau) est l'interface du PC avec le réseau.",
+  "ls.5.c2q": "Beaucoup de PC reliés à un switch, qui peuvent parler à n'importe lequel : c'est quel type de réseau ?",
+  "ls.5.c2a": "Un réseau à accès multiple",
+  "ls.5.c2b": "Point à point",
+  "ls.5.c2c": "Commutation de circuits",
+  "ls.5.c2x": "Le point à point relie seulement deux appareils ; en accès multiple, beaucoup d'appareils partagent un réseau.",
 };

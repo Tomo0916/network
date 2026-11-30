@@ -11,5 +11,15 @@ export default {
   "ls.32.p3": "Les protocoles de routage sont de deux sortes, selon l'endroit où on les utilise. Ceux utilisés à l'intérieur d'un AS sont les IGP, comme RIP et OSPF. Ceux utilisés entre AS sont les EGP ; l'Internet d'aujourd'hui utilise BGP.",
   "ls.32.pt1": "Avec un [[rtproto:protocole de routage]], les routeurs s'échangent les routes.",
   "ls.32.pt2": "Un groupe de réseaux géré par une organisation est un [[as:AS]].",
-  "ls.32.pt3": "Dans un AS : IGP (RIP, OSPF). Entre AS : EGP (BGP)."
+  "ls.32.pt3": "Dans un AS : IGP (RIP, OSPF). Entre AS : EGP (BGP).",
+  "ls.32.c1q": "Comment s'appelle un ensemble de réseaux géré par une organisation ?",
+  "ls.32.c1a": "Un AS",
+  "ls.32.c1b": "Un LAN",
+  "ls.32.c1c": "Un VLAN",
+  "ls.32.c1x": "Chaque AS (système autonome) a un numéro.",
+  "ls.32.c2q": "Quel protocole de routage est utilisé entre AS ?",
+  "ls.32.c2a": "BGP",
+  "ls.32.c2b": "RIP",
+  "ls.32.c2c": "OSPF",
+  "ls.32.c2x": "Dans un AS : IGP (RIP, OSPF). Entre AS : EGP (BGP).",
 };

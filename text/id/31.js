@@ -11,5 +11,15 @@ export default {
   "ls.31.p3": "Routing statis mudah diatur dan cocok untuk jaringan kecil, tetapi jika jalan putus, tidak berpindah sendiri. Routing dinamis otomatis mencari jalan lain saat jalan putus, jadi cocok untuk jaringan besar. Di animasi di bawah, lihat bagaimana router melihat tabel dan meneruskan paket.",
   "ls.31.pt1": "[[routingtable:Tabel routing]] berisi tujuan, next hop, dan antarmuka.",
   "ls.31.pt2": "Jika tidak ada baris yang cocok, paket dikirim lewat 0.0.0.0/0 (rute default).",
-  "ls.31.pt3": "Ada yang ditulis tangan ([[staticrt:statis]]) dan yang dibuat otomatis ([[dynamicrt:dinamis]])."
+  "ls.31.pt3": "Ada yang ditulis tangan ([[staticrt:statis]]) dan yang dibuat otomatis ([[dynamicrt:dinamis]]).",
+  "ls.31.c1q": "Paket tidak cocok dengan baris mana pun di tabel. Lalu?",
+  "ls.31.c1a": "Dikirim lewat baris 0.0.0.0/0 (rute default)",
+  "ls.31.c1b": "Langsung dibuang",
+  "ls.31.c1c": "Dikembalikan ke pengirim",
+  "ls.31.c1x": "Rute default berarti “semua yang lain”.",
+  "ls.31.c2q": "Apa nama tabel routing yang ditulis administrator dengan tangan?",
+  "ls.31.c2a": "Routing statis",
+  "ls.31.c2b": "Routing dinamis",
+  "ls.31.c2c": "DHCP",
+  "ls.31.c2x": "Ditulis tangan: statis. Dibuat router yang saling memberi tahu: dinamis.",
 };

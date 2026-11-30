@@ -11,5 +11,15 @@ export default {
   "ls.19.p3": "Untuk mengantar jauh, dibutuhkan dua hal. Pertama, alamat yang membedakan penerima di seluruh dunia: [[ipaddress:alamat IP]]. Kedua, memilih jalan ke tujuan. Ini disebut [[routing:routing]], dan dikerjakan oleh router.",
   "ls.19.pt1": "Jaringan-jaringan yang dihubungkan [[router:router]] membentuk [[internetwork:internetwork]].",
   "ls.19.pt2": "Lapisan 2 mengantar ke perangkat sebelah, lapisan 3 ke tujuan akhir.",
-  "ls.19.pt3": "Lapisan 3 membutuhkan alamat ([[ipaddress:alamat IP]]) dan petunjuk jalan ([[routing:routing]])."
+  "ls.19.pt3": "Lapisan 3 membutuhkan alamat ([[ipaddress:alamat IP]]) dan petunjuk jalan ([[routing:routing]]).",
+  "ls.19.c1q": "Perangkat apa yang menghubungkan jaringan satu sama lain?",
+  "ls.19.c1a": "Router",
+  "ls.19.c1b": "Hub",
+  "ls.19.c1c": "Repeater",
+  "ls.19.c1x": "Jaringan-jaringan yang dihubungkan router membentuk internetwork.",
+  "ls.19.c2q": "Apa beda lapisan 2 dan lapisan 3?",
+  "ls.19.c2a": "Lapisan 2 sampai perangkat sebelah; lapisan 3 sampai tujuan akhir",
+  "ls.19.c2b": "Lapisan 2 lebih jauh",
+  "ls.19.c2c": "Tugasnya sama",
+  "ls.19.c2x": "Lapisan 3 mengantar data melintasi jaringan sampai tujuan.",
 };

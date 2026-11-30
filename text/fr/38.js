@@ -11,5 +11,15 @@ export default {
   "ls.38.p3": "Dans chaque ACK, le récepteur indique la taille de fenêtre qu'il peut accepter maintenant. Quand il est occupé, la fenêtre se réduit et l'émetteur envoie moins. Ainsi le récepteur ne déborde pas.",
   "ls.38.pt1": "Un [[ack:ACK]] est la réponse « c'est arrivé ».",
   "ls.38.pt2": "Avec le [[window:contrôle par fenêtre]], on envoie plusieurs segments sans attendre chaque ACK.",
-  "ls.38.pt3": "Sans ACK, le segment est renvoyé."
+  "ls.38.pt3": "Sans ACK, le segment est renvoyé.",
+  "ls.38.c1q": "Que se passe-t-il quand la fenêtre est grande ?",
+  "ls.38.c1a": "On envoie plus sans attendre les ACK : c'est plus rapide",
+  "ls.38.c1b": "On attend après chaque segment",
+  "ls.38.c1c": "Il y a plus de renvois",
+  "ls.38.c1x": "La fenêtre est la quantité envoyable d'affilée sans attendre d'ACK.",
+  "ls.38.c2q": "Que fait TCP si aucun ACK n'arrive après un temps fixé ?",
+  "ls.38.c2a": "Il renvoie le segment",
+  "ls.38.c2b": "Il arrête d'envoyer",
+  "ls.38.c2c": "Il ouvre une nouvelle connexion",
+  "ls.38.c2x": "Il considère le segment perdu et le renvoie.",
 };

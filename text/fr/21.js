@@ -11,5 +11,15 @@ export default {
   "ls.21.p3": "La partie réseau ressemble au nom de la ville, la partie hôte au numéro de la maison. Le courrier est d'abord transporté jusqu'à la ville, puis on trouve la maison grâce au numéro. Un [[router:routeur]] regarde aussi d'abord la partie réseau et transporte le paquet jusqu'au réseau de destination.",
   "ls.21.pt1": "Une [[ipaddress:adresse IP]] IPv4 fait 32 bits, écrits en quatre nombres décimaux de 8 bits.",
   "ls.21.pt2": "Devant : la [[netpart:partie réseau]] (quel réseau). Derrière : la [[hostpart:partie hôte]] (quel appareil).",
-  "ls.21.pt3": "Le routeur regarde d'abord la partie réseau."
+  "ls.21.pt3": "Le routeur regarde d'abord la partie réseau.",
+  "ls.21.c1q": "Combien de bits fait une adresse IPv4 ?",
+  "ls.21.c1a": "32 bits",
+  "ls.21.c1b": "48 bits",
+  "ls.21.c1c": "128 bits",
+  "ls.21.c1x": "IPv4 fait 32 bits, écrits en quatre nombres décimaux de 8 bits.",
+  "ls.21.c2q": "Que montre la partie réseau d'une adresse IP ?",
+  "ls.21.c2a": "Quel réseau",
+  "ls.21.c2b": "Quel appareil",
+  "ls.21.c2c": "Quelle application",
+  "ls.21.c2x": "La partie réseau indique le réseau ; la partie hôte, l'appareil dans ce réseau.",
 };

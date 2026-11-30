@@ -10,5 +10,15 @@ export default {
   "ls.10.p3": "Dans ce cours, nous suivons les couches du modèle OSI et apprenons de bas en haut. Le chapitre 2 porte sur les couches 1 et 2 (signaux et Ethernet), le chapitre 3 sur la couche 3 (IP), le chapitre 4 sur le routage, et le chapitre 5 sur la couche 4 et au-dessus (TCP, UDP et applications).",
   "ls.10.pt1": "Le [[tcpip:modèle TCP/IP]] est le modèle à 4 couches utilisé sur Internet.",
   "ls.10.pt2": "Les 3 couches hautes d'OSI deviennent la couche application ; les 2 basses, la couche accès réseau.",
-  "ls.10.pt3": "Ce cours va des couches basses vers les couches hautes."
+  "ls.10.pt3": "Ce cours va des couches basses vers les couches hautes.",
+  "ls.10.c1q": "Combien de couches le modèle TCP/IP a-t-il ?",
+  "ls.10.c1a": "4",
+  "ls.10.c1b": "7",
+  "ls.10.c1c": "2",
+  "ls.10.c1x": "De bas en haut : interface réseau, internet, transport, application.",
+  "ls.10.c2q": "Dans le modèle TCP/IP, que deviennent les trois couches hautes d'OSI ?",
+  "ls.10.c2a": "Une seule couche application",
+  "ls.10.c2b": "La couche internet",
+  "ls.10.c2c": "Elles disparaissent",
+  "ls.10.c2x": "Le modèle TCP/IP regroupe les trois couches hautes en une couche application.",
 };

@@ -311,7 +311,7 @@ let stopWatch = null, pulse = null, wasLive = false;
 /* ---------- learning records follow the class account (supabase/network-progress.sql) ----------
  * In a class, this browser's records are also kept on the server, so a student can go on
  * on another PC or phone (log in again with nickname + PIN). Without a class nothing is sent. */
-const SYNC_KEYS = ['netw.read', 'netw.lastLesson', 'netw.quicks', 'netw.tasks', 'netw.road'];
+const SYNC_KEYS = ['netw.read', 'netw.lastLesson', 'netw.quicks', 'netw.tasks', 'netw.road', 'netw.checks'];
 const localBundle = () => ({ v: 1, at: S.progress.at || 0, progress: S.progress, extra: Object.fromEntries(SYNC_KEYS.map(k => [k, Store.get(k, null)])) });
 function applyBundle(b) {
   S.progress = Object.assign({ known: {}, review: {}, stats: {} }, b.progress || {}, { at: b.at || 0 });
@@ -326,7 +326,7 @@ function mergeBundles(a, b) {
   wp.stats = Object.assign({}, wp.stats);
   Object.entries(lp.stats || {}).forEach(([id, st]) => { const w = wp.stats[id]; if (!w || st.ok + st.ng > w.ok + w.ng) wp.stats[id] = st; });
   const we = Object.assign({}, win.extra), le = lose.extra || {};
-  ['netw.read', 'netw.quicks', 'netw.tasks', 'netw.road'].forEach(k => { we[k] = Object.assign({}, le[k], we[k]); });
+  ['netw.read', 'netw.quicks', 'netw.tasks', 'netw.road', 'netw.checks'].forEach(k => { we[k] = Object.assign({}, le[k], we[k]); });
   if (we['netw.lastLesson'] == null) we['netw.lastLesson'] = le['netw.lastLesson'];
   return { v: 1, at: Math.max(a.at || 0, b.at || 0), progress: wp, extra: we };
 }
@@ -1030,6 +1030,22 @@ function practiceHTML() {
       ${mode('review', I.repeat, 'nav.review', 'review.sub', due ? ` <span class="badge">${due}</span>` : '')}
     </section></main>`;
 }
+/* check questions at the end of a lesson: 3 choices, the order mixed the same way every time; the answer is kept */
+const checkMap = () => Store.get('netw.checks', {}) || {};
+function checkHTML(n, count) {
+  const done = checkMap(), k = key => `ls.${n}.${key}`;
+  const qs = Array.from({ length: count }, (_, j) => {
+    const i = j + 1, id = `${n}.${i}`, pick = done[id], rot = (n * 7 + i * 5) % 3;
+    const order = ['a', 'b', 'c'].map((_, m, arr) => arr[(m + rot) % 3]);
+    if ((n + i) % 2) order.reverse();
+    const opts = order.map(o => `<button class="ck-opt ${pick ? (o === 'a' ? 'ok' : o === pick ? 'ng' : 'dim') : ''}" data-act="checkPick" data-id="${id}" data-o="${o}" ${pick ? 'disabled' : ''}>${pick ? (o === 'a' ? I.check : o === pick ? I.x : '') : ''}<span>${bi(k(`c${i}${o}`))}</span></button>`).join('');
+    return `<li class="ck-q"><p class="ck-stem"><b class="ck-no">Q${i}</b>${autoLink(bi(k(`c${i}q`)))}</p><div class="ck-opts">${opts}</div>
+      ${pick ? `<p class="ck-x ${pick === 'a' ? 'ok' : 'ng'}"><b>${H(pick === 'a' ? 'quiz.ok' : 'quiz.ng')}</b> ${autoLink(bi(k(`c${i}x`)))}</p>` : ''}</li>`;
+  }).join('');
+  const all = Array.from({ length: count }, (_, j) => done[`${n}.${j + 1}`]);
+  return `<section class="lsn-check card" id="lsn-check"><h2>${I.quiz}${H('lsn.check')}</h2><p class="muted small">${H('lsn.checkSub')}</p><ol>${qs}</ol>
+    ${all.every(Boolean) ? `<div class="ck-foot"><span>${H('lsn.ckScore', { n: all.filter(x => x === 'a').length, m: count })}</span><button class="linkbtn" data-act="checkReset" data-n="${n}">${H('lsn.ckAgain')}</button></div>` : ''}</section>`;
+}
 function lessonHTML() {
   if (!lessonTextReady(S.route.n)) return `<main class="wrap lsn"><div class="loading"><div class="spinner"></div></div></main>`;
   const n = S.route.n, blocks = LESSON_PAGES[n], k = key => `ls.${n}.${key}`;
@@ -1043,6 +1059,7 @@ function lessonHTML() {
     if (b.p) return `<p class="lsn-p">${autoLink(linkTerms(bi(k(b.p))), own)}</p>`;
     if (b.fig) { fig++; return `<figure class="lsn-fig card" data-act="figZoom">${figLabels(FIGURES[b.fig](T))}<button class="fig-zoom" data-act="figZoom" aria-label="${esc(T('lsn.zoom'))}" title="${esc(T('lsn.zoom'))}">${I.expand}</button><figcaption><b>${H('lsn.fig', { n: fig })}</b> ${bi(k(b.cap))}</figcaption></figure>`; }
     if (b.demo) return `<section class="lsn-demo"><h3 class="lsn-demo-h">${I.play}${H('lsn.try')} — ${H('demo.' + b.demo)}</h3><div data-demo="${b.demo}" data-opts='${esc(JSON.stringify(b.opts || {}))}'><div class="loading"><div class="spinner"></div></div></div></section>`;
+    if (b.check) return checkHTML(n, b.check);
     if (b.points) return `<section class="lsn-points"><h2>${I.bulb}${H('lsn.points')}</h2><ol>${Array.from({ length: b.points }, (_, i) => `<li>${autoLink(linkTerms(bi(k('pt' + (i + 1)))), own)}</li>`).join('')}</ol></section>`;
     return '';
   }).join('');
@@ -1172,6 +1189,8 @@ const actions = {
   },
   cardsReset() { words().forEach(w => delete S.progress.known[w.id]); save(); S.cards.i = 0; render(); },
   termPop(el) { termPop(el.dataset.id); },
+  checkPick(el) { const m = checkMap(); m[el.dataset.id] = el.dataset.o; Store.set('netw.checks', m); pushSoon(); const y = window.scrollY; render(); window.scrollTo(0, y); },
+  checkReset(el) { const m = checkMap(), n = el.dataset.n; Object.keys(m).forEach(k => { if (k.split('.')[0] === n) delete m[k]; }); Store.set('netw.checks', m); const y = window.scrollY; render(); window.scrollTo(0, y); },
   figZoom(el) { figZoom(el.closest('figure')); },
   copyCmd(el) { const c = el.dataset.cmd; const ok = () => toast(T('rd.copied')); if (navigator.clipboard) navigator.clipboard.writeText(c).then(ok, () => {}); },
   fzClose() { const z = document.getElementById('fz'); if (z) z.remove(); },

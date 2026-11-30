@@ -11,5 +11,15 @@ export default {
   "ls.39.p3": "Saat browser tersambung ke server web, port tujuannya 443, tetapi port sumbernya adalah nomor kosong (misalnya 50123) yang dipilih otomatis. Jawaban kembali ke nomor itu, jadi berapa pun tab yang terbuka, browser bisa membedakannya.",
   "ls.39.pt1": "[[port:Nomor port]] membedakan layanan di dalam komputer.",
   "ls.39.pt2": "0–1023 adalah [[wellknown:well-known port]] (HTTP 80, HTTPS 443, …).",
-  "ls.39.pt3": "Port pengirim adalah nomor kosong yang dipilih otomatis."
+  "ls.39.pt3": "Port pengirim adalah nomor kosong yang dipilih otomatis.",
+  "ls.39.c1q": "Well-known port HTTPS adalah?",
+  "ls.39.c1a": "443",
+  "ls.39.c1b": "80",
+  "ls.39.c1c": "25",
+  "ls.39.c1x": "HTTP 80, HTTPS 443, SMTP 25.",
+  "ls.39.c2q": "Port sumber apa yang dipakai browser?",
+  "ls.39.c2a": "Nomor kosong yang dipilih otomatis",
+  "ls.39.c2b": "Selalu 443",
+  "ls.39.c2c": "Selalu 0",
+  "ls.39.c2x": "Tujuannya 443, tetapi sumbernya nomor kosong (mis. 50123).",
 };

@@ -12,5 +12,15 @@ export default {
   "ls.26.cap3": "The ARP table holds pairs of an IP address and a MAC address.",
   "ls.26.pt1": "[[arp:ARP]] finds a MAC address from an IP address.",
   "ls.26.pt2": "The request is a broadcast; the reply is a unicast.",
-  "ls.26.pt3": "Results are kept in the [[arptable:ARP table]] for a while."
+  "ls.26.pt3": "Results are kept in the [[arptable:ARP table]] for a while.",
+  "ls.26.c1q": "What does ARP find out?",
+  "ls.26.c1a": "A MAC address from an IP address",
+  "ls.26.c1b": "An IP address from a domain name",
+  "ls.26.c1c": "A domain name from a MAC address",
+  "ls.26.c1x": "To send to a partner in the same network, you need its MAC address. ARP finds it.",
+  "ls.26.c2q": "How is an ARP request sent?",
+  "ls.26.c2a": "As a broadcast",
+  "ls.26.c2b": "As a unicast",
+  "ls.26.c2c": "It is not sent",
+  "ls.26.c2x": "Nobody knows who has the address, so the request goes to everyone. The reply is unicast.",
 };

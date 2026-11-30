@@ -12,5 +12,15 @@ export default {
   "ls.15.cap3": "NIC chỉ xem địa chỉ MAC đích để quyết định nhận hay bỏ frame.",
   "ls.15.pt1": "[[mac:Địa chỉ MAC]] dài 48 bit: 24 bit mã nhà sản xuất và 24 bit số sê-ri.",
   "ls.15.pt2": "Cho một = [[unicast:unicast]], cho tất cả = [[broadcast:broadcast]], cho nhóm = [[multicast:multicast]].",
-  "ls.15.pt3": "NIC xem địa chỉ MAC đích và bỏ frame không phải gửi cho mình."
+  "ls.15.pt3": "NIC xem địa chỉ MAC đích và bỏ frame không phải gửi cho mình.",
+  "ls.15.c1q": "Địa chỉ MAC dài bao nhiêu bit?",
+  "ls.15.c1a": "48 bit",
+  "ls.15.c1b": "32 bit",
+  "ls.15.c1c": "8 bit",
+  "ls.15.c1x": "24 bit đầu là mã nhà sản xuất, 24 bit sau là số sản xuất.",
+  "ls.15.c2q": "Cách nào gửi cho mọi máy trong cùng mạng?",
+  "ls.15.c2a": "Broadcast",
+  "ls.15.c2b": "Unicast",
+  "ls.15.c2c": "Multicast",
+  "ls.15.c2x": "Gửi một máy: unicast. Gửi tất cả: broadcast. Gửi một nhóm: multicast.",
 };

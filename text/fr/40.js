@@ -11,5 +11,15 @@ export default {
   "ls.40.p3": "Une requête DNS se règle en un seul échange : établir une connexion serait du travail perdu. En vidéo en direct ou en appel vocal, une donnée arrivée en retard ne sert à rien : envoyer la suivante compte plus que renvoyer. Ce type de communication utilise UDP.",
   "ls.40.pt1": "[[udp:UDP]] envoie tout de suite, sans connexion.",
   "ls.40.pt2": "Ni vérification, ni renvoi. L'en-tête ne fait que 8 octets.",
-  "ls.40.pt3": "Pour ce qui demande de la vitesse : DNS, vidéo, appels vocaux."
+  "ls.40.pt3": "Pour ce qui demande de la vitesse : DNS, vidéo, appels vocaux.",
+  "ls.40.c1q": "Quelle taille fait l'en-tête UDP ?",
+  "ls.40.c1a": "8 octets",
+  "ls.40.c1b": "20 octets",
+  "ls.40.c1c": "48 octets",
+  "ls.40.c1x": "Seulement 8 octets : port source, port de destination, longueur, somme de contrôle.",
+  "ls.40.c2q": "Que se passe-t-il si des données UDP se perdent ?",
+  "ls.40.c2a": "Elles ne sont pas renvoyées",
+  "ls.40.c2b": "Elles sont toujours renvoyées",
+  "ls.40.c2c": "La connexion est refaite",
+  "ls.40.c2x": "UDP ne vérifie ni ne renvoie, ce qui le rend léger et rapide.",
 };

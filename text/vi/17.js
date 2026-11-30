@@ -12,5 +12,15 @@ export default {
   "ls.17.cap3": "Với hub, mọi máy ở chung một miền xung đột; với switch, mỗi cổng tách riêng.",
   "ls.17.pt1": "Switch nhớ địa chỉ MAC nguồn và cổng trong [[mactable:bảng địa chỉ MAC]].",
   "ls.17.pt2": "Biết đích thì một cổng ([[macfilter:lọc]]); không biết thì mọi cổng ([[flooding:tràn]]).",
-  "ls.17.pt3": "Switch là thiết bị tầng 2. Mỗi cổng có miền xung đột riêng."
+  "ls.17.pt3": "Switch là thiết bị tầng 2. Mỗi cổng có miền xung đột riêng.",
+  "ls.17.c1q": "Switch ghi gì vào bảng địa chỉ MAC?",
+  "ls.17.c1a": "Địa chỉ MAC nguồn và cổng nhận vào",
+  "ls.17.c1b": "Địa chỉ IP đích",
+  "ls.17.c1c": "Tên miền",
+  "ls.17.c1x": "Nó gắn cổng mà frame đi vào với địa chỉ MAC nguồn.",
+  "ls.17.c2q": "Khi địa chỉ MAC đích không có trong bảng, switch làm gì?",
+  "ls.17.c2a": "Gửi ra mọi cổng (flooding)",
+  "ls.17.c2b": "Bỏ frame",
+  "ls.17.c2c": "Hỏi router",
+  "ls.17.c2x": "Với đích chưa biết, nó gửi ra mọi cổng trừ cổng nhận vào.",
 };

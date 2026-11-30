@@ -11,5 +11,15 @@ export default {
   "ls.31.p3": "Static routing is simple to set up and suits small networks, but if a way breaks it does not switch by itself. Dynamic routing finds another way automatically when one breaks, so it suits large networks. In the animation below, see how a router looks at its table and passes the packet on.",
   "ls.31.pt1": "A [[routingtable:routing table]] holds destinations, next hops and interfaces.",
   "ls.31.pt2": "If no line matches, the packet goes by 0.0.0.0/0 (the default route).",
-  "ls.31.pt3": "Tables are written by hand ([[staticrt:static]]) or built automatically ([[dynamicrt:dynamic]])."
+  "ls.31.pt3": "Tables are written by hand ([[staticrt:static]]) or built automatically ([[dynamicrt:dynamic]]).",
+  "ls.31.c1q": "A packet matches no line in the routing table. What happens?",
+  "ls.31.c1a": "It is sent by the 0.0.0.0/0 line (the default route)",
+  "ls.31.c1b": "It is thrown away at once",
+  "ls.31.c1c": "It is returned to the sender",
+  "ls.31.c1x": "The default route means “everything else”.",
+  "ls.31.c2q": "What is it called when an administrator writes the routing table by hand?",
+  "ls.31.c2a": "Static routing",
+  "ls.31.c2b": "Dynamic routing",
+  "ls.31.c2c": "DHCP",
+  "ls.31.c2x": "Written by hand: static. Built by routers telling each other: dynamic.",
 };

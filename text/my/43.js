@@ -11,5 +11,15 @@ export default {
   "ls.43.p3": "Application layer တွင် ရည်ရွယ်ချက်အလိုက် protocol များစွာ ရှိသည်: web အတွက် HTTP နှင့် HTTPS၊ email ပို့ရန် SMTP၊ လက်ခံရန် POP3 သို့မဟုတ် IMAP၊ အမည်အတွက် DNS၊ လိပ်စာဝေရန် DHCP။ အားလုံးကို အောက်အလွှာရှိ TCP သို့မဟုတ် UDP ဖြင့် ပို့သည်။",
   "ls.43.pt1": "[[session:Session layer]] သည် ဆက်သွယ်မှု၏ အစနှင့်အဆုံးကို စီမံသည်။",
   "ls.43.pt2": "[[presentation:Presentation layer]] သည် စာလုံးကုဒ်၊ encryption စသော ဒေတာပုံစံကို ညှိသည်။",
-  "ls.43.pt3": "[[application:Application layer]] သည် HTTP၊ SMTP စသော service စည်းမျဉ်းများ။"
+  "ls.43.pt3": "[[application:Application layer]] သည် HTTP၊ SMTP စသော service စည်းမျဉ်းများ။",
+  "ls.43.c1q": "စာလုံးကုဒ်၊ encryption ကဲ့သို့ ဒေတာပုံစံ ညှိသော အလွှာ?",
+  "ls.43.c1a": "Presentation layer",
+  "ls.43.c1b": "Session layer",
+  "ls.43.c1c": "Transport layer",
+  "ls.43.c1x": "Presentation layer က ဒေတာပုံစံကို ညှိသည်။",
+  "ls.43.c2q": "Email ပို့သော application layer protocol?",
+  "ls.43.c2a": "SMTP",
+  "ls.43.c2b": "DNS",
+  "ls.43.c2c": "DHCP",
+  "ls.43.c2x": "ပို့ရန် SMTP၊ လက်ခံရန် POP3 သို့မဟုတ် IMAP။",
 };

@@ -12,5 +12,15 @@ export default {
   "ls.16.cap3": "Le déroulement de CSMA/CD : écouter avant d'envoyer ; après une collision, attendre un temps aléatoire et réécouter.",
   "ls.16.pt1": "Une trame Ethernet : préambule, MAC de destination, MAC source, type, données, FCS.",
   "ls.16.pt2": "Le [[fcs:FCS]] permet de repérer et de jeter les trames abîmées.",
-  "ls.16.pt3": "[[csmacd:CSMA/CD]] : écouter avant d'envoyer ; après une collision, attendre un temps aléatoire et renvoyer."
+  "ls.16.pt3": "[[csmacd:CSMA/CD]] : écouter avant d'envoyer ; après une collision, attendre un temps aléatoire et renvoyer.",
+  "ls.16.c1q": "À quoi sert la FCS ?",
+  "ls.16.c1a": "À trouver les trames abîmées",
+  "ls.16.c1b": "À choisir la destination",
+  "ls.16.c1c": "À caler le moment de lecture",
+  "ls.16.c1x": "Le récepteur recalcule la FCS et jette la trame si elle ne correspond pas.",
+  "ls.16.c2q": "Avec CSMA/CD, que se passe-t-il après une collision ?",
+  "ls.16.c2a": "On attend un temps aléatoire puis on renvoie",
+  "ls.16.c2b": "On renvoie tout de suite, en même temps",
+  "ls.16.c2c": "On arrête d'envoyer",
+  "ls.16.c2x": "Si tout le monde attendait le même temps, il y aurait une nouvelle collision.",
 };

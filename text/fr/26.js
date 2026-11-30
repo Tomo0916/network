@@ -12,5 +12,15 @@ export default {
   "ls.26.cap3": "La table ARP contient des paires adresse IP / adresse MAC.",
   "ls.26.pt1": "[[arp:ARP]] trouve l'adresse MAC à partir de l'adresse IP.",
   "ls.26.pt2": "La requête est une diffusion, la réponse une monodiffusion.",
-  "ls.26.pt3": "Les résultats sont gardés un moment dans la [[arptable:table ARP]]."
+  "ls.26.pt3": "Les résultats sont gardés un moment dans la [[arptable:table ARP]].",
+  "ls.26.c1q": "Que trouve ARP ?",
+  "ls.26.c1a": "L'adresse MAC à partir de l'adresse IP",
+  "ls.26.c1b": "L'adresse IP à partir d'un nom de domaine",
+  "ls.26.c1c": "Un nom de domaine à partir d'une adresse MAC",
+  "ls.26.c1x": "Pour envoyer dans le même réseau, il faut l'adresse MAC du correspondant. ARP la trouve.",
+  "ls.26.c2q": "Comment une requête ARP est-elle envoyée ?",
+  "ls.26.c2a": "En diffusion",
+  "ls.26.c2b": "En unicast",
+  "ls.26.c2c": "Elle n'est pas envoyée",
+  "ls.26.c2x": "On ne sait pas qui a l'adresse, donc on demande à tous. La réponse est en unicast.",
 };

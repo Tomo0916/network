@@ -12,5 +12,15 @@ export default {
   "ls.27.cap3": "Le serveur DNS interroge dans l'ordre les serveurs de la racine → jp → example.co.jp.",
   "ls.27.pt1": "[[dns:DNS]] relie les [[domain:noms de domaine]] et les adresses IP.",
   "ls.27.pt2": "Un nom de domaine est un arbre de niveaux ; plus à droite, plus haut.",
-  "ls.27.pt3": "La réponse se trouve en suivant les niveaux depuis la racine, puis est gardée un moment."
+  "ls.27.pt3": "La réponse se trouve en suivant les niveaux depuis la racine, puis est gardée un moment.",
+  "ls.27.c1q": "Quel est le rôle du DNS ?",
+  "ls.27.c1a": "Relier les noms de domaine aux adresses IP",
+  "ls.27.c1b": "Distribuer les adresses IP",
+  "ls.27.c1c": "Trouver les adresses MAC",
+  "ls.27.c1x": "Il transforme des noms faciles à retenir en adresses IP.",
+  "ls.27.c2q": "Dans www.example.com, quel est le niveau le plus haut ?",
+  "ls.27.c2a": "com",
+  "ls.27.c2b": "www",
+  "ls.27.c2c": "example",
+  "ls.27.c2x": "Plus on va à droite, plus le niveau est haut.",
 };

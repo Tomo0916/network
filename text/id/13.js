@@ -15,5 +15,15 @@ export default {
   "ls.13.pt1": "Hub mengirim sinyal yang diterima ke semua port lain. Hub tidak melihat tujuan.",
   "ls.13.pt2": "Hub adalah perangkat Layer 1, bisa dianggap sebagai [[repeater:repeater]] dengan banyak port.",
   "ls.13.pt3": "Semua perangkat pada hub membentuk satu [[colldomain:collision domain]]. Makin banyak perangkat, makin banyak tabrakan.",
-  "ls.13.cap4": "Repeater punya dua port. Hub melakukan tugas yang sama dengan banyak port."
+  "ls.13.cap4": "Repeater punya dua port. Hub melakukan tugas yang sama dengan banyak port.",
+  "ls.13.c1q": "Ke mana hub mengirim sinyal yang diterimanya?",
+  "ls.13.c1a": "Ke semua port kecuali port masuk",
+  "ls.13.c1b": "Hanya ke port tujuan",
+  "ls.13.c1c": "Tidak ke mana-mana",
+  "ls.13.c1x": "Hub tidak melihat tujuan; ia mengirim ke semua port. Hub adalah perangkat lapisan 1.",
+  "ls.13.c2q": "Apa yang terjadi jika perangkat di hub bertambah?",
+  "ls.13.c2a": "Tabrakan bertambah dalam satu domain tabrakan",
+  "ls.13.c2b": "Domain tabrakan terbagi per perangkat",
+  "ls.13.c2c": "Broadcast berhenti",
+  "ls.13.c2x": "Semua perangkat di hub berada dalam satu domain tabrakan.",
 };

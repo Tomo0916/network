@@ -12,5 +12,15 @@ export default {
   "ls.25.cap3": "期限の半分ぐらいで延長を申しこむ。使わなくなったら返す。",
   "ls.25.pt1": "[[dhcp:DHCP]]は、IPアドレスなどの設定を自動で配る。",
   "ls.25.pt2": "DISCOVER → OFFER → REQUEST → ACKの4つのメッセージ。",
-  "ls.25.pt3": "アドレスは期限つきの貸し出し（リース）。"
+  "ls.25.pt3": "アドレスは期限つきの貸し出し（リース）。",
+  "ls.25.c1q": "DHCPのメッセージの順番は？",
+  "ls.25.c1a": "DISCOVER → OFFER → REQUEST → ACK",
+  "ls.25.c1b": "REQUEST → ACK → DISCOVER → OFFER",
+  "ls.25.c1c": "OFFER → DISCOVER → ACK → REQUEST",
+  "ls.25.c1x": "探す、申し出る、お願いする、了解の順です。",
+  "ls.25.c2q": "DHCPで配られたIPアドレスは？",
+  "ls.25.c2a": "期限つきの貸し出し（リース）",
+  "ls.25.c2b": "ずっと自分のもの",
+  "ls.25.c2c": "毎秒変わる",
+  "ls.25.c2x": "アドレスはリースで、期限が来たら延長するか返します。",
 };

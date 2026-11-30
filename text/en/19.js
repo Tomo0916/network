@@ -11,5 +11,15 @@ export default {
   "ls.19.p3": "To deliver data far away, two things are needed. One is an address that tells partners apart all over the world: the [[ipaddress:IP address]]. The other is choosing the way to the destination. This is called [[routing:routing]], and routers do it.",
   "ls.19.pt1": "Networks connected with [[router:routers]] form an [[internetwork:internetwork]].",
   "ls.19.pt2": "Layer 2 delivers to the next device; layer 3 delivers to the final destination.",
-  "ls.19.pt3": "Layer 3 needs an address ([[ipaddress:IP address]]) and directions ([[routing:routing]])."
+  "ls.19.pt3": "Layer 3 needs an address ([[ipaddress:IP address]]) and directions ([[routing:routing]]).",
+  "ls.19.c1q": "Which device connects networks to each other?",
+  "ls.19.c1a": "A router",
+  "ls.19.c1b": "A hub",
+  "ls.19.c1c": "A repeater",
+  "ls.19.c1x": "Networks connected by routers form an internetwork.",
+  "ls.19.c2q": "What is the difference between layer 2 and layer 3?",
+  "ls.19.c2a": "Layer 2 delivers to the next device; layer 3 delivers to the final destination",
+  "ls.19.c2b": "Layer 2 delivers farther",
+  "ls.19.c2c": "They do the same job",
+  "ls.19.c2x": "Layer 2 delivers to the next device in the same network; layer 3 delivers across networks to the destination.",
 };

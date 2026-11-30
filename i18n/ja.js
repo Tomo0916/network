@@ -1158,4 +1158,8 @@ export default {
   "set.figJa": "日本語だけ",
   "set.figTermTip": "解説の図に出てくる大事な用語の、2行目に出すことばです。",
   "words.more": "クリックで詳しく",
+  "lsn.check": "確認問題",
+  "lsn.checkSub": "この回の内容から2問。答えを選ぶと、理由が出ます。",
+  "lsn.ckScore": "{m}問中 {n}問 正解",
+  "lsn.ckAgain": "もう一度",
 };

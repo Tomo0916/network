@@ -12,5 +12,15 @@ export default {
   "ls.22.cap3": "Data yang dikirim ke 127.0.0.1 tidak keluar, tetapi kembali ke komputer yang sama.",
   "ls.22.pt1": "Pada [[ipclass:kelas]] A, B, dan C, bagian jaringan 8, 16, dan 24 bit.",
   "ls.22.pt2": "Bagian host semua 0 adalah [[netaddr:alamat jaringan]], semua 1 adalah [[bcastaddr:alamat broadcast]].",
-  "ls.22.pt3": "[[loopback:Alamat loopback]] seperti 127.0.0.1 berarti diri sendiri."
+  "ls.22.pt3": "[[loopback:Alamat loopback]] seperti 127.0.0.1 berarti diri sendiri.",
+  "ls.22.c1q": "Alamat dengan bagian host semua 1 adalah?",
+  "ls.22.c1a": "Alamat broadcast",
+  "ls.22.c1b": "Alamat jaringan",
+  "ls.22.c1c": "Alamat loopback",
+  "ls.22.c1x": "Bagian host semua 0: alamat jaringan. Semua 1: alamat broadcast.",
+  "ls.22.c2q": "Apa arti 127.0.0.1?",
+  "ls.22.c2a": "Diri sendiri (alamat loopback)",
+  "ls.22.c2b": "Router",
+  "ls.22.c2c": "Server DNS",
+  "ls.22.c2x": "Alamat yang diawali 127 berarti perangkat itu sendiri.",
 };

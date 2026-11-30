@@ -11,5 +11,15 @@ export default {
   "ls.4.p3": "Dalam packet switching, jalur dipakai tanpa waktu kosong, jadi banyak orang bisa berkomunikasi secara efisien. Selain itu, jika satu jalur di tengah rusak, paket bisa lewat jalur lain. Penerima menyusun ulang paket menurut nomornya dan mendapatkan data aslinya.",
   "ls.4.pt1": "[[circuitsw:Circuit switching]] memakai satu jalur sendirian selama komunikasi.",
   "ls.4.pt2": "[[packetsw:Packet switching]] memotong data menjadi [[packet:paket]] dan berbagi jalur.",
-  "ls.4.pt3": "Internet memakai packet switching: efisien dan bisa menghindari jalur yang rusak."
+  "ls.4.pt3": "Internet memakai packet switching: efisien dan bisa menghindari jalur yang rusak.",
+  "ls.4.c1q": "Cara switching apa yang dipakai Internet?",
+  "ls.4.c1a": "Packet switching",
+  "ls.4.c1b": "Circuit switching",
+  "ls.4.c1c": "Switching pos",
+  "ls.4.c1x": "Data dipotong menjadi paket kecil dan jalur dipakai bersama.",
+  "ls.4.c2q": "Mana ciri circuit switching?",
+  "ls.4.c2a": "Jalur dipakai sendiri selama komunikasi, meski tidak ada yang bicara",
+  "ls.4.c2b": "Data dipotong kecil-kecil",
+  "ls.4.c2c": "Jika jalur putus, otomatis lewat jalur lain",
+  "ls.4.c2x": "Jalur disambung sebelum mulai dan dipakai sendiri sampai selesai, seperti telepon dulu.",
 };

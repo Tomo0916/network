@@ -12,5 +12,15 @@ export default {
   "ls.25.cap3": "大约在期限过半时申请续租。不用时归还。",
   "ls.25.pt1": "[[dhcp:DHCP]]自动分配IP地址等设置。",
   "ls.25.pt2": "DISCOVER → OFFER → REQUEST → ACK 4条消息。",
-  "ls.25.pt3": "地址是有期限的出租（租约）。"
+  "ls.25.pt3": "地址是有期限的出租（租约）。",
+  "ls.25.c1q": "DHCP消息的顺序是？",
+  "ls.25.c1a": "DISCOVER → OFFER → REQUEST → ACK",
+  "ls.25.c1b": "REQUEST → ACK → DISCOVER → OFFER",
+  "ls.25.c1c": "OFFER → DISCOVER → ACK → REQUEST",
+  "ls.25.c1x": "寻找、提供、请求、确认。",
+  "ls.25.c2q": "DHCP分配的IP地址是？",
+  "ls.25.c2a": "有期限的出借（租约）",
+  "ls.25.c2b": "永远属于自己",
+  "ls.25.c2c": "每秒都变",
+  "ls.25.c2x": "地址是租借的，到期要续租或归还。",
 };

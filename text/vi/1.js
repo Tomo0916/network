@@ -12,5 +12,15 @@ export default {
   "ls.1.cap3": "Các mạng nhỏ ở nhà và ở trường nối với nhau thành Internet.",
   "ls.1.pt1": "[[network:Mạng]] nối các thiết bị để chúng trao đổi dữ liệu.",
   "ls.1.pt2": "Mạng gồm thiết bị, phương tiện kết nối và quy ước ([[protocol:giao thức]]).",
-  "ls.1.pt3": "Các mạng nhỏ nối với nhau thành Internet."
+  "ls.1.pt3": "Các mạng nhỏ nối với nhau thành Internet.",
+  "ls.1.c1q": "Ba thứ tạo nên mạng là gì?",
+  "ls.1.c1a": "Thiết bị, phương tiện kết nối và quy ước (giao thức)",
+  "ls.1.c1b": "Thiết bị, nguồn điện và màn hình",
+  "ls.1.c1c": "Cáp, máy chủ và mật khẩu",
+  "ls.1.c1x": "Có thiết bị gửi nhận dữ liệu, cáp hoặc sóng nối chúng, và quy ước gửi: đủ ba thứ là thành mạng.",
+  "ls.1.c2q": "Internet là gì?",
+  "ls.1.c2a": "Các mạng trên toàn thế giới nối với nhau",
+  "ls.1.c2b": "Một máy chủ rất lớn",
+  "ls.1.c2c": "Hệ thống chỉ để xem trang web",
+  "ls.1.c2x": "Các mạng nhỏ ở nhà, trường… nối với nhau thành mạng toàn cầu.",
 };

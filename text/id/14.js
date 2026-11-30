@@ -13,5 +13,15 @@ export default {
   "ls.14.cap4": "\"1010…\" dari preamble menyamakan waktu, lalu pembacaan data dimulai.",
   "ls.14.pt1": "Layer 2 mengantar data ke perangkat sebelah di dalam jaringan yang sama.",
   "ls.14.pt2": "Membagi aliran bit disebut [[framing:framing]]. Frame = header + data + trailer.",
-  "ls.14.pt3": "Dalam [[async:komunikasi asinkron]], [[preamble:preamble]] menyamakan waktu sebelum membaca."
+  "ls.14.pt3": "Dalam [[async:komunikasi asinkron]], [[preamble:preamble]] menyamakan waktu sebelum membaca.",
+  "ls.14.c1q": "Apa bentuk dasar frame?",
+  "ls.14.c1a": "Header + data + trailer",
+  "ls.14.c1b": "Hanya data",
+  "ls.14.c1c": "Header + alamat IP",
+  "ls.14.c1x": "Frame punya header di depan dan trailer di belakang, data di tengah.",
+  "ls.14.c2q": "Dalam komunikasi asinkron, apa yang dipakai untuk menyamakan waktu baca?",
+  "ls.14.c2a": "Preamble",
+  "ls.14.c2b": "FCS",
+  "ls.14.c2c": "Nomor port",
+  "ls.14.c2x": "Preamble “1010…” sebelum frame membantu penerima menyamakan waktu.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.41.p3": "IPv4 chỉ có khoảng 4,3 tỷ địa chỉ, không đủ chia cho mọi thiết bị trên thế giới. Với NAT, bên trong dùng địa chỉ riêng, chỉ khi ra ngoài mới dùng ít địa chỉ công cộng. Ngoài ra, nó còn làm cho bên ngoài khó nhìn thấy trực tiếp các thiết bị bên trong.",
   "ls.41.pt1": "[[nat:NAT]] chuyển đổi giữa địa chỉ IP riêng và công cộng.",
   "ls.41.pt2": "[[privateip:Địa chỉ IP riêng]]: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
-  "ls.41.pt3": "NAT giúp tiết kiệm địa chỉ IP công cộng đang thiếu."
+  "ls.41.pt3": "NAT giúp tiết kiệm địa chỉ IP công cộng đang thiếu.",
+  "ls.41.c1q": "Địa chỉ nào là IP riêng?",
+  "ls.41.c1a": "192.168.1.10",
+  "ls.41.c1b": "8.8.8.8",
+  "ls.41.c1c": "203.0.113.5",
+  "ls.41.c1x": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 là các khoảng riêng.",
+  "ls.41.c2q": "Vì sao cần NAT?",
+  "ls.41.c2a": "Không đủ địa chỉ IP công cộng",
+  "ls.41.c2b": "Để nhanh hơn",
+  "ls.41.c2c": "Để giấu địa chỉ MAC",
+  "ls.41.c2x": "IPv4 chỉ có khoảng 4,3 tỷ địa chỉ.",
 };

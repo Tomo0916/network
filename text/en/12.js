@@ -15,5 +15,15 @@ export default {
   "ls.12.cap4": "A repeater brings a weak signal back to full strength and sends it on.",
   "ls.12.pt1": "[[attenuation:Attenuation]]: a signal gets weaker the further it goes, so cables have a maximum length.",
   "ls.12.pt2": "[[noise:Noise]]: extra electricity from outside breaks the shape of a signal.",
-  "ls.12.pt3": "[[collision:Collision]]: signals sent at the same time overlap and break. The fix for attenuation is a [[repeater:repeater]]."
+  "ls.12.pt3": "[[collision:Collision]]: signals sent at the same time overlap and break. The fix for attenuation is a [[repeater:repeater]].",
+  "ls.12.c1q": "What happens if a cable is too long?",
+  "ls.12.c1a": "The signal attenuates and 0s and 1s cannot be read",
+  "ls.12.c1b": "Communication gets faster",
+  "ls.12.c1c": "Collisions stop",
+  "ls.12.c1x": "Signals get weaker the farther they go (attenuation). That is why cable length has a limit.",
+  "ls.12.c2q": "Which device restores a weakened signal and sends it on?",
+  "ls.12.c2a": "A repeater",
+  "ls.12.c2b": "A router",
+  "ls.12.c2c": "A DNS server",
+  "ls.12.c2x": "A repeater cleans up a weakened signal and sends it on at full strength.",
 };

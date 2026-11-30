@@ -11,5 +11,15 @@ export default {
   "ls.33.p3": "RIP is simple to set up, but because the hop count stops at 15 it cannot be used for large networks. It also takes time for a broken way to become known everywhere. So large networks use protocols such as OSPF, which also consider line speed.",
   "ls.33.pt1": "[[rip:RIP]] chooses a way with the hop count as the [[metric:metric]].",
   "ls.33.pt2": "Tables are sent every 30 seconds; 16 hops means unreachable.",
-  "ls.33.pt3": "For small networks. Large networks use OSPF and others."
+  "ls.33.pt3": "For small networks. Large networks use OSPF and others.",
+  "ls.33.c1q": "Which metric does RIP use to choose a way?",
+  "ls.33.c1a": "The hop count",
+  "ls.33.c1b": "Line speed",
+  "ls.33.c1c": "Distance in km",
+  "ls.33.c1x": "RIP chooses the way with fewer hops. It does not consider line speed.",
+  "ls.33.c2q": "In RIP, what does 16 hops mean?",
+  "ls.33.c2a": "Unreachable",
+  "ls.33.c2b": "The nearest",
+  "ls.33.c2c": "The fastest",
+  "ls.33.c2x": "RIP counts up to 15 hops; 16 means the destination cannot be reached.",
 };

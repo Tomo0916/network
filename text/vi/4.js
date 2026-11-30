@@ -11,5 +11,15 @@ export default {
   "ls.4.p3": "Trong chuyển mạch gói, đường truyền được dùng liên tục không bỏ trống, nên nhiều người truyền dữ liệu hiệu quả. Ngoài ra, nếu một con đường giữa chừng bị hỏng, gói tin có thể đi đường khác. Bên nhận xếp lại gói tin theo số thứ tự để có lại dữ liệu ban đầu.",
   "ls.4.pt1": "[[circuitsw:Chuyển mạch kênh]] giữ riêng con đường trong lúc truyền.",
   "ls.4.pt2": "[[packetsw:Chuyển mạch gói]] chia dữ liệu thành [[packet:gói tin]] và dùng chung đường truyền.",
-  "ls.4.pt3": "Internet dùng chuyển mạch gói: hiệu quả và tránh được đường bị hỏng."
+  "ls.4.pt3": "Internet dùng chuyển mạch gói: hiệu quả và tránh được đường bị hỏng.",
+  "ls.4.c1q": "Internet dùng cách chuyển mạch nào?",
+  "ls.4.c1a": "Chuyển mạch gói",
+  "ls.4.c1b": "Chuyển mạch kênh",
+  "ls.4.c1c": "Chuyển mạch bưu điện",
+  "ls.4.c1x": "Dữ liệu được chia thành gói nhỏ và mọi người dùng chung đường truyền.",
+  "ls.4.c2q": "Đặc điểm của chuyển mạch kênh là gì?",
+  "ls.4.c2a": "Giữ riêng đường trong lúc truyền, kể cả khi không ai nói",
+  "ls.4.c2b": "Chia dữ liệu thành phần nhỏ",
+  "ls.4.c2c": "Đường đứt thì tự đi đường khác",
+  "ls.4.c2x": "Nối đường trước khi bắt đầu và giữ riêng tới khi kết thúc, như điện thoại ngày xưa.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.41.p3": "IPv4 n'a qu'environ 4,3 milliards d'adresses, pas assez pour en donner une à chaque appareil du monde. Avec NAT, on utilise des adresses privées à l'intérieur et peu d'adresses publiques, seulement pour sortir. En plus, les appareils internes sont plus difficiles à voir directement depuis l'extérieur.",
   "ls.41.pt1": "[[nat:NAT]] traduit entre adresses IP privées et publiques.",
   "ls.41.pt2": "[[privateip:Adresses IP privées]] : 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
-  "ls.41.pt3": "NAT économise les adresses publiques, devenues rares."
+  "ls.41.pt3": "NAT économise les adresses publiques, devenues rares.",
+  "ls.41.c1q": "Laquelle est une adresse IP privée ?",
+  "ls.41.c1a": "192.168.1.10",
+  "ls.41.c1b": "8.8.8.8",
+  "ls.41.c1c": "203.0.113.5",
+  "ls.41.c1x": "10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16 sont les plages privées.",
+  "ls.41.c2q": "Pourquoi NAT est-il nécessaire ?",
+  "ls.41.c2a": "Il n'y a pas assez d'adresses IP publiques",
+  "ls.41.c2b": "Pour aller plus vite",
+  "ls.41.c2c": "Pour cacher les adresses MAC",
+  "ls.41.c2x": "IPv4 n'a qu'environ 4,3 milliards d'adresses.",
 };

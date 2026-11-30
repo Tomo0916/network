@@ -11,5 +11,15 @@ export default {
   "ls.4.p3": "In packet switching, the line is used without empty time, so many people can communicate efficiently. Also, if one path on the way breaks, packets can take another path. The receiver puts the packets back in the order of their numbers and gets the original data.",
   "ls.4.pt1": "[[circuitsw:Circuit switching]] keeps a path during communication.",
   "ls.4.pt2": "[[packetsw:Packet switching]] divides data into [[packet:packets]] and shares the line.",
-  "ls.4.pt3": "The Internet uses packet switching. It is efficient and can avoid broken paths."
+  "ls.4.pt3": "The Internet uses packet switching. It is efficient and can avoid broken paths.",
+  "ls.4.c1q": "Which switching method does the Internet use?",
+  "ls.4.c1a": "Packet switching",
+  "ls.4.c1b": "Circuit switching",
+  "ls.4.c1c": "Postal switching",
+  "ls.4.c1x": "Data is cut into small packets and many people share the lines: packet switching.",
+  "ls.4.c2q": "Which describes circuit switching?",
+  "ls.4.c2a": "The path is reserved during communication; others cannot use it even when nobody talks",
+  "ls.4.c2b": "Data is cut into small pieces",
+  "ls.4.c2c": "If a path breaks, another path is used automatically",
+  "ls.4.c2x": "Circuit switching connects a path before starting and keeps it until the end, like old telephones.",
 };

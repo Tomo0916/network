@@ -13,5 +13,15 @@ export default {
   "ls.11.cap4": "NIC bên gửi biến bit thành tín hiệu; NIC bên nhận biến tín hiệu trở lại thành bit.",
   "ls.11.pt1": "Tầng 1 biến bit thành tín hiệu và đưa tới thiết bị kế bên.",
   "ls.11.pt2": "Thứ mang tín hiệu là [[media:môi trường truyền]]: cáp LAN, cáp quang, sóng vô tuyến...",
-  "ls.11.pt3": "[[nic:NIC]] chuyển đổi giữa bit và tín hiệu. Tốc độ biểu thị bằng [[bps:bps]]."
+  "ls.11.pt3": "[[nic:NIC]] chuyển đổi giữa bit và tín hiệu. Tốc độ biểu thị bằng [[bps:bps]].",
+  "ls.11.c1q": "Việc của tầng 1 là gì?",
+  "ls.11.c1a": "Biến bit thành tín hiệu và mang tới thiết bị bên cạnh",
+  "ls.11.c1b": "Chọn đường tới đích",
+  "ls.11.c1c": "Đưa dữ liệu cho ứng dụng",
+  "ls.11.c1x": "Tầng vật lý biến 0 và 1 thành tín hiệu điện, ánh sáng hoặc sóng.",
+  "ls.11.c2q": "Bộ phận nào chuyển đổi bit và tín hiệu?",
+  "ls.11.c2a": "NIC",
+  "ls.11.c2b": "Router",
+  "ls.11.c2c": "Máy chủ DNS",
+  "ls.11.c2x": "NIC của máy tính đổi bit thành tín hiệu và ngược lại.",
 };

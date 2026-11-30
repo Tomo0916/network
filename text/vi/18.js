@@ -12,5 +12,15 @@ export default {
   "ls.18.cap3": "Các frame cho C tới cùng lúc từ A và B được giữ trong bộ đệm rồi gửi từng cái một.",
   "ls.18.pt1": "[[halfduplex:Bán song công]]: gửi hoặc nhận, từng việc một. [[fullduplex:Song công]]: cả hai cùng lúc.",
   "ls.18.pt2": "Song công có dây gửi và dây nhận riêng nên không xung đột, không cần [[csmacd:CSMA/CD]].",
-  "ls.18.pt3": "Switch dùng [[buffering:đệm]] để gửi lần lượt các frame tới cùng lúc."
+  "ls.18.pt3": "Switch dùng [[buffering:đệm]] để gửi lần lượt các frame tới cùng lúc.",
+  "ls.18.c1q": "Vì sao song công toàn phần không cần CSMA/CD?",
+  "ls.18.c1a": "Gửi và nhận dùng đường riêng, không xung đột",
+  "ls.18.c1b": "Vì chậm",
+  "ls.18.c1c": "Vì dùng hub",
+  "ls.18.c1x": "Ở song công toàn phần, gửi cùng lúc cũng không xung đột.",
+  "ls.18.c2q": "Switch gửi lần lượt các frame tới cùng lúc bằng cách nào?",
+  "ls.18.c2a": "Đệm (buffering)",
+  "ls.18.c2b": "Đóng gói",
+  "ls.18.c2c": "Flooding",
+  "ls.18.c2x": "Switch giữ frame một lúc rồi gửi lần lượt.",
 };

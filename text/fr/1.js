@@ -12,5 +12,15 @@ export default {
   "ls.1.cap3": "Les petits réseaux de la maison et de l'école sont reliés et forment Internet.",
   "ls.1.pt1": "Un [[network:réseau]] relie des appareils pour qu'ils échangent des données.",
   "ls.1.pt2": "Il est fait d'appareils, de ce qui les relie et de règles ([[protocol:protocoles]]).",
-  "ls.1.pt3": "De petits réseaux reliés forment Internet."
+  "ls.1.pt3": "De petits réseaux reliés forment Internet.",
+  "ls.1.c1q": "Quelles sont les trois choses qui forment un réseau ?",
+  "ls.1.c1a": "Des appareils, ce qui les relie, et des règles (protocoles)",
+  "ls.1.c1b": "Des appareils, l'électricité et des écrans",
+  "ls.1.c1c": "Des câbles, des serveurs et des mots de passe",
+  "ls.1.c1x": "Des appareils qui envoient et reçoivent, des câbles ou ondes qui les relient, et des règles d'envoi : avec les trois, on a un réseau.",
+  "ls.1.c2q": "Qu'est-ce qu'Internet ?",
+  "ls.1.c2a": "Les réseaux du monde entier reliés entre eux",
+  "ls.1.c2b": "Un très grand serveur",
+  "ls.1.c2c": "Un système seulement pour voir des pages web",
+  "ls.1.c2x": "De petits réseaux (maisons, écoles…) sont reliés et forment un réseau mondial : Internet.",
 };

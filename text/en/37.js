@@ -11,5 +11,15 @@ export default {
   "ls.37.p3": "When communication ends, both sides send a signal called FIN and close the connection. Because there is a signal at the start and at the end, communication never starts or stops without the partner knowing.",
   "ls.37.pt1": "TCP makes a [[connection:connection]] before sending.",
   "ls.37.pt2": "It connects with the [[handshake:three-way handshake]]: SYN, SYN + ACK, ACK.",
-  "ls.37.pt3": "Data is sent in numbered [[segment:segments]]."
+  "ls.37.pt3": "Data is sent in numbered [[segment:segments]].",
+  "ls.37.c1q": "What is the order of the three-way handshake?",
+  "ls.37.c1a": "SYN → SYN + ACK → ACK",
+  "ls.37.c1b": "ACK → SYN → FIN",
+  "ls.37.c1c": "SYN → ACK → FIN",
+  "ls.37.c1x": "“I want to connect”, “OK, me too”, “got it”: three messages make the connection.",
+  "ls.37.c2q": "How can the receiver put segments back in the original order?",
+  "ls.37.c2a": "By their sequence numbers",
+  "ls.37.c2b": "By their MAC addresses",
+  "ls.37.c2c": "They always arrive in order",
+  "ls.37.c2x": "Each segment's TCP header has a sequence number, so they can be put back in order.",
 };

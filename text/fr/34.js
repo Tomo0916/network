@@ -11,5 +11,15 @@ export default {
   "ls.34.p3": "Quand les tables de routage sont fausses, un paquet peut tourner sans fin entre les routeurs. Avec le TTL, il arrive toujours à 0 à un moment et il est jeté : le réseau ne déborde pas.",
   "ls.34.pt1": "[[icmp:ICMP]] informe l'expéditeur des erreurs et de l'état.",
   "ls.34.pt2": "La sorte de message est indiquée par le numéro de type (0, 3, 8, 11…).",
-  "ls.34.pt3": "Le [[ttl:TTL]] baisse de 1 à chaque routeur ; à 0, le paquet est jeté."
+  "ls.34.pt3": "Le [[ttl:TTL]] baisse de 1 à chaque routeur ; à 0, le paquet est jeté.",
+  "ls.34.c1q": "Quand le TTL diminue-t-il ?",
+  "ls.34.c1a": "De 1 à chaque routeur",
+  "ls.34.c1b": "De 1 chaque seconde",
+  "ls.34.c1c": "Seulement à la réception",
+  "ls.34.c1x": "À 0, le paquet est jeté et Time Exceeded est renvoyé à l'expéditeur.",
+  "ls.34.c2q": "Qu'est-ce que le type ICMP 8 ?",
+  "ls.34.c2a": "Echo Request",
+  "ls.34.c2b": "Echo Reply",
+  "ls.34.c2c": "Time Exceeded",
+  "ls.34.c2x": "8 est la question (Echo Request), 0 la réponse (Echo Reply).",
 };

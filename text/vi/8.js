@@ -10,5 +10,15 @@ export default {
   "ls.8.p3": "Đóng gói giống như cho lá thư vào phong bì, rồi cho phong bì vào một chiếc hộp lớn hơn. Mỗi vật chứa đều ghi địa chỉ cho người vận chuyển vật đó đọc. Mỗi người vận chuyển chỉ nhìn địa chỉ thuộc phần việc của mình.",
   "ls.8.pt1": "Khi gửi, mỗi tầng thêm [[header:header]] rồi chuyển xuống ([[encap:đóng gói]]).",
   "ls.8.pt2": "Khi nhận, mỗi tầng đọc và bỏ header của mình rồi chuyển lên.",
-  "ls.8.pt3": "Mỗi tầng chỉ nhìn header của tầng mình."
+  "ls.8.pt3": "Mỗi tầng chỉ nhìn header của tầng mình.",
+  "ls.8.c1q": "Mỗi tầng thêm header khi gửi gọi là gì?",
+  "ls.8.c1a": "Đóng gói",
+  "ls.8.c1b": "Định tuyến",
+  "ls.8.c1c": "Flooding",
+  "ls.8.c1x": "Như cho thư vào phong bì rồi vào hộp, mỗi tầng thêm một header.",
+  "ls.8.c2q": "Ở bên nhận, header thế nào?",
+  "ls.8.c2a": "Được đọc và bỏ dần từ tầng dưới lên",
+  "ls.8.c2b": "Còn nguyên khi tới ứng dụng",
+  "ls.8.c2c": "Chỉ tầng trên cùng đọc hết",
+  "ls.8.c2x": "Mỗi tầng chỉ đọc header của mình, bỏ đi rồi chuyển lên.",
 };

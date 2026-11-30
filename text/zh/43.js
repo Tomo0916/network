@@ -11,5 +11,15 @@ export default {
   "ls.43.p3": "应用层按用途有许多协议：网页用HTTP和HTTPS，发邮件用SMTP，收邮件用POP3或IMAP，域名解析用DNS，分配地址用DHCP。它们都利用下层的TCP或UDP来发送。",
   "ls.43.pt1": "[[session:会话层]]管理通信的开始和结束。",
   "ls.43.pt2": "[[presentation:表示层]]统一字符编码、加密等数据形式。",
-  "ls.43.pt3": "[[application:应用层]]是HTTP、SMTP等服务的规则。"
+  "ls.43.pt3": "[[application:应用层]]是HTTP、SMTP等服务的规则。",
+  "ls.43.c1q": "统一字符编码、加密等数据形式的是哪一层？",
+  "ls.43.c1a": "表示层",
+  "ls.43.c1b": "会话层",
+  "ls.43.c1c": "传输层",
+  "ls.43.c1x": "表示层统一数据的表示方式。",
+  "ls.43.c2q": "发送邮件的应用层协议是？",
+  "ls.43.c2a": "SMTP",
+  "ls.43.c2b": "DNS",
+  "ls.43.c2c": "DHCP",
+  "ls.43.c2x": "发送用SMTP，接收用POP3或IMAP。",
 };

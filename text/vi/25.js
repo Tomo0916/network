@@ -12,5 +12,15 @@ export default {
   "ls.25.cap3": "Xin gia hạn khi được khoảng nửa thời hạn. Trả lại khi không dùng nữa.",
   "ls.25.pt1": "[[dhcp:DHCP]] tự động cấp các thiết lập như địa chỉ IP.",
   "ls.25.pt2": "Bốn thông điệp DISCOVER → OFFER → REQUEST → ACK.",
-  "ls.25.pt3": "Địa chỉ được cho mượn có thời hạn (lease)."
+  "ls.25.pt3": "Địa chỉ được cho mượn có thời hạn (lease).",
+  "ls.25.c1q": "Thứ tự thông điệp DHCP là?",
+  "ls.25.c1a": "DISCOVER → OFFER → REQUEST → ACK",
+  "ls.25.c1b": "REQUEST → ACK → DISCOVER → OFFER",
+  "ls.25.c1c": "OFFER → DISCOVER → ACK → REQUEST",
+  "ls.25.c1x": "Tìm, đề nghị, yêu cầu, xác nhận.",
+  "ls.25.c2q": "Địa chỉ IP do DHCP cấp là gì?",
+  "ls.25.c2a": "Cho mượn có thời hạn (lease)",
+  "ls.25.c2b": "Của mình mãi mãi",
+  "ls.25.c2c": "Đổi mỗi giây",
+  "ls.25.c2x": "Hết hạn thì gia hạn hoặc trả lại.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.39.p3": "Quand un navigateur se connecte à un serveur web, le port de destination est 443, mais le port source est un numéro libre (par exemple 50123) choisi automatiquement. La réponse revient à ce numéro : le navigateur distingue ainsi ses onglets, quel que soit leur nombre.",
   "ls.39.pt1": "Un [[port:numéro de port]] distingue les services dans un ordinateur.",
   "ls.39.pt2": "0–1023 sont les [[wellknown:ports bien connus]] (HTTP 80, HTTPS 443…).",
-  "ls.39.pt3": "Le port de l'émetteur est un numéro libre choisi automatiquement."
+  "ls.39.pt3": "Le port de l'émetteur est un numéro libre choisi automatiquement.",
+  "ls.39.c1q": "Quel est le port bien connu de HTTPS ?",
+  "ls.39.c1a": "443",
+  "ls.39.c1b": "80",
+  "ls.39.c1c": "25",
+  "ls.39.c1x": "HTTP : 80, HTTPS : 443, SMTP : 25.",
+  "ls.39.c2q": "Quel port source utilise un navigateur ?",
+  "ls.39.c2a": "Un numéro libre choisi automatiquement",
+  "ls.39.c2b": "Toujours 443",
+  "ls.39.c2c": "Toujours 0",
+  "ls.39.c2x": "La destination est 443, mais la source est un numéro libre (ex. 50123).",
 };

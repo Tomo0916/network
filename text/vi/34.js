@@ -11,5 +11,15 @@ export default {
   "ls.34.p3": "Khi bảng định tuyến sai, gói tin có thể cứ quay vòng mãi giữa các router. Có TTL thì đến lúc nào đó nó chắc chắn về 0 và bị bỏ đi, nên mạng không bị tràn.",
   "ls.34.pt1": "[[icmp:ICMP]] báo lỗi và tình trạng cho bên gửi.",
   "ls.34.pt2": "Loại thông điệp được thể hiện bằng số loại (0, 3, 8, 11…).",
-  "ls.34.pt3": "[[ttl:TTL]] giảm 1 ở mỗi router; về 0 thì gói tin bị bỏ đi."
+  "ls.34.pt3": "[[ttl:TTL]] giảm 1 ở mỗi router; về 0 thì gói tin bị bỏ đi.",
+  "ls.34.c1q": "Khi nào TTL giảm?",
+  "ls.34.c1a": "Giảm 1 mỗi lần qua router",
+  "ls.34.c1b": "Giảm 1 mỗi giây",
+  "ls.34.c1c": "Chỉ khi nhận",
+  "ls.34.c1x": "TTL về 0 thì gói bị bỏ và Time Exceeded được gửi về người gửi.",
+  "ls.34.c2q": "ICMP loại 8 là gì?",
+  "ls.34.c2a": "Echo Request",
+  "ls.34.c2b": "Echo Reply",
+  "ls.34.c2c": "Time Exceeded",
+  "ls.34.c2x": "8 là câu hỏi (Echo Request), 0 là trả lời (Echo Reply).",
 };

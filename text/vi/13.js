@@ -15,5 +15,15 @@ export default {
   "ls.13.pt1": "Hub gửi tín hiệu nhận được ra mọi cổng khác. Nó không xem đích.",
   "ls.13.pt2": "Hub là thiết bị tầng 1, có thể xem là [[repeater:bộ lặp]] nhiều cổng.",
   "ls.13.pt3": "Mọi thiết bị nối vào hub tạo thành một [[colldomain:miền xung đột]]. Càng nhiều thiết bị, càng nhiều xung đột.",
-  "ls.13.cap4": "Bộ lặp có hai cổng. Hub làm cùng việc đó với nhiều cổng."
+  "ls.13.cap4": "Bộ lặp có hai cổng. Hub làm cùng việc đó với nhiều cổng.",
+  "ls.13.c1q": "Hub gửi tín hiệu nhận được tới đâu?",
+  "ls.13.c1a": "Tất cả cổng trừ cổng nhận vào",
+  "ls.13.c1b": "Chỉ cổng của đích",
+  "ls.13.c1c": "Không đâu cả",
+  "ls.13.c1x": "Hub không nhìn đích mà gửi tới mọi cổng. Nó là thiết bị tầng 1.",
+  "ls.13.c2q": "Nối thêm nhiều máy vào hub thì sao?",
+  "ls.13.c2a": "Xung đột tăng trong một miền xung đột",
+  "ls.13.c2b": "Miền xung đột chia theo từng máy",
+  "ls.13.c2c": "Broadcast dừng",
+  "ls.13.c2x": "Mọi máy nối vào hub ở cùng một miền xung đột.",
 };

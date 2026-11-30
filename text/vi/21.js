@@ -11,5 +11,15 @@ export default {
   "ls.21.p3": "Phần mạng giống tên phường, phần host giống số nhà. Thư được chở tới phường trước, rồi tìm nhà theo số. [[router:Router]] cũng xem phần mạng trước và chở gói tin tới mạng đích.",
   "ls.21.pt1": "[[ipaddress:Địa chỉ IP]] IPv4 dài 32 bit, viết bằng 4 số thập phân, mỗi số 8 bit.",
   "ls.21.pt2": "Phía trước là [[netpart:phần mạng]] (mạng nào), phía sau là [[hostpart:phần host]] (thiết bị nào).",
-  "ls.21.pt3": "Router xem phần mạng trước để chở gói tin."
+  "ls.21.pt3": "Router xem phần mạng trước để chở gói tin.",
+  "ls.21.c1q": "Địa chỉ IPv4 dài bao nhiêu bit?",
+  "ls.21.c1a": "32 bit",
+  "ls.21.c1b": "48 bit",
+  "ls.21.c1c": "128 bit",
+  "ls.21.c1x": "IPv4 32 bit, viết thành bốn số thập phân 8 bit.",
+  "ls.21.c2q": "Phần mạng của địa chỉ IP cho biết gì?",
+  "ls.21.c2a": "Mạng nào",
+  "ls.21.c2b": "Thiết bị nào",
+  "ls.21.c2c": "Ứng dụng nào",
+  "ls.21.c2x": "Phần mạng chỉ mạng; phần host chỉ thiết bị trong mạng đó.",
 };

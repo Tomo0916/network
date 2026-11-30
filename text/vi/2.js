@@ -10,5 +10,15 @@ export default {
   "ls.2.p3": "Với email, chat và họp trực tuyến, ta liên lạc ngay được với người ở xa. Nhưng vì mọi thứ được nối với nhau nên virus có thể lây lan và thông tin có thể bị lộ. Cách dùng mạng an toàn (bảo mật) cũng rất quan trọng.",
   "ls.2.pt1": "Chia sẻ được thông tin và luôn dùng dữ liệu mới nhất.",
   "ls.2.pt2": "Mọi người dùng chung được thiết bị như máy in.",
-  "ls.2.pt3": "Liên lạc nhanh với người ở xa, nhưng phải chú ý bảo mật."
+  "ls.2.pt3": "Liên lạc nhanh với người ở xa, nhưng phải chú ý bảo mật.",
+  "ls.2.c1q": "Dùng chung máy in qua mạng có lợi gì?",
+  "ls.2.c1a": "Nhiều người dùng một máy, tiết kiệm tiền và chỗ",
+  "ls.2.c1b": "In luôn nhanh hơn",
+  "ls.2.c1c": "Không bị virus",
+  "ls.2.c1x": "Dùng chung thì không cần mỗi người một máy. Tốc độ và an toàn là chuyện khác.",
+  "ls.2.c2q": "Khi dùng mạng cần chú ý gì?",
+  "ls.2.c2a": "Bảo mật: virus, lộ thông tin",
+  "ls.2.c2b": "Độ sáng màn hình",
+  "ls.2.c2c": "Cách xếp phím",
+  "ls.2.c2x": "Vì mọi thứ được nối với nhau nên virus có thể lây và thông tin có thể bị lộ.",
 };

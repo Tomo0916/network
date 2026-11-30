@@ -12,5 +12,15 @@ export default {
   "ls.20.cap3": "A router opens the frame, takes out the packet, and puts it into a new frame for the next section.",
   "ls.20.pt1": "[[ip:IP]] is the main layer 3 protocol. It does not check whether data arrived.",
   "ls.20.pt2": "The [[header:header]] of an IP [[packet:packet]] holds the source and destination IP addresses and more.",
-  "ls.20.pt3": "Frames are made again for each section, but the destination of the IP packet does not change."
+  "ls.20.pt3": "Frames are made again for each section, but the destination of the IP packet does not change.",
+  "ls.20.c1q": "Does IP check that data arrived?",
+  "ls.20.c1a": "No (checking is the job of upper layers)",
+  "ls.20.c1b": "Yes, and it always resends",
+  "ls.20.c1c": "Only when the destination is near",
+  "ls.20.c1x": "IP focuses on delivering; checking and resending are left to upper layers such as TCP.",
+  "ls.20.c2q": "What happens to a packet's destination IP address as it passes routers?",
+  "ls.20.c2a": "It stays the same",
+  "ls.20.c2b": "It changes at each router",
+  "ls.20.c2c": "It disappears",
+  "ls.20.c2x": "Frames are rebuilt on each link, but the packet's destination IP address stays the same to the end.",
 };

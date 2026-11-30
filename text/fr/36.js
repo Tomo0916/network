@@ -11,5 +11,15 @@ export default {
   "ls.36.p3": "Pour les données où un seul caractère manquant pose problème, comme les pages web et les e-mails, on utilise TCP. Pour les données où la vitesse compte et où une petite perte est acceptable, comme les requêtes DNS ou la vidéo et la voix, on utilise UDP.",
   "ls.36.pt1": "La couche 4 remet les données à l'application par [[port:numéro de port]].",
   "ls.36.pt2": "[[tcp:TCP]] livre de façon fiable ; [[udp:UDP]] livre léger et rapide.",
-  "ls.36.pt3": "Données à garder complètes : TCP. Données où la vitesse compte : UDP."
+  "ls.36.pt3": "Données à garder complètes : TCP. Données où la vitesse compte : UDP.",
+  "ls.36.c1q": "Quel numéro décide à quelle application remettre les données ?",
+  "ls.36.c1a": "Le numéro de port",
+  "ls.36.c1b": "L'adresse IP",
+  "ls.36.c1c": "L'adresse MAC",
+  "ls.36.c1x": "L'adresse IP amène au PC ; le port remet à l'application.",
+  "ls.36.c2q": "Qu'est-ce qui convient à la vidéo et aux appels vocaux ?",
+  "ls.36.c2a": "UDP",
+  "ls.36.c2b": "TCP",
+  "ls.36.c2c": "ARP",
+  "ls.36.c2x": "Une donnée en retard ne sert à rien : UDP, sans vérification ni renvoi, convient.",
 };

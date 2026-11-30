@@ -12,5 +12,15 @@ export default {
   "ls.24.cap3": "Empat jaringan /24 yang berurutan digabung menjadi satu /22.",
   "ls.24.pt1": "[[cidr:CIDR]] menentukan panjang bagian jaringan tanpa terikat kelas.",
   "ls.24.pt2": "[[prefix:Panjang prefix]] seperti \"/26\" menunjukkan jumlah bit bagian jaringan.",
-  "ls.24.pt3": "Jaringan yang bersebelahan dapat digabung untuk mengurangi jumlah rute."
+  "ls.24.pt3": "Jaringan yang bersebelahan dapat digabung untuk mengurangi jumlah rute.",
+  "ls.24.c1q": "Apa arti “/26”?",
+  "ls.24.c1a": "Bagian jaringan 26 bit",
+  "ls.24.c1b": "26 host",
+  "ls.24.c1c": "26 kelas",
+  "ls.24.c1x": "Angka setelah / (panjang prefiks) adalah jumlah bit bagian jaringan.",
+  "ls.24.c2q": "Apa keuntungan CIDR?",
+  "ls.24.c2a": "Jaringan dibagi sesuai ukuran yang perlu dan rute bisa digabung",
+  "ls.24.c2b": "Alamat jadi 64 bit",
+  "ls.24.c2c": "Tidak perlu DNS",
+  "ls.24.c2x": "Tidak terikat kelas, jadi lebih sedikit pemborosan dan jaringan bertetangga bisa digabung.",
 };

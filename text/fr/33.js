@@ -11,5 +11,15 @@ export default {
   "ls.33.p3": "RIP est simple à configurer, mais comme le nombre de sauts s'arrête à 15, il ne convient pas aux grands réseaux. Il faut aussi du temps pour qu'une coupure soit connue partout. Les grands réseaux utilisent donc des protocoles comme OSPF, qui tiennent aussi compte du débit.",
   "ls.33.pt1": "[[rip:RIP]] choisit un chemin avec le nombre de sauts comme [[metric:métrique]].",
   "ls.33.pt2": "Les tables sont envoyées toutes les 30 secondes ; 16 sauts = injoignable.",
-  "ls.33.pt3": "Pour les petits réseaux. Les grands utilisent OSPF et d'autres."
+  "ls.33.pt3": "Pour les petits réseaux. Les grands utilisent OSPF et d'autres.",
+  "ls.33.c1q": "Quelle métrique RIP utilise-t-il ?",
+  "ls.33.c1a": "Le nombre de sauts",
+  "ls.33.c1b": "Le débit",
+  "ls.33.c1c": "La distance en km",
+  "ls.33.c1x": "RIP choisit le chemin avec le moins de sauts, sans regarder le débit.",
+  "ls.33.c2q": "Avec RIP, que signifient 16 sauts ?",
+  "ls.33.c2a": "Injoignable",
+  "ls.33.c2b": "Le plus proche",
+  "ls.33.c2c": "Le plus rapide",
+  "ls.33.c2x": "RIP compte jusqu'à 15 ; 16 veut dire injoignable.",
 };

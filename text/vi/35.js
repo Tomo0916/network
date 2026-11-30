@@ -11,5 +11,15 @@ export default {
   "ls.35.p3": "Khi không liên lạc được, hãy kiểm tra từ chỗ gần trước. ping có tới cổng mặc định không? Tiếp theo có tới máy chủ bên ngoài không? Nếu không tới, tracert cho biết gói tin đi tới router nào, giúp khoanh vùng chỗ có vấn đề. Lưu ý: có thiết bị không trả lời ICMP vì lý do bảo mật.",
   "ls.35.pt1": "[[ping:ping]] kiểm tra có tới được không bằng Echo Request và Echo Reply.",
   "ls.35.pt2": "[[tracert:tracert]] tăng dần TTL để tìm đường đi.",
-  "ls.35.pt3": "Kiểm tra từ chỗ gần giúp khoanh vùng sự cố."
+  "ls.35.pt3": "Kiểm tra từ chỗ gần giúp khoanh vùng sự cố.",
+  "ls.35.c1q": "ping cho biết gì?",
+  "ls.35.c1a": "Có tới được đối tác không, và thời gian đi về",
+  "ls.35.c1b": "Địa chỉ MAC của đối tác",
+  "ls.35.c1c": "Đường đi",
+  "ls.35.c1x": "ping gửi Echo Request và xem có Echo Reply cùng thời gian. Đường đi thì dùng tracert.",
+  "ls.35.c2q": "Vì sao tracert tăng TTL từng bước?",
+  "ls.35.c2a": "Để lần lượt nhận Time Exceeded từ từng router trên đường",
+  "ls.35.c2b": "Để gửi nhanh hơn",
+  "ls.35.c2c": "Để đỡ tải cho đối tác",
+  "ls.35.c2x": "TTL=1 bị bỏ ở router đầu, TTL=2 ở router thứ hai… câu trả lời cho biết đường đi.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.35.p3": "无法通信时，先从近处开始确认。ping能不能到默认网关？接着能不能到外部的服务器？不能到达时，用tracert看数据包到了哪台路由器，就能缩小问题所在的范围。不过，也有设备为了安全不回答ICMP。",
   "ls.35.pt1": "[[ping:ping]]用Echo Request和Echo Reply确认能否到达。",
   "ls.35.pt2": "[[tracert:tracert]]一边增加TTL一边发送，查出路径。",
-  "ls.35.pt3": "从近处依次确认，就能缩小问题的位置。"
+  "ls.35.pt3": "从近处依次确认，就能缩小问题的位置。",
+  "ls.35.c1q": "用ping能知道什么？",
+  "ls.35.c1a": "能否到达对方，以及往返时间",
+  "ls.35.c1b": "对方的MAC地址",
+  "ls.35.c1c": "经过的路径",
+  "ls.35.c1x": "ping发送Echo Request，看是否有Echo Reply和时间。路径用tracert查。",
+  "ls.35.c2q": "tracert为什么把TTL逐个增加？",
+  "ls.35.c2a": "让途中的路由器依次返回Time Exceeded",
+  "ls.35.c2b": "为了更快送达",
+  "ls.35.c2c": "为了减轻对方负担",
+  "ls.35.c2x": "TTL=1在第一台、TTL=2在第二台路由器被丢弃，从回答就能知道路径。",
 };

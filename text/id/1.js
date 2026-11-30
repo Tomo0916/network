@@ -12,5 +12,15 @@ export default {
   "ls.1.cap3": "Jaringan kecil di rumah dan sekolah terhubung dan menjadi Internet.",
   "ls.1.pt1": "[[network:Jaringan]] menghubungkan perangkat agar bisa bertukar data.",
   "ls.1.pt2": "Jaringan terdiri dari perangkat, penghubung, dan aturan ([[protocol:protokol]]).",
-  "ls.1.pt3": "Jaringan-jaringan kecil terhubung dan menjadi Internet."
+  "ls.1.pt3": "Jaringan-jaringan kecil terhubung dan menjadi Internet.",
+  "ls.1.c1q": "Apa tiga hal yang membentuk jaringan?",
+  "ls.1.c1a": "Perangkat, penghubung, dan aturan (protokol)",
+  "ls.1.c1b": "Perangkat, listrik, dan layar",
+  "ls.1.c1c": "Kabel, server, dan kata sandi",
+  "ls.1.c1x": "Perangkat yang mengirim dan menerima, kabel atau gelombang radio, dan aturan pengiriman: jika ketiganya ada, terbentuk jaringan.",
+  "ls.1.c2q": "Apa itu Internet?",
+  "ls.1.c2a": "Jaringan di seluruh dunia yang terhubung",
+  "ls.1.c2b": "Satu server yang sangat besar",
+  "ls.1.c2c": "Sistem hanya untuk melihat halaman web",
+  "ls.1.c2x": "Jaringan kecil di rumah, sekolah, dan lainnya terhubung menjadi jaringan dunia.",
 };

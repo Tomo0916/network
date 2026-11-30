@@ -10,5 +10,15 @@ export default {
   "ls.8.p3": "Enkapsulasi mirip memasukkan surat ke amplop, lalu memasukkan amplop ke kotak yang lebih besar. Setiap wadah punya alamat yang dibaca oleh orang yang membawa wadah itu. Setiap pembawa hanya melihat alamat untuk bagian tugasnya.",
   "ls.8.pt1": "Saat mengirim, setiap lapisan menambahkan [[header:header]] dan meneruskan ke bawah ([[encap:enkapsulasi]]).",
   "ls.8.pt2": "Saat menerima, setiap lapisan membaca dan melepas header miliknya lalu meneruskan ke atas.",
-  "ls.8.pt3": "Setiap lapisan hanya melihat header miliknya."
+  "ls.8.pt3": "Setiap lapisan hanya melihat header miliknya.",
+  "ls.8.c1q": "Apa nama penambahan header oleh setiap lapisan saat mengirim?",
+  "ls.8.c1a": "Enkapsulasi",
+  "ls.8.c1b": "Routing",
+  "ls.8.c1c": "Flooding",
+  "ls.8.c1x": "Seperti memasukkan surat ke amplop lalu ke kotak, setiap lapisan menambah header.",
+  "ls.8.c2q": "Apa yang terjadi pada header di sisi penerima?",
+  "ls.8.c2a": "Dibaca dan dilepas dari lapisan bawah ke atas",
+  "ls.8.c2b": "Semuanya sampai ke aplikasi",
+  "ls.8.c2c": "Hanya lapisan teratas yang membaca semuanya",
+  "ls.8.c2x": "Setiap lapisan membaca header miliknya, melepasnya, lalu meneruskan ke atas.",
 };

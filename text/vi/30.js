@@ -11,5 +11,15 @@ export default {
   "ls.30.p3": "Nếu không có cổng mặc định hoặc cài sai, máy vẫn liên lạc được trong mạng nhưng không vào được Internet. Khi “liên lạc được với máy bên cạnh mà không xem được web”, hãy kiểm tra cài đặt cổng.",
   "ls.30.pt1": "[[gateway:Cổng mặc định]] là router làm lối ra khỏi mạng.",
   "ls.30.pt2": "Cùng mạng thì gửi trực tiếp, khác mạng thì gửi cho cổng.",
-  "ls.30.pt3": "Cổng sai thì không tới được mạng bên ngoài."
+  "ls.30.pt3": "Cổng sai thì không tới được mạng bên ngoài.",
+  "ls.30.c1q": "Gửi cho đối tác cùng mạng, máy tính làm gì?",
+  "ls.30.c1a": "Gửi trực tiếp",
+  "ls.30.c1b": "Luôn gửi cho cổng mặc định",
+  "ls.30.c1c": "Gửi cho máy chủ DNS",
+  "ls.30.c1x": "Cùng mạng thì tìm địa chỉ MAC rồi gửi trực tiếp.",
+  "ls.30.c2q": "“Liên lạc được máy bên cạnh nhưng không xem được web.” Nên kiểm tra gì trước?",
+  "ls.30.c2a": "Cài đặt cổng mặc định",
+  "ls.30.c2b": "Cáp màn hình",
+  "ls.30.c2c": "Bàn phím",
+  "ls.30.c2x": "Không ra được khỏi mạng thì nghi lối ra: cổng mặc định.",
 };

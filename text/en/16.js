@@ -12,5 +12,15 @@ export default {
   "ls.16.cap3": "The flow of CSMA/CD: listen before sending, and after a collision wait a random time and listen again.",
   "ls.16.pt1": "An Ethernet frame: preamble, destination MAC, source MAC, type, data, FCS.",
   "ls.16.pt2": "The [[fcs:FCS]] finds broken frames so they can be dropped.",
-  "ls.16.pt3": "[[csmacd:CSMA/CD]]: listen before sending; after a collision, wait a random time and send again."
+  "ls.16.pt3": "[[csmacd:CSMA/CD]]: listen before sending; after a collision, wait a random time and send again.",
+  "ls.16.c1q": "What is the FCS used for?",
+  "ls.16.c1a": "Finding damaged frames",
+  "ls.16.c1b": "Choosing the destination",
+  "ls.16.c1c": "Matching the timing",
+  "ls.16.c1x": "The receiver calculates the FCS again and throws the frame away if it does not match.",
+  "ls.16.c2q": "In CSMA/CD, what happens after a collision?",
+  "ls.16.c2a": "Wait a random time, then send again",
+  "ls.16.c2b": "Send again at once, at the same time",
+  "ls.16.c2c": "Stop sending",
+  "ls.16.c2x": "If everyone waited the same time they would collide again, so each waits a random time.",
 };

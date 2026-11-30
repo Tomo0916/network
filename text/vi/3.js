@@ -11,5 +11,15 @@ export default {
   "ls.3.p3": "Dung lượng tệp thường tính bằng byte (B), còn tốc độ truyền tính bằng bit (b). Một byte là 8 bit, nên khi tính thời gian gửi, hãy nhân dung lượng tệp với 8 để đổi ra bit. Tệp 100 MB là 800 Mbit, nên trên đường truyền 100 Mbps mất khoảng 8 giây.",
   "ls.3.pt1": "Một chữ số 0 hoặc 1 là [[bit:bit]]. 8 bit là 1 byte.",
   "ls.3.pt2": "Tốc độ truyền đo bằng [[bps:bps]] (số bit gửi được mỗi giây).",
-  "ls.3.pt3": "Đổi byte ra bit thì nhân với 8."
+  "ls.3.pt3": "Đổi byte ra bit thì nhân với 8.",
+  "ls.3.c1q": "1 byte là bao nhiêu bit?",
+  "ls.3.c1a": "8 bit",
+  "ls.3.c1b": "10 bit",
+  "ls.3.c1c": "1000 bit",
+  "ls.3.c1x": "Một chữ số 0 hoặc 1 là bit; 8 bit là 1 byte.",
+  "ls.3.c2q": "Gửi tệp 100 MB trên đường 100 Mbps mất khoảng bao lâu?",
+  "ls.3.c2a": "Khoảng 8 giây",
+  "ls.3.c2b": "Khoảng 1 giây",
+  "ls.3.c2c": "Khoảng 100 giây",
+  "ls.3.c2x": "100 MB = 800 Mbit. 800 ÷ 100 = khoảng 8 giây. Đổi byte sang bit thì nhân 8.",
 };

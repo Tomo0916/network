@@ -11,5 +11,15 @@ export default {
   "ls.9.p3": "Protocols are written down and published by international organizations. Internet protocols are written in documents called RFCs, and Ethernet is written in IEEE standards. Because everyone uses the same rules, devices from different makers and different countries can communicate.",
   "ls.9.pt1": "A [[protocol:protocol]] is a set of rules for communication.",
   "ls.9.pt2": "Each layer has protocols, and they are used together.",
-  "ls.9.pt3": "Because everyone uses the same published rules, devices from different makers can communicate."
+  "ls.9.pt3": "Because everyone uses the same published rules, devices from different makers can communicate.",
+  "ls.9.c1q": "What is a protocol?",
+  "ls.9.c1a": "A set of rules for communication",
+  "ls.9.c1b": "A kind of cable",
+  "ls.9.c1c": "A computer's name",
+  "ls.9.c1x": "A protocol fixes the form of data, the order of sending and what to do on errors.",
+  "ls.9.c2q": "Why can devices from different makers communicate?",
+  "ls.9.c2a": "Everyone uses the same published rules",
+  "ls.9.c2b": "They are all made by one company",
+  "ls.9.c2c": "They translate every time",
+  "ls.9.c2x": "Internet protocols are published in documents such as RFCs, so anyone can use the same rules.",
 };

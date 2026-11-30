@@ -11,5 +11,15 @@ export default {
   "ls.36.p3": "Dữ liệu mà thiếu một chữ cũng không được, như trang web và email, thì dùng TCP. Dữ liệu cần nhanh và thiếu một chút cũng không sao, như truy vấn DNS hay video và giọng nói, thì dùng UDP.",
   "ls.36.pt1": "Tầng 4 đưa dữ liệu cho ứng dụng bằng [[port:số cổng]].",
   "ls.36.pt2": "[[tcp:TCP]] gửi chắc chắn, [[udp:UDP]] gửi nhẹ và nhanh.",
-  "ls.36.pt3": "Dữ liệu không được thiếu: TCP. Dữ liệu cần nhanh: UDP."
+  "ls.36.pt3": "Dữ liệu không được thiếu: TCP. Dữ liệu cần nhanh: UDP.",
+  "ls.36.c1q": "Số nào quyết định đưa dữ liệu cho ứng dụng nào?",
+  "ls.36.c1a": "Số cổng",
+  "ls.36.c1b": "Địa chỉ IP",
+  "ls.36.c1c": "Địa chỉ MAC",
+  "ls.36.c1x": "Địa chỉ IP đưa tới máy; số cổng đưa tới ứng dụng.",
+  "ls.36.c2q": "Cái gì hợp với phát video và gọi thoại?",
+  "ls.36.c2a": "UDP",
+  "ls.36.c2b": "TCP",
+  "ls.36.c2c": "ARP",
+  "ls.36.c2x": "Dữ liệu tới muộn vô ích, nên UDP không kiểm tra, không gửi lại là phù hợp.",
 };

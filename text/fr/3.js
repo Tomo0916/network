@@ -11,5 +11,15 @@ export default {
   "ls.3.p3": "La taille d'un fichier s'exprime souvent en octets (o, B en anglais) et la vitesse en bits (b). Un octet vaut 8 bits : pour calculer le temps d'envoi, on multiplie la taille par 8 pour avoir des bits. Un fichier de 100 Mo fait 800 Mbit, donc il met environ 8 secondes sur une ligne à 100 Mbps.",
   "ls.3.pt1": "Un chiffre, 0 ou 1, est un [[bit:bit]]. 8 bits font 1 octet.",
   "ls.3.pt2": "La vitesse de communication s'exprime en [[bps:bps]] (bits envoyés par seconde).",
-  "ls.3.pt3": "Pour passer des octets aux bits, on multiplie par 8."
+  "ls.3.pt3": "Pour passer des octets aux bits, on multiplie par 8.",
+  "ls.3.c1q": "Combien de bits y a-t-il dans un octet ?",
+  "ls.3.c1a": "8 bits",
+  "ls.3.c1b": "10 bits",
+  "ls.3.c1c": "1000 bits",
+  "ls.3.c1x": "Un chiffre 0 ou 1 est un bit ; 8 bits forment un octet.",
+  "ls.3.c2q": "Combien de temps environ pour envoyer un fichier de 100 Mo sur une ligne à 100 Mbit/s ?",
+  "ls.3.c2a": "Environ 8 secondes",
+  "ls.3.c2b": "Environ 1 seconde",
+  "ls.3.c2c": "Environ 100 secondes",
+  "ls.3.c2x": "100 Mo = 800 Mbit. 800 ÷ 100 = environ 8 secondes. Pour passer des octets aux bits, on multiplie par 8.",
 };

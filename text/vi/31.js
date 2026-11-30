@@ -11,5 +11,15 @@ export default {
   "ls.31.p3": "Định tuyến tĩnh dễ cài và hợp với mạng nhỏ, nhưng khi đường bị đứt nó không tự chuyển. Định tuyến động tự tìm đường khác khi đường bị đứt, nên hợp với mạng lớn. Trong hoạt hình bên dưới, hãy xem router tra bảng và chuyển gói tin.",
   "ls.31.pt1": "[[routingtable:Bảng định tuyến]] ghi đích, next hop và giao diện.",
   "ls.31.pt2": "Nếu không có dòng khớp, gửi theo 0.0.0.0/0 (tuyến mặc định).",
-  "ls.31.pt3": "Có loại viết tay ([[staticrt:tĩnh]]) và loại tự tạo ([[dynamicrt:động]])."
+  "ls.31.pt3": "Có loại viết tay ([[staticrt:tĩnh]]) và loại tự tạo ([[dynamicrt:động]]).",
+  "ls.31.c1q": "Gói tin không khớp dòng nào trong bảng thì sao?",
+  "ls.31.c1a": "Gửi theo dòng 0.0.0.0/0 (tuyến mặc định)",
+  "ls.31.c1b": "Bị bỏ ngay",
+  "ls.31.c1c": "Trả về người gửi",
+  "ls.31.c1x": "Tuyến mặc định nghĩa là “tất cả còn lại”.",
+  "ls.31.c2q": "Quản trị viên viết tay bảng định tuyến gọi là gì?",
+  "ls.31.c2a": "Định tuyến tĩnh",
+  "ls.31.c2b": "Định tuyến động",
+  "ls.31.c2c": "DHCP",
+  "ls.31.c2x": "Viết tay: tĩnh. Router báo cho nhau: động.",
 };

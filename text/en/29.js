@@ -11,5 +11,15 @@ export default {
   "ls.29.p3": "The Wi-Fi router at home is also a router: it connects the network in the house to the provider's network. Home products also put a switch, a wireless access point and a DHCP server into the same box.",
   "ls.29.pt1": "A [[router:router]] connects networks and forwards by IP address.",
   "ls.29.pt2": "A router divides the [[bcastdomain:broadcast domain]].",
-  "ls.29.pt3": "A [[switch:switch]] is a layer 2 device, a router a layer 3 device."
+  "ls.29.pt3": "A [[switch:switch]] is a layer 2 device, a router a layer 3 device.",
+  "ls.29.c1q": "What happens because a router does not pass broadcasts?",
+  "ls.29.c1a": "The broadcast domain is divided",
+  "ls.29.c1b": "Collisions increase",
+  "ls.29.c1c": "IP addresses become unnecessary",
+  "ls.29.c1x": "The area that broadcasts reach is divided at the router.",
+  "ls.29.c2q": "What does a router look at to forward?",
+  "ls.29.c2a": "The IP address",
+  "ls.29.c2b": "Only the MAC address",
+  "ls.29.c2c": "The domain name",
+  "ls.29.c2x": "A router is a layer 3 device and forwards by the destination IP address.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.7.cap3": "Bên gửi chuyển từ trên xuống, bên nhận chuyển từ dưới lên.",
   "ls.7.pt1": "[[osi:Mô hình OSI]] chia các việc của truyền thông thành 7 tầng.",
   "ls.7.pt2": "Chia tầng giúp dễ thay thế và dễ tìm chỗ có sự cố.",
-  "ls.7.pt3": "Khi gửi thì từ trên xuống, khi nhận thì từ dưới lên."
+  "ls.7.pt3": "Khi gửi thì từ trên xuống, khi nhận thì từ dưới lên.",
+  "ls.7.c1q": "Tầng thấp nhất của mô hình OSI là?",
+  "ls.7.c1a": "Tầng vật lý",
+  "ls.7.c1b": "Tầng ứng dụng",
+  "ls.7.c1c": "Tầng mạng",
+  "ls.7.c1x": "Từ dưới lên: vật lý, liên kết dữ liệu, mạng… trên cùng là ứng dụng.",
+  "ls.7.c2q": "Chia tầng có lợi gì?",
+  "ls.7.c2a": "Đổi một tầng mà các tầng khác vẫn dùng như cũ",
+  "ls.7.c2b": "Truyền luôn nhanh hơn",
+  "ls.7.c2c": "Không cần cáp",
+  "ls.7.c2x": "Đổi LAN có dây sang không dây, trình duyệt vẫn chạy. Tìm nguyên nhân sự cố cũng dễ hơn.",
 };

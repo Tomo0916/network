@@ -11,5 +11,15 @@ export default {
   "ls.9.p3": "Giao thức được các tổ chức quốc tế viết thành văn bản và công bố. Giao thức Internet được viết trong văn bản gọi là RFC, Ethernet được viết trong tiêu chuẩn IEEE. Vì mọi người dùng cùng quy ước nên thiết bị của các hãng, các nước khác nhau vẫn giao tiếp được.",
   "ls.9.pt1": "[[protocol:Giao thức]] là quy ước để truyền thông.",
   "ls.9.pt2": "Mỗi tầng có giao thức, và chúng được dùng kết hợp.",
-  "ls.9.pt3": "Nhờ dùng cùng quy ước công khai, thiết bị của các hãng khác nhau vẫn giao tiếp được."
+  "ls.9.pt3": "Nhờ dùng cùng quy ước công khai, thiết bị của các hãng khác nhau vẫn giao tiếp được.",
+  "ls.9.c1q": "Giao thức là gì?",
+  "ls.9.c1a": "Quy ước để truyền thông",
+  "ls.9.c1b": "Một loại cáp",
+  "ls.9.c1c": "Tên máy tính",
+  "ls.9.c1x": "Giao thức định hình thức dữ liệu, thứ tự gửi và cách xử lý lỗi.",
+  "ls.9.c2q": "Vì sao thiết bị của các hãng khác nhau vẫn liên lạc được?",
+  "ls.9.c2a": "Mọi người dùng cùng quy ước công khai",
+  "ls.9.c2b": "Cùng một hãng sản xuất",
+  "ls.9.c2c": "Mỗi lần đều dịch",
+  "ls.9.c2x": "Giao thức Internet được công bố (RFC…), ai cũng dùng được cùng quy ước.",
 };

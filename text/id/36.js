@@ -11,5 +11,15 @@ export default {
   "ls.36.p3": "Data yang tidak boleh kurang satu huruf pun, seperti halaman web dan email, memakai TCP. Data yang butuh cepat dan tidak masalah jika sedikit hilang, seperti pertanyaan DNS atau video dan suara, memakai UDP.",
   "ls.36.pt1": "Lapisan 4 menyerahkan data ke aplikasi dengan [[port:nomor port]].",
   "ls.36.pt2": "[[tcp:TCP]] mengantar dengan andal; [[udp:UDP]] ringan dan cepat.",
-  "ls.36.pt3": "Data yang harus lengkap: TCP. Data yang butuh cepat: UDP."
+  "ls.36.pt3": "Data yang harus lengkap: TCP. Data yang butuh cepat: UDP.",
+  "ls.36.c1q": "Nomor apa yang menentukan aplikasi mana yang menerima data?",
+  "ls.36.c1a": "Nomor port",
+  "ls.36.c1b": "Alamat IP",
+  "ls.36.c1c": "Alamat MAC",
+  "ls.36.c1x": "Alamat IP membawa ke PC; nomor port menyerahkan ke aplikasi.",
+  "ls.36.c2q": "Mana yang cocok untuk video dan panggilan suara?",
+  "ls.36.c2a": "UDP",
+  "ls.36.c2b": "TCP",
+  "ls.36.c2c": "ARP",
+  "ls.36.c2x": "Data terlambat tidak berguna, jadi UDP yang tidak memeriksa dan tidak mengirim ulang cocok.",
 };

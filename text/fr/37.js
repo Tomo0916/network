@@ -11,5 +11,15 @@ export default {
   "ls.37.p3": "Quand la communication se termine, les deux côtés envoient un signal appelé FIN et ferment la connexion. Comme il y a un signal au début et à la fin, la communication ne commence ni ne s'arrête jamais à l'insu du correspondant.",
   "ls.37.pt1": "TCP établit une [[connection:connexion]] avant d'envoyer.",
   "ls.37.pt2": "Il se connecte par la [[handshake:poignée de main en trois temps]] : SYN, SYN + ACK, ACK.",
-  "ls.37.pt3": "Les données partent en [[segment:segments]] numérotés."
+  "ls.37.pt3": "Les données partent en [[segment:segments]] numérotés.",
+  "ls.37.c1q": "Dans quel ordre se fait la poignée de main en trois temps ?",
+  "ls.37.c1a": "SYN → SYN + ACK → ACK",
+  "ls.37.c1b": "ACK → SYN → FIN",
+  "ls.37.c1c": "SYN → ACK → FIN",
+  "ls.37.c1x": "« Je veux me connecter », « d'accord, moi aussi », « bien reçu ».",
+  "ls.37.c2q": "Comment le récepteur remet-il les segments dans l'ordre ?",
+  "ls.37.c2a": "Grâce aux numéros de séquence",
+  "ls.37.c2b": "Grâce aux adresses MAC",
+  "ls.37.c2c": "Ils arrivent toujours dans l'ordre",
+  "ls.37.c2x": "L'en-tête TCP de chaque segment a un numéro de séquence.",
 };

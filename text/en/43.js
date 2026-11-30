@@ -11,5 +11,15 @@ export default {
   "ls.43.p3": "The application layer has many protocols, one for each purpose: HTTP and HTTPS for the web, SMTP for sending mail, POP3 and IMAP for receiving it, DNS for names, DHCP for handing out addresses. All of them are sent using TCP or UDP in the layer below.",
   "ls.43.pt1": "The [[session:session layer]] manages the start and end of communication.",
   "ls.43.pt2": "The [[presentation:presentation layer]] matches the form of data: character codes, encryption.",
-  "ls.43.pt3": "The [[application:application layer]] holds the rules of services, like HTTP and SMTP."
+  "ls.43.pt3": "The [[application:application layer]] holds the rules of services, like HTTP and SMTP.",
+  "ls.43.c1q": "Which layer matches the form of data, such as character codes and encryption?",
+  "ls.43.c1a": "The presentation layer",
+  "ls.43.c1b": "The session layer",
+  "ls.43.c1c": "The transport layer",
+  "ls.43.c1x": "The presentation layer makes the way data is represented match.",
+  "ls.43.c2q": "Which application layer protocol sends mail?",
+  "ls.43.c2a": "SMTP",
+  "ls.43.c2b": "DNS",
+  "ls.43.c2c": "DHCP",
+  "ls.43.c2x": "Sending mail: SMTP. Receiving: POP3 or IMAP.",
 };

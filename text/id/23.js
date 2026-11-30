@@ -12,5 +12,15 @@ export default {
   "ls.23.cap3": "192.168.1.130 AND 255.255.255.192 menghasilkan 192.168.1.128.",
   "ls.23.pt1": "[[subnetting:Subnetting]] meminjam bagian host untuk membagi jaringan menjadi lebih kecil.",
   "ls.23.pt2": "[[subnetmask:Subnet mask]] bernilai 1 untuk bagian jaringan dan 0 untuk bagian host.",
-  "ls.23.pt3": "Alamat IP AND mask menghasilkan alamat jaringan."
+  "ls.23.pt3": "Alamat IP AND mask menghasilkan alamat jaringan.",
+  "ls.23.c1q": "Dengan mask 255.255.255.0, bagian jaringan berapa bit?",
+  "ls.23.c1a": "24 bit",
+  "ls.23.c1b": "8 bit",
+  "ls.23.c1c": "32 bit",
+  "ls.23.c1x": "255 adalah delapan angka 1. Tiga 255 = 24 bit.",
+  "ls.23.c2q": "Perhitungan apa pada alamat IP dan mask yang menghasilkan alamat jaringan?",
+  "ls.23.c2a": "AND",
+  "ls.23.c2b": "Penjumlahan",
+  "ls.23.c2c": "OR",
+  "ls.23.c2x": "AND per bit membuat bagian host menjadi 0, sehingga didapat alamat jaringan.",
 };

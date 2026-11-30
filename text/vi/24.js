@@ -12,5 +12,15 @@ export default {
   "ls.24.cap3": "Gộp 4 mạng /24 liền nhau thành một mạng /22.",
   "ls.24.pt1": "[[cidr:CIDR]] quyết định độ dài phần mạng mà không bị lớp ràng buộc.",
   "ls.24.pt2": "[[prefix:Độ dài prefix]] như \"/26\" cho biết số bit của phần mạng.",
-  "ls.24.pt3": "Có thể gộp các mạng liền kề để giảm số tuyến."
+  "ls.24.pt3": "Có thể gộp các mạng liền kề để giảm số tuyến.",
+  "ls.24.c1q": "“/26” nghĩa là gì?",
+  "ls.24.c1a": "Phần mạng dài 26 bit",
+  "ls.24.c1b": "26 máy",
+  "ls.24.c1c": "26 lớp",
+  "ls.24.c1x": "Số sau / (độ dài tiền tố) là số bit của phần mạng.",
+  "ls.24.c2q": "CIDR có lợi gì?",
+  "ls.24.c2a": "Chia mạng đúng kích thước cần và gộp được tuyến",
+  "ls.24.c2b": "Địa chỉ thành 64 bit",
+  "ls.24.c2c": "Không cần DNS",
+  "ls.24.c2x": "Không bị ràng buộc bởi lớp nên ít lãng phí và gộp được các mạng kề nhau.",
 };

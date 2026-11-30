@@ -11,5 +11,15 @@ export default {
   "ls.33.p3": "RIP dễ cài, nhưng vì số hop chỉ tới 15 nên không dùng được cho mạng lớn. Ngoài ra, phải mất thời gian để mọi router biết một đường đã bị đứt. Vì vậy mạng lớn dùng các giao thức như OSPF, có xét cả tốc độ đường truyền.",
   "ls.33.pt1": "[[rip:RIP]] chọn đường với số hop làm [[metric:metric]].",
   "ls.33.pt2": "Gửi bảng cho nhau mỗi 30 giây; 16 hop nghĩa là không tới được.",
-  "ls.33.pt3": "Dành cho mạng nhỏ. Mạng lớn dùng OSPF và các giao thức khác."
+  "ls.33.pt3": "Dành cho mạng nhỏ. Mạng lớn dùng OSPF và các giao thức khác.",
+  "ls.33.c1q": "RIP dùng metric nào để chọn đường?",
+  "ls.33.c1a": "Số hop",
+  "ls.33.c1b": "Tốc độ đường truyền",
+  "ls.33.c1c": "Khoảng cách km",
+  "ls.33.c1x": "RIP chọn đường ít hop, không xét tốc độ.",
+  "ls.33.c2q": "Trong RIP, 16 hop nghĩa là?",
+  "ls.33.c2a": "Không tới được",
+  "ls.33.c2b": "Gần nhất",
+  "ls.33.c2c": "Nhanh nhất",
+  "ls.33.c2x": "RIP chỉ tới 15 hop; 16 là không tới được.",
 };

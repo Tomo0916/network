@@ -12,5 +12,15 @@ export default {
   "ls.23.cap3": "192.168.1.130 AND 255.255.255.192 donne 192.168.1.128.",
   "ls.23.pt1": "Le [[subnetting:découpage en sous-réseaux]] emprunte la partie hôte pour diviser un réseau.",
   "ls.23.pt2": "Un [[subnetmask:masque de sous-réseau]] vaut 1 pour la partie réseau et 0 pour la partie hôte.",
-  "ls.23.pt3": "Adresse IP AND masque donne l'adresse réseau."
+  "ls.23.pt3": "Adresse IP AND masque donne l'adresse réseau.",
+  "ls.23.c1q": "Avec le masque 255.255.255.0, combien de bits fait la partie réseau ?",
+  "ls.23.c1a": "24 bits",
+  "ls.23.c1b": "8 bits",
+  "ls.23.c1c": "32 bits",
+  "ls.23.c1x": "255, c'est huit 1. Trois 255 donnent 24 bits.",
+  "ls.23.c2q": "Quel calcul sur l'adresse IP et le masque donne l'adresse réseau ?",
+  "ls.23.c2a": "ET (AND)",
+  "ls.23.c2b": "L'addition",
+  "ls.23.c2c": "OU (OR)",
+  "ls.23.c2x": "Un ET bit à bit met la partie hôte à 0 : on obtient l'adresse réseau.",
 };

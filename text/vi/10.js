@@ -10,5 +10,15 @@ export default {
   "ls.10.p3": "Môn học này đi theo các tầng của mô hình OSI và học từ dưới lên. Chương 2 là tầng 1 và 2 (tín hiệu và Ethernet), chương 3 là tầng 3 (IP), chương 4 là định tuyến, chương 5 là tầng 4 trở lên (TCP, UDP và ứng dụng).",
   "ls.10.pt1": "[[tcpip:Mô hình TCP/IP]] là mô hình 4 tầng dùng trên Internet.",
   "ls.10.pt2": "3 tầng trên của OSI thành tầng ứng dụng; 2 tầng dưới thành tầng giao tiếp mạng.",
-  "ls.10.pt3": "Môn học đi từ tầng dưới lên tầng trên."
+  "ls.10.pt3": "Môn học đi từ tầng dưới lên tầng trên.",
+  "ls.10.c1q": "Mô hình TCP/IP có mấy tầng?",
+  "ls.10.c1a": "4",
+  "ls.10.c1b": "7",
+  "ls.10.c1c": "2",
+  "ls.10.c1x": "Từ dưới lên: giao tiếp mạng, Internet, giao vận, ứng dụng.",
+  "ls.10.c2q": "Ba tầng trên của OSI trong mô hình TCP/IP là gì?",
+  "ls.10.c2a": "Gộp thành một tầng ứng dụng",
+  "ls.10.c2b": "Thành tầng Internet",
+  "ls.10.c2c": "Biến mất",
+  "ls.10.c2x": "Mô hình TCP/IP gộp ba tầng trên thành một tầng ứng dụng.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.35.p3": "When you cannot communicate, check from the nearest place first. Does ping reach the default gateway? Then, does it reach a server outside? If not, tracert shows how far the packets get, which narrows down where the problem is. Note that some devices do not answer ICMP, for security.",
   "ls.35.pt1": "[[ping:ping]] checks that packets reach, with Echo Request and Echo Reply.",
   "ls.35.pt2": "[[tracert:tracert]] raises the TTL step by step to find the way.",
-  "ls.35.pt3": "Checking from the nearest place narrows down the problem."
+  "ls.35.pt3": "Checking from the nearest place narrows down the problem.",
+  "ls.35.c1q": "What can ping tell you?",
+  "ls.35.c1a": "Whether the partner can be reached, and the round-trip time",
+  "ls.35.c1b": "The partner's MAC address",
+  "ls.35.c1c": "The way the packets take",
+  "ls.35.c1x": "ping sends an Echo Request and checks for an Echo Reply and the time. The way is shown by tracert.",
+  "ls.35.c2q": "Why does tracert raise the TTL one by one?",
+  "ls.35.c2a": "To get Time Exceeded back from each router on the way, in order",
+  "ls.35.c2b": "To deliver faster",
+  "ls.35.c2c": "To reduce the load on the partner",
+  "ls.35.c2x": "TTL=1 is thrown away at the first router, TTL=2 at the second, and the answers show the way.",
 };

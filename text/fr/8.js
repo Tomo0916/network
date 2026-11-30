@@ -10,5 +10,15 @@ export default {
   "ls.8.p3": "L'encapsulation ressemble à mettre une lettre dans une enveloppe, puis l'enveloppe dans une boîte plus grande. Chaque contenant porte l'adresse lue par la personne qui le transporte. Chaque transporteur ne regarde que l'adresse de sa partie du travail.",
   "ls.8.pt1": "À l'envoi, chaque couche ajoute un [[header:en-tête]] et passe plus bas ([[encap:encapsulation]]).",
   "ls.8.pt2": "À la réception, chaque couche lit et retire son en-tête et passe plus haut.",
-  "ls.8.pt3": "Chaque couche ne regarde que son propre en-tête."
+  "ls.8.pt3": "Chaque couche ne regarde que son propre en-tête.",
+  "ls.8.c1q": "Comment s'appelle l'ajout d'un en-tête par chaque couche à l'envoi ?",
+  "ls.8.c1a": "L'encapsulation",
+  "ls.8.c1b": "Le routage",
+  "ls.8.c1c": "L'inondation",
+  "ls.8.c1x": "Comme mettre une lettre dans une enveloppe, puis dans une boîte : chaque couche ajoute un en-tête.",
+  "ls.8.c2q": "Que deviennent les en-têtes à la réception ?",
+  "ls.8.c2a": "Ils sont lus et retirés, des couches basses vers le haut",
+  "ls.8.c2b": "Ils arrivent tous à l'application",
+  "ls.8.c2c": "Seule la couche du haut les lit tous",
+  "ls.8.c2x": "Chaque couche lit son propre en-tête, le retire et passe le reste au-dessus.",
 };

@@ -12,5 +12,15 @@ export default {
   "ls.17.cap3": "Avec un concentrateur, tous sont dans un seul domaine de collision ; avec un commutateur, chaque port est séparé.",
   "ls.17.pt1": "Le commutateur retient les adresses MAC source et les ports dans sa [[mactable:table d'adresses MAC]].",
   "ls.17.pt2": "Destination connue : un port ([[macfilter:filtrage]]) ; inconnue : tous les ports ([[flooding:inondation]]).",
-  "ls.17.pt3": "Le commutateur est un appareil de couche 2. Chaque port a son propre domaine de collision."
+  "ls.17.pt3": "Le commutateur est un appareil de couche 2. Chaque port a son propre domaine de collision.",
+  "ls.17.c1q": "Que mémorise un switch dans sa table d'adresses MAC ?",
+  "ls.17.c1a": "L'adresse MAC source et le port d'arrivée",
+  "ls.17.c1b": "L'adresse IP de destination",
+  "ls.17.c1c": "Les noms de domaine",
+  "ls.17.c1x": "Il relie le port d'arrivée d'une trame à son adresse MAC source.",
+  "ls.17.c2q": "Que fait un switch si l'adresse MAC de destination n'est pas dans sa table ?",
+  "ls.17.c2a": "Il envoie sur tous les ports (inondation)",
+  "ls.17.c2b": "Il jette la trame",
+  "ls.17.c2c": "Il demande au routeur",
+  "ls.17.c2x": "Pour une destination inconnue, il envoie sur tous les ports sauf celui d'arrivée.",
 };

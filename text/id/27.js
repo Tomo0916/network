@@ -12,5 +12,15 @@ export default {
   "ls.27.cap3": "Server DNS bertanya berurutan ke server root → jp → example.co.jp.",
   "ls.27.pt1": "[[dns:DNS]] menghubungkan [[domain:nama domain]] dan alamat IP.",
   "ls.27.pt2": "Nama domain berupa tingkatan pohon; makin ke kanan makin tinggi.",
-  "ls.27.pt3": "Jawaban dicari dengan menelusuri dari root, lalu disimpan sebentar."
+  "ls.27.pt3": "Jawaban dicari dengan menelusuri dari root, lalu disimpan sebentar.",
+  "ls.27.c1q": "Apa peran DNS?",
+  "ls.27.c1a": "Menghubungkan nama domain dengan alamat IP",
+  "ls.27.c1b": "Membagikan alamat IP",
+  "ls.27.c1c": "Mencari alamat MAC",
+  "ls.27.c1x": "Mengubah nama yang mudah diingat menjadi alamat IP.",
+  "ls.27.c2q": "Di www.example.com, tingkat paling atas adalah?",
+  "ls.27.c2a": "com",
+  "ls.27.c2b": "www",
+  "ls.27.c2c": "example",
+  "ls.27.c2x": "Makin ke kanan, makin tinggi tingkatnya.",
 };

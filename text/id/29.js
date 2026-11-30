@@ -11,5 +11,15 @@ export default {
   "ls.29.p3": "Router Wi-Fi di rumah juga router: menghubungkan jaringan di rumah dengan jaringan penyedia layanan. Produk rumahan juga menggabungkan switch, titik akses nirkabel, dan server DHCP dalam satu kotak.",
   "ls.29.pt1": "[[router:Router]] menghubungkan jaringan dan meneruskan berdasarkan alamat IP.",
   "ls.29.pt2": "Router membagi [[bcastdomain:domain broadcast]].",
-  "ls.29.pt3": "[[switch:Switch]] perangkat lapisan 2, router perangkat lapisan 3."
+  "ls.29.pt3": "[[switch:Switch]] perangkat lapisan 2, router perangkat lapisan 3.",
+  "ls.29.c1q": "Apa akibat router tidak meneruskan broadcast?",
+  "ls.29.c1a": "Domain broadcast terbagi",
+  "ls.29.c1b": "Tabrakan bertambah",
+  "ls.29.c1c": "Alamat IP tidak diperlukan",
+  "ls.29.c1x": "Area jangkauan broadcast terbagi di router.",
+  "ls.29.c2q": "Apa yang dilihat router untuk meneruskan?",
+  "ls.29.c2a": "Alamat IP",
+  "ls.29.c2b": "Hanya alamat MAC",
+  "ls.29.c2c": "Nama domain",
+  "ls.29.c2x": "Router adalah perangkat lapisan 3, meneruskan berdasarkan alamat IP tujuan.",
 };

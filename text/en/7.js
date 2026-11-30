@@ -11,5 +11,15 @@ export default {
   "ls.7.cap3": "On the sending side, data goes from top to bottom; on the receiving side, from bottom to top.",
   "ls.7.pt1": "The [[osi:OSI reference model]] divides the jobs of communication into 7 layers.",
   "ls.7.pt2": "With layers, parts are easy to change and problems are easy to find.",
-  "ls.7.pt3": "When sending, data goes from top to bottom; when receiving, from bottom to top."
+  "ls.7.pt3": "When sending, data goes from top to bottom; when receiving, from bottom to top.",
+  "ls.7.c1q": "What is the bottom layer of the OSI reference model?",
+  "ls.7.c1a": "The physical layer",
+  "ls.7.c1b": "The application layer",
+  "ls.7.c1c": "The network layer",
+  "ls.7.c1x": "From the bottom: physical, data link, network… and the top is the application layer.",
+  "ls.7.c2q": "What is good about dividing into layers?",
+  "ls.7.c2a": "You can change one layer and keep the others as they are",
+  "ls.7.c2b": "Communication always gets faster",
+  "ls.7.c2c": "Cables become unnecessary",
+  "ls.7.c2x": "Changing wired LAN to wireless LAN, the browser still works. Finding the cause of problems also gets easier.",
 };

@@ -13,5 +13,15 @@ export default {
   "ls.11.cap4": "La carte réseau qui envoie transforme les bits en signal ; celle qui reçoit retransforme le signal en bits.",
   "ls.11.pt1": "La couche 1 transforme les bits en signaux et les porte jusqu'à l'appareil voisin.",
   "ls.11.pt2": "Ce qui porte le signal est le [[media:support de transmission]] : câble réseau, fibre optique, ondes radio…",
-  "ls.11.pt3": "La [[nic:carte réseau]] convertit entre bits et signaux. La vitesse s'exprime en [[bps:bps]]."
+  "ls.11.pt3": "La [[nic:carte réseau]] convertit entre bits et signaux. La vitesse s'exprime en [[bps:bps]].",
+  "ls.11.c1q": "Quel est le rôle de la couche 1 ?",
+  "ls.11.c1a": "Transformer les bits en signaux et les porter jusqu'à l'appareil voisin",
+  "ls.11.c1b": "Choisir le chemin vers la destination",
+  "ls.11.c1c": "Remettre les données à l'application",
+  "ls.11.c1x": "La couche physique transforme les 0 et 1 en signaux électriques, lumineux ou radio.",
+  "ls.11.c2q": "Quelle pièce convertit les bits en signaux et inversement ?",
+  "ls.11.c2a": "La NIC",
+  "ls.11.c2b": "Le routeur",
+  "ls.11.c2c": "Le serveur DNS",
+  "ls.11.c2x": "La NIC du PC transforme les bits en signaux et les signaux en bits.",
 };

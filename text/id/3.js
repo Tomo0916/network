@@ -11,5 +11,15 @@ export default {
   "ls.3.p3": "Ukuran file biasanya dinyatakan dalam byte (B), sedangkan kecepatan komunikasi dalam bit (b). Satu byte adalah 8 bit, jadi saat menghitung waktu pengiriman, kalikan ukuran file dengan 8 untuk mengubahnya menjadi bit. File 100 MB adalah 800 Mbit, jadi di jalur 100 Mbps butuh sekitar 8 detik.",
   "ls.3.pt1": "Satu digit 0 atau 1 adalah [[bit:bit]]. 8 bit adalah 1 byte.",
   "ls.3.pt2": "Kecepatan komunikasi dinyatakan dengan [[bps:bps]] (bit yang dikirim per detik).",
-  "ls.3.pt3": "Untuk mengubah byte menjadi bit, kalikan dengan 8."
+  "ls.3.pt3": "Untuk mengubah byte menjadi bit, kalikan dengan 8.",
+  "ls.3.c1q": "1 byte berapa bit?",
+  "ls.3.c1a": "8 bit",
+  "ls.3.c1b": "10 bit",
+  "ls.3.c1c": "1000 bit",
+  "ls.3.c1x": "Satu digit 0 atau 1 adalah bit; 8 bit menjadi 1 byte.",
+  "ls.3.c2q": "Kira-kira berapa lama mengirim file 100 MB di jalur 100 Mbps?",
+  "ls.3.c2a": "Sekitar 8 detik",
+  "ls.3.c2b": "Sekitar 1 detik",
+  "ls.3.c2c": "Sekitar 100 detik",
+  "ls.3.c2x": "100 MB = 800 Mbit. 800 ÷ 100 = sekitar 8 detik. Byte ke bit dikali 8.",
 };

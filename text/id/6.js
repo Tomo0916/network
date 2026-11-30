@@ -10,5 +10,15 @@ export default {
   "ls.6.p3": "LAN di rumah juga terhubung ke Internet melalui jalur penyedia layanan (ISP). Di dalam rumah adalah LAN, jalur di luar rumah adalah WAN. Internet yang kita pakai sehari-hari juga terdiri dari gabungan LAN dan WAN.",
   "ls.6.pt1": "[[lan:LAN]] adalah jaringan di area terbatas seperti gedung, yang kita kelola sendiri.",
   "ls.6.pt2": "[[wan:WAN]] menghubungkan tempat yang jauh dengan jalur operator.",
-  "ls.6.pt3": "Internet adalah gabungan LAN dan WAN."
+  "ls.6.pt3": "Internet adalah gabungan LAN dan WAN.",
+  "ls.6.c1q": "Apa yang menghubungkan kantor pusat di Tokyo dan cabang di Osaka?",
+  "ls.6.c1a": "WAN",
+  "ls.6.c1b": "LAN",
+  "ls.6.c1c": "NIC",
+  "ls.6.c1x": "Jaringan yang menghubungkan tempat jauh adalah WAN, memakai jalur sewaan operator.",
+  "ls.6.c2q": "Mana ciri LAN?",
+  "ls.6.c2a": "Area kecil seperti gedung, dikelola sendiri",
+  "ls.6.c2b": "Selalu menyewa jalur operator",
+  "ls.6.c2c": "Menghubungkan seluruh dunia",
+  "ls.6.c2x": "LAN adalah jaringan di rumah, sekolah, atau satu lantai kantor, dengan perangkat yang dikelola sendiri.",
 };

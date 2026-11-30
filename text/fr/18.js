@@ -12,5 +12,15 @@ export default {
   "ls.18.cap3": "Les trames pour C arrivées en même temps de A et B sont gardées en mémoire tampon et envoyées une par une.",
   "ls.18.pt1": "[[halfduplex:Semi-duplex]] : envoyer ou recevoir, l'un après l'autre. [[fullduplex:Duplex intégral]] : les deux à la fois.",
   "ls.18.pt2": "En duplex intégral, les fils d'émission et de réception sont séparés : pas de collision, pas besoin de [[csmacd:CSMA/CD]].",
-  "ls.18.pt3": "Le commutateur utilise la [[buffering:mise en mémoire tampon]] pour envoyer l'une après l'autre les trames arrivées ensemble."
+  "ls.18.pt3": "Le commutateur utilise la [[buffering:mise en mémoire tampon]] pour envoyer l'une après l'autre les trames arrivées ensemble.",
+  "ls.18.c1q": "Pourquoi CSMA/CD n'est-il pas nécessaire en duplex intégral ?",
+  "ls.18.c1a": "Envoi et réception utilisent des lignes séparées : pas de collision",
+  "ls.18.c1b": "Parce que c'est lent",
+  "ls.18.c1c": "Parce qu'on utilise un hub",
+  "ls.18.c1x": "En duplex intégral, envoyer en même temps ne provoque pas de collision.",
+  "ls.18.c2q": "Comment un switch envoie-t-il l'une après l'autre des trames arrivées en même temps ?",
+  "ls.18.c2a": "Par mise en mémoire tampon",
+  "ls.18.c2b": "Par encapsulation",
+  "ls.18.c2c": "Par inondation",
+  "ls.18.c2x": "Le switch garde les trames un instant et les envoie à tour de rôle.",
 };

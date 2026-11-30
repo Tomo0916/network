@@ -11,5 +11,15 @@ export default {
   "ls.32.p3": "Routing protocols are of two kinds, by where they are used. Those used inside an AS are called IGPs, such as RIP and OSPF. Those used between ASes are called EGPs; today's Internet uses BGP.",
   "ls.32.pt1": "With a [[rtproto:routing protocol]], routers tell each other routes.",
   "ls.32.pt2": "A group of networks run by one organization is an [[as:AS]].",
-  "ls.32.pt3": "Inside an AS: IGP (RIP, OSPF). Between ASes: EGP (BGP)."
+  "ls.32.pt3": "Inside an AS: IGP (RIP, OSPF). Between ASes: EGP (BGP).",
+  "ls.32.c1q": "What is a group of networks run by one organization?",
+  "ls.32.c1a": "An AS",
+  "ls.32.c1b": "A LAN",
+  "ls.32.c1c": "A VLAN",
+  "ls.32.c1x": "Each AS (autonomous system) has a number.",
+  "ls.32.c2q": "Which routing protocol is used between ASes?",
+  "ls.32.c2a": "BGP",
+  "ls.32.c2b": "RIP",
+  "ls.32.c2c": "OSPF",
+  "ls.32.c2x": "Inside an AS: IGPs (RIP, OSPF). Between ASes: an EGP (BGP).",
 };

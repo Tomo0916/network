@@ -12,5 +12,15 @@ export default {
   "ls.20.cap3": "Le routeur ouvre la trame, sort le paquet et le met dans une nouvelle trame pour le tronçon suivant.",
   "ls.20.pt1": "[[ip:IP]] est le principal protocole de couche 3. Il ne vérifie pas l'arrivée.",
   "ls.20.pt2": "L'[[header:en-tête]] d'un [[packet:paquet]] IP contient les adresses IP source et destination, etc.",
-  "ls.20.pt3": "La trame est refaite à chaque tronçon, mais la destination du paquet IP ne change pas."
+  "ls.20.pt3": "La trame est refaite à chaque tronçon, mais la destination du paquet IP ne change pas.",
+  "ls.20.c1q": "IP vérifie-t-il que les données sont arrivées ?",
+  "ls.20.c1a": "Non (c'est le rôle des couches supérieures)",
+  "ls.20.c1b": "Oui, et il renvoie toujours",
+  "ls.20.c1c": "Seulement si la destination est proche",
+  "ls.20.c1x": "IP se concentre sur la livraison ; vérifier et renvoyer revient à TCP par exemple.",
+  "ls.20.c2q": "Que devient l'adresse IP de destination en passant les routeurs ?",
+  "ls.20.c2a": "Elle reste la même",
+  "ls.20.c2b": "Elle change à chaque routeur",
+  "ls.20.c2c": "Elle disparaît",
+  "ls.20.c2x": "Les trames sont refaites à chaque tronçon, mais l'adresse IP de destination reste la même.",
 };

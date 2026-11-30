@@ -13,5 +13,15 @@ export default {
   "ls.14.cap4": "The \"1010…\" of the preamble matches the timing, then reading the data begins.",
   "ls.14.pt1": "Layer 2 delivers data to the next device inside the same network.",
   "ls.14.pt2": "Dividing the stream of bits is [[framing:framing]]. Frame = header + data + trailer.",
-  "ls.14.pt3": "In [[async:asynchronous communication]], the [[preamble:preamble]] matches the timing before reading."
+  "ls.14.pt3": "In [[async:asynchronous communication]], the [[preamble:preamble]] matches the timing before reading.",
+  "ls.14.c1q": "What is the basic shape of a frame?",
+  "ls.14.c1a": "Header + data + trailer",
+  "ls.14.c1b": "Data only",
+  "ls.14.c1c": "Header + IP address",
+  "ls.14.c1x": "A frame puts a header in front and a trailer behind, with the data in between.",
+  "ls.14.c2q": "In asynchronous communication, what is used to match the timing before reading?",
+  "ls.14.c2a": "The preamble",
+  "ls.14.c2b": "The FCS",
+  "ls.14.c2c": "The port number",
+  "ls.14.c2x": "The “1010…” preamble before the frame lets the receiver match its timing.",
 };

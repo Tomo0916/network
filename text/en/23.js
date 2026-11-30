@@ -12,5 +12,15 @@ export default {
   "ls.23.cap3": "192.168.1.130 AND 255.255.255.192 gives 192.168.1.128.",
   "ls.23.pt1": "[[subnetting:Subnetting]] borrows the host part to divide a network into smaller ones.",
   "ls.23.pt2": "A [[subnetmask:subnet mask]] has 1 for the network part and 0 for the host part.",
-  "ls.23.pt3": "IP address AND mask gives the network address."
+  "ls.23.pt3": "IP address AND mask gives the network address.",
+  "ls.23.c1q": "With the subnet mask 255.255.255.0, how many bits is the network portion?",
+  "ls.23.c1a": "24 bits",
+  "ls.23.c1b": "8 bits",
+  "ls.23.c1c": "32 bits",
+  "ls.23.c1x": "255 is eight 1s. Three 255s make a 24-bit network portion.",
+  "ls.23.c2q": "Which calculation on an IP address and a subnet mask gives the network address?",
+  "ls.23.c2a": "AND",
+  "ls.23.c2b": "Addition",
+  "ls.23.c2c": "OR",
+  "ls.23.c2x": "A bit-by-bit AND turns the host portion into 0s, giving the network address.",
 };

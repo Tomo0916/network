@@ -11,5 +11,15 @@ export default {
   "ls.32.p3": "Routing protocol များကို သုံးသည့်နေရာအလိုက် ၂ မျိုး ခွဲသည်။ AS အတွင်းသုံးသောအရာကို IGP ဟုခေါ်ပြီး RIP နှင့် OSPF ကဲ့သို့ ရှိသည်။ AS များကြားသုံးသောအရာကို EGP ဟုခေါ်ပြီး ယနေ့ အင်တာနက်တွင် BGP ကို သုံးသည်။",
   "ls.32.pt1": "[[rtproto:Routing protocol]] ဖြင့် router များ လမ်းကြောင်း အချင်းချင်း ပြောပြသည်။",
   "ls.32.pt2": "အဖွဲ့အစည်းတစ်ခု စီမံသော ကွန်ရက်အုပ်စုသည် [[as:AS]]။",
-  "ls.32.pt3": "AS အတွင်း IGP (RIP, OSPF)၊ AS များကြား EGP (BGP)။"
+  "ls.32.pt3": "AS အတွင်း IGP (RIP, OSPF)၊ AS များကြား EGP (BGP)။",
+  "ls.32.c1q": "အဖွဲ့အစည်းတစ်ခု စီမံသော ကွန်ရက်အုပ်စု?",
+  "ls.32.c1a": "AS",
+  "ls.32.c1b": "LAN",
+  "ls.32.c1c": "VLAN",
+  "ls.32.c1x": "AS (autonomous system) တိုင်းတွင် နံပါတ်ရှိသည်။",
+  "ls.32.c2q": "AS များကြား သုံးသော routing protocol?",
+  "ls.32.c2a": "BGP",
+  "ls.32.c2b": "RIP",
+  "ls.32.c2c": "OSPF",
+  "ls.32.c2x": "AS အတွင်း IGP (RIP, OSPF)၊ AS များကြား EGP (BGP)။",
 };

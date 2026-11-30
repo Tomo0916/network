@@ -11,5 +11,15 @@ export default {
   "ls.7.cap3": "À l'envoi, les données descendent ; à la réception, elles remontent.",
   "ls.7.pt1": "Le [[osi:modèle OSI]] divise les tâches de communication en 7 couches.",
   "ls.7.pt2": "Avec des couches, on change facilement une partie et on trouve facilement les problèmes.",
-  "ls.7.pt3": "À l'envoi, de haut en bas ; à la réception, de bas en haut."
+  "ls.7.pt3": "À l'envoi, de haut en bas ; à la réception, de bas en haut.",
+  "ls.7.c1q": "Quelle est la couche la plus basse du modèle OSI ?",
+  "ls.7.c1a": "La couche physique",
+  "ls.7.c1b": "La couche application",
+  "ls.7.c1c": "La couche réseau",
+  "ls.7.c1x": "De bas en haut : physique, liaison de données, réseau… et en haut, application.",
+  "ls.7.c2q": "Quel est l'intérêt des couches ?",
+  "ls.7.c2a": "On peut changer une couche sans toucher aux autres",
+  "ls.7.c2b": "La communication est toujours plus rapide",
+  "ls.7.c2c": "Les câbles deviennent inutiles",
+  "ls.7.c2x": "En passant du LAN filaire au Wi-Fi, le navigateur marche sans changement. On trouve aussi plus vite la cause d'un problème.",
 };

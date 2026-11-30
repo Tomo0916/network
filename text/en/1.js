@@ -12,5 +12,15 @@ export default {
   "ls.1.cap3": "Small networks at home and at school are connected and become the Internet.",
   "ls.1.pt1": "A [[network:network]] connects devices so that they can exchange data.",
   "ls.1.pt2": "It is made of devices, the things that connect them, and rules ([[protocol:protocols]]).",
-  "ls.1.pt3": "Small networks are connected and become the Internet."
+  "ls.1.pt3": "Small networks are connected and become the Internet.",
+  "ls.1.c1q": "What three things make a network?",
+  "ls.1.c1a": "Devices, things that connect them, and rules (protocols)",
+  "ls.1.c1b": "Devices, power and screens",
+  "ls.1.c1c": "Cables, servers and passwords",
+  "ls.1.c1x": "Devices that send and receive data, cables or radio that connect them, and rules for sending: with all three, you have a network.",
+  "ls.1.c2q": "What is the Internet?",
+  "ls.1.c2a": "Networks all over the world connected together",
+  "ls.1.c2b": "One very big server",
+  "ls.1.c2c": "A system only for viewing web pages",
+  "ls.1.c2x": "Small networks at homes, schools and so on are connected, forming a worldwide network: the Internet.",
 };

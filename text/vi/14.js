@@ -13,5 +13,15 @@ export default {
   "ls.14.cap4": "\"1010...\" của preamble đồng bộ thời gian, sau đó bắt đầu đọc dữ liệu.",
   "ls.14.pt1": "Tầng 2 chuyển dữ liệu tới thiết bị kế bên trong cùng một mạng.",
   "ls.14.pt2": "Chia dòng bit là [[framing:đóng khung]]. Frame = header + dữ liệu + trailer.",
-  "ls.14.pt3": "Trong [[async:truyền thông bất đồng bộ]], [[preamble:preamble]] đồng bộ thời gian trước khi đọc."
+  "ls.14.pt3": "Trong [[async:truyền thông bất đồng bộ]], [[preamble:preamble]] đồng bộ thời gian trước khi đọc.",
+  "ls.14.c1q": "Hình dạng cơ bản của frame là?",
+  "ls.14.c1a": "Header + dữ liệu + trailer",
+  "ls.14.c1b": "Chỉ có dữ liệu",
+  "ls.14.c1c": "Header + địa chỉ IP",
+  "ls.14.c1x": "Frame có header phía trước, trailer phía sau, dữ liệu ở giữa.",
+  "ls.14.c2q": "Trong truyền bất đồng bộ, cái gì dùng để căn thời điểm đọc?",
+  "ls.14.c2a": "Preamble",
+  "ls.14.c2b": "FCS",
+  "ls.14.c2c": "Số cổng",
+  "ls.14.c2x": "Preamble “1010…” trước frame giúp bên nhận căn thời điểm.",
 };

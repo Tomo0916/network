@@ -11,5 +11,15 @@ export default {
   "ls.42.p3": "NAPT s'appelle aussi IP masquerade. Presque toutes les box domestiques le font : nous l'utilisons tous les jours sans y penser.",
   "ls.42.pt1": "[[napt:NAPT]] traduit ensemble adresses IP et numéros de port.",
   "ls.42.pt2": "Plusieurs appareils partagent une seule adresse IP publique.",
-  "ls.42.pt3": "Pour joindre l'intérieur depuis l'extérieur, on règle une [[portfwd:redirection de port]]."
+  "ls.42.pt3": "Pour joindre l'intérieur depuis l'extérieur, on règle une [[portfwd:redirection de port]].",
+  "ls.42.c1q": "Que traduit NAPT ?",
+  "ls.42.c1a": "Les adresses IP et les numéros de port",
+  "ls.42.c1b": "Seulement les adresses MAC",
+  "ls.42.c1c": "Les noms de domaine",
+  "ls.42.c1x": "En traduisant aussi les ports, plusieurs appareils partagent une adresse publique.",
+  "ls.42.c2q": "Quel réglage permet à l'extérieur de joindre un serveur chez soi ?",
+  "ls.42.c2a": "La redirection de port",
+  "ls.42.c2b": "DHCP",
+  "ls.42.c2c": "ARP",
+  "ls.42.c2x": "On dit au routeur : ce qui arrive sur ce port va à ce PC.",
 };

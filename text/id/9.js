@@ -11,5 +11,15 @@ export default {
   "ls.9.p3": "Protokol ditulis dan diumumkan oleh organisasi internasional. Protokol Internet ditulis dalam dokumen bernama RFC, dan Ethernet dalam standar IEEE. Karena semua memakai aturan yang sama, perangkat dari pembuat dan negara yang berbeda bisa berkomunikasi.",
   "ls.9.pt1": "[[protocol:Protokol]] adalah aturan untuk berkomunikasi.",
   "ls.9.pt2": "Setiap lapisan punya protokol, dan semuanya dipakai bersama.",
-  "ls.9.pt3": "Karena memakai aturan terbuka yang sama, perangkat dari pembuat berbeda bisa berkomunikasi."
+  "ls.9.pt3": "Karena memakai aturan terbuka yang sama, perangkat dari pembuat berbeda bisa berkomunikasi.",
+  "ls.9.c1q": "Apa itu protokol?",
+  "ls.9.c1a": "Aturan untuk berkomunikasi",
+  "ls.9.c1b": "Jenis kabel",
+  "ls.9.c1c": "Nama komputer",
+  "ls.9.c1x": "Protokol menetapkan bentuk data, urutan kirim, dan tindakan saat terjadi kesalahan.",
+  "ls.9.c2q": "Mengapa perangkat dari pembuat berbeda bisa berkomunikasi?",
+  "ls.9.c2a": "Semua memakai aturan terbuka yang sama",
+  "ls.9.c2b": "Semua dibuat satu perusahaan",
+  "ls.9.c2c": "Selalu diterjemahkan",
+  "ls.9.c2x": "Protokol Internet diumumkan (RFC dan lainnya), jadi siapa pun bisa memakai aturan yang sama.",
 };

@@ -15,5 +15,15 @@ export default {
   "ls.13.pt1": "A hub sends a received signal out of every other port. It does not look at the destination.",
   "ls.13.pt2": "A hub is a Layer 1 device. You can think of it as a [[repeater:repeater]] with many ports.",
   "ls.13.pt3": "All devices on a hub form one [[colldomain:collision domain]]. More devices means more collisions.",
-  "ls.13.cap4": "A repeater has two ports. A hub does the same job with many ports."
+  "ls.13.cap4": "A repeater has two ports. A hub does the same job with many ports.",
+  "ls.13.c1q": "Where does a hub send the signal it receives?",
+  "ls.13.c1a": "To every port except the one it came in on",
+  "ls.13.c1b": "Only to the destination's port",
+  "ls.13.c1c": "Nowhere",
+  "ls.13.c1x": "A hub does not look at the destination; it sends the signal to all ports. It is a layer 1 device.",
+  "ls.13.c2q": "What happens when more devices are connected to a hub?",
+  "ls.13.c2a": "Collisions increase within one collision domain",
+  "ls.13.c2b": "The collision domain is split per device",
+  "ls.13.c2c": "Broadcasts stop",
+  "ls.13.c2x": "All devices on a hub are in one collision domain. More devices, more collisions.",
 };

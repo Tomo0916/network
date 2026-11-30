@@ -12,5 +12,15 @@ export default {
   "ls.17.cap3": "Pada hub semua ada di satu collision domain; pada switch setiap port terpisah.",
   "ls.17.pt1": "Switch mengingat alamat MAC asal dan port di [[mactable:tabel alamat MAC]].",
   "ls.17.pt2": "Jika tahu tujuan, satu port ([[macfilter:filtering]]); jika tidak, semua port ([[flooding:flooding]]).",
-  "ls.17.pt3": "Switch adalah perangkat Layer 2. Setiap port punya collision domain sendiri."
+  "ls.17.pt3": "Switch adalah perangkat Layer 2. Setiap port punya collision domain sendiri.",
+  "ls.17.c1q": "Apa yang disimpan switch di tabel alamat MAC?",
+  "ls.17.c1a": "Alamat MAC sumber dan port masuknya",
+  "ls.17.c1b": "Alamat IP tujuan",
+  "ls.17.c1c": "Nama domain",
+  "ls.17.c1x": "Switch menghubungkan port masuk frame dengan alamat MAC sumbernya.",
+  "ls.17.c2q": "Apa yang dilakukan switch jika alamat MAC tujuan tidak ada di tabel?",
+  "ls.17.c2a": "Mengirim ke semua port (flooding)",
+  "ls.17.c2b": "Membuang frame",
+  "ls.17.c2c": "Bertanya ke router",
+  "ls.17.c2x": "Untuk tujuan yang tidak diketahui, dikirim ke semua port kecuali port masuk.",
 };

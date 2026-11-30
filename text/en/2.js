@@ -10,5 +10,15 @@ export default {
   "ls.2.p3": "With e-mail, chat and video meetings, we can contact people far away at once. But because everything is connected, viruses can spread and information can leak. Ways to use networks safely (security) are also important.",
   "ls.2.pt1": "We can share information and always use the newest data.",
   "ls.2.pt2": "Everyone can share devices such as printers.",
-  "ls.2.pt3": "We can communicate quickly with people far away, but we must be careful about security."
+  "ls.2.pt3": "We can communicate quickly with people far away, but we must be careful about security.",
+  "ls.2.c1q": "What is good about sharing a printer over a network?",
+  "ls.2.c1a": "Many people use one printer, which saves money and space",
+  "ls.2.c1b": "Printing always gets faster",
+  "ls.2.c1c": "It stops viruses",
+  "ls.2.c1x": "Sharing a device means not everyone needs their own. Speed and safety are separate matters.",
+  "ls.2.c2q": "What must you be careful about when using a network?",
+  "ls.2.c2a": "Security, such as viruses and information leaks",
+  "ls.2.c2b": "Screen brightness",
+  "ls.2.c2c": "The keyboard layout",
+  "ls.2.c2x": "Because everything is connected, viruses can spread and information can leak. Safe use matters.",
 };

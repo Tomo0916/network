@@ -12,5 +12,15 @@ export default {
   "ls.22.cap3": "Les données envoyées à 127.0.0.1 ne sortent pas ; elles reviennent au même ordinateur.",
   "ls.22.pt1": "En [[ipclass:classes]] A, B et C, la partie réseau fait 8, 16 et 24 bits.",
   "ls.22.pt2": "Partie hôte à 0 : [[netaddr:adresse réseau]] ; à 1 : [[bcastaddr:adresse de diffusion]].",
-  "ls.22.pt3": "Les [[loopback:adresses de bouclage]] comme 127.0.0.1 désignent l'appareil lui-même."
+  "ls.22.pt3": "Les [[loopback:adresses de bouclage]] comme 127.0.0.1 désignent l'appareil lui-même.",
+  "ls.22.c1q": "Quelle adresse a une partie hôte entièrement à 1 ?",
+  "ls.22.c1a": "L'adresse de diffusion",
+  "ls.22.c1b": "L'adresse réseau",
+  "ls.22.c1c": "L'adresse de bouclage",
+  "ls.22.c1x": "Partie hôte à 0 : adresse réseau. À 1 : adresse de diffusion.",
+  "ls.22.c2q": "Que signifie 127.0.0.1 ?",
+  "ls.22.c2a": "Soi-même (adresse de bouclage)",
+  "ls.22.c2b": "Le routeur",
+  "ls.22.c2c": "Le serveur DNS",
+  "ls.22.c2x": "Les adresses commençant par 127 désignent l'appareil lui-même.",
 };

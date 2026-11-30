@@ -11,5 +11,15 @@ export default {
   "ls.37.p3": "Khi truyền thông kết thúc, hai bên gửi cho nhau tín hiệu gọi là FIN và đóng kết nối. Vì có tín hiệu cả lúc bắt đầu và kết thúc, truyền thông không bao giờ bắt đầu hay bị ngắt mà đối tác không biết.",
   "ls.37.pt1": "TCP tạo [[connection:kết nối]] trước khi gửi.",
   "ls.37.pt2": "Kết nối bằng [[handshake:bắt tay ba bước]]: SYN, SYN + ACK, ACK.",
-  "ls.37.pt3": "Dữ liệu được gửi dưới dạng các [[segment:segment]] có đánh số."
+  "ls.37.pt3": "Dữ liệu được gửi dưới dạng các [[segment:segment]] có đánh số.",
+  "ls.37.c1q": "Thứ tự bắt tay ba bước là?",
+  "ls.37.c1a": "SYN → SYN + ACK → ACK",
+  "ls.37.c1b": "ACK → SYN → FIN",
+  "ls.37.c1c": "SYN → ACK → FIN",
+  "ls.37.c1x": "“Muốn kết nối”, “được, tôi cũng vậy”, “đã rõ”.",
+  "ls.37.c2q": "Vì sao bên nhận xếp lại được các segment?",
+  "ls.37.c2a": "Nhờ số thứ tự",
+  "ls.37.c2b": "Nhờ địa chỉ MAC",
+  "ls.37.c2c": "Vì luôn tới đúng thứ tự",
+  "ls.37.c2x": "Header TCP của mỗi segment có số thứ tự.",
 };

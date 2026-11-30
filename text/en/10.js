@@ -10,5 +10,15 @@ export default {
   "ls.10.p3": "In this class, we follow the layers of the OSI reference model and learn from the bottom up. Chapter 2 is layers 1 and 2 (signals and Ethernet), chapter 3 is layer 3 (IP), chapter 4 is routing, and chapter 5 is layer 4 and above (TCP, UDP and apps).",
   "ls.10.pt1": "The [[tcpip:TCP/IP model]] is the 4-layer model used on the Internet.",
   "ls.10.pt2": "OSI's top 3 layers become the application layer; the bottom 2 become the network interface layer.",
-  "ls.10.pt3": "This class goes from the lower layers up."
+  "ls.10.pt3": "This class goes from the lower layers up.",
+  "ls.10.c1q": "How many layers does the TCP/IP model have?",
+  "ls.10.c1a": "4",
+  "ls.10.c1b": "7",
+  "ls.10.c1c": "2",
+  "ls.10.c1x": "From the bottom: network interface, internet, transport and application: 4 layers.",
+  "ls.10.c2q": "In the TCP/IP model, what are OSI's top three layers (session, presentation, application)?",
+  "ls.10.c2a": "One application layer",
+  "ls.10.c2b": "The internet layer",
+  "ls.10.c2c": "They disappear",
+  "ls.10.c2x": "The TCP/IP model treats the top three layers together as one application layer.",
 };

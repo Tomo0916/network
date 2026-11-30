@@ -1159,4 +1159,8 @@ export default {
   "set.figJa": "Chỉ tiếng Nhật",
   "set.figTermTip": "Dòng hiện dưới mỗi thuật ngữ chính trong hình của bài.",
   "words.more": "Bấm để xem thêm",
+  "lsn.check": "Kiểm tra hiểu bài",
+  "lsn.checkSub": "Hai câu hỏi về bài này. Chọn đáp án để xem lý do.",
+  "lsn.ckScore": "Đúng {n}/{m} câu",
+  "lsn.ckAgain": "Làm lại",
 };

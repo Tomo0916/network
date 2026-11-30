@@ -11,5 +11,15 @@ export default {
   "ls.19.p3": "Để đưa dữ liệu đi xa cần hai thứ. Một là địa chỉ phân biệt người nhận trên toàn thế giới: [[ipaddress:địa chỉ IP]]. Hai là chọn đường tới đích, gọi là [[routing:định tuyến]], do router đảm nhận.",
   "ls.19.pt1": "Các mạng nối bằng [[router:router]] tạo thành [[internetwork:liên mạng]].",
   "ls.19.pt2": "Tầng 2 đưa tới thiết bị kế bên, tầng 3 đưa tới đích cuối cùng.",
-  "ls.19.pt3": "Tầng 3 cần địa chỉ ([[ipaddress:địa chỉ IP]]) và chỉ đường ([[routing:định tuyến]])."
+  "ls.19.pt3": "Tầng 3 cần địa chỉ ([[ipaddress:địa chỉ IP]]) và chỉ đường ([[routing:định tuyến]]).",
+  "ls.19.c1q": "Thiết bị nào nối các mạng với nhau?",
+  "ls.19.c1a": "Router",
+  "ls.19.c1b": "Hub",
+  "ls.19.c1c": "Bộ lặp",
+  "ls.19.c1x": "Các mạng nối bằng router thành liên mạng.",
+  "ls.19.c2q": "Tầng 2 và tầng 3 khác nhau thế nào?",
+  "ls.19.c2a": "Tầng 2 tới máy bên cạnh, tầng 3 tới đích cuối",
+  "ls.19.c2b": "Tầng 2 đi xa hơn",
+  "ls.19.c2c": "Làm cùng việc",
+  "ls.19.c2x": "Tầng 3 đưa dữ liệu vượt qua các mạng tới đích.",
 };

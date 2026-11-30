@@ -12,5 +12,15 @@ export default {
   "ls.18.cap3": "Frames for C that arrive from A and B at the same time are kept in the buffer and sent one at a time.",
   "ls.18.pt1": "[[halfduplex:Half duplex]]: send or receive, one at a time. [[fullduplex:Full duplex]]: both at once.",
   "ls.18.pt2": "In full duplex the sending and receiving wires are separate, so there are no collisions and no need for [[csmacd:CSMA/CD]].",
-  "ls.18.pt3": "A switch uses [[buffering:buffering]] to send frames that arrive together one after another."
+  "ls.18.pt3": "A switch uses [[buffering:buffering]] to send frames that arrive together one after another.",
+  "ls.18.c1q": "Why is CSMA/CD not needed in full duplex?",
+  "ls.18.c1a": "Sending and receiving use separate lines, so no collisions happen",
+  "ls.18.c1b": "Because it is slow",
+  "ls.18.c1c": "Because a hub is used",
+  "ls.18.c1x": "In full duplex, sending and receiving are on separate lines, so sending at the same time causes no collision.",
+  "ls.18.c2q": "How does a switch send frames that arrive at the same time one after another?",
+  "ls.18.c2a": "Buffering",
+  "ls.18.c2b": "Encapsulation",
+  "ls.18.c2c": "Flooding",
+  "ls.18.c2x": "The switch keeps frames for a moment (buffering) and sends them out in turn.",
 };

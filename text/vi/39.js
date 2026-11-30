@@ -11,5 +11,15 @@ export default {
   "ls.39.p3": "Khi trình duyệt kết nối tới máy chủ web, cổng đích là 443, nhưng cổng nguồn là một số còn trống (ví dụ 50123) được chọn tự động. Câu trả lời quay về số đó, nên dù mở bao nhiêu tab, trình duyệt vẫn phân biệt đúng.",
   "ls.39.pt1": "[[port:Số cổng]] phân biệt các dịch vụ trong máy tính.",
   "ls.39.pt2": "0–1023 là [[wellknown:cổng phổ biến]] (HTTP 80, HTTPS 443…).",
-  "ls.39.pt3": "Cổng của bên gửi là số còn trống được chọn tự động."
+  "ls.39.pt3": "Cổng của bên gửi là số còn trống được chọn tự động.",
+  "ls.39.c1q": "Cổng phổ biến của HTTPS là?",
+  "ls.39.c1a": "443",
+  "ls.39.c1b": "80",
+  "ls.39.c1c": "25",
+  "ls.39.c1x": "HTTP 80, HTTPS 443, SMTP 25.",
+  "ls.39.c2q": "Trình duyệt dùng cổng nguồn nào?",
+  "ls.39.c2a": "Một số còn trống được chọn tự động",
+  "ls.39.c2b": "Luôn 443",
+  "ls.39.c2c": "Luôn 0",
+  "ls.39.c2x": "Đích là 443, nhưng nguồn là số còn trống (vd. 50123).",
 };

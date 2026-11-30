@@ -11,5 +11,15 @@ export default {
   "ls.37.p3": "Saat komunikasi selesai, kedua pihak saling mengirim tanda bernama FIN dan menutup koneksi. Karena ada tanda di awal dan di akhir, komunikasi tidak pernah mulai atau putus tanpa diketahui lawan.",
   "ls.37.pt1": "TCP membuat [[connection:koneksi]] sebelum mengirim.",
   "ls.37.pt2": "Tersambung dengan [[handshake:jabat tangan tiga langkah]]: SYN, SYN + ACK, ACK.",
-  "ls.37.pt3": "Data dikirim dalam [[segment:segmen]] bernomor."
+  "ls.37.pt3": "Data dikirim dalam [[segment:segmen]] bernomor.",
+  "ls.37.c1q": "Bagaimana urutan jabat tangan tiga langkah?",
+  "ls.37.c1a": "SYN → SYN + ACK → ACK",
+  "ls.37.c1b": "ACK → SYN → FIN",
+  "ls.37.c1c": "SYN → ACK → FIN",
+  "ls.37.c1x": "“Ingin tersambung”, “baik, saya juga”, “mengerti”.",
+  "ls.37.c2q": "Bagaimana penerima bisa menyusun segmen sesuai urutan asli?",
+  "ls.37.c2a": "Dengan nomor urut",
+  "ls.37.c2b": "Dengan alamat MAC",
+  "ls.37.c2c": "Selalu datang berurutan",
+  "ls.37.c2x": "Header TCP setiap segmen punya nomor urut.",
 };

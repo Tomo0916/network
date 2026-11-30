@@ -12,5 +12,15 @@ export default {
   "ls.24.cap3": "Four /24 networks in a row are put together as one /22.",
   "ls.24.pt1": "[[cidr:CIDR]] chooses the length of the network part freely, without classes.",
   "ls.24.pt2": "A [[prefix:prefix length]] such as \"/26\" gives the number of network part bits.",
-  "ls.24.pt3": "Neighbouring networks can be put together to reduce the number of routes."
+  "ls.24.pt3": "Neighbouring networks can be put together to reduce the number of routes.",
+  "ls.24.c1q": "What does “/26” show?",
+  "ls.24.c1a": "The network portion is 26 bits",
+  "ls.24.c1b": "26 hosts",
+  "ls.24.c1c": "26 classes",
+  "ls.24.c1x": "The number after / (the prefix length) is the number of bits in the network portion.",
+  "ls.24.c2q": "What is good about CIDR?",
+  "ls.24.c2a": "Networks can be cut to the size needed, and routes can be combined",
+  "ls.24.c2b": "Addresses become 64 bits",
+  "ls.24.c2c": "DNS is no longer needed",
+  "ls.24.c2x": "Not tied to classes, it wastes less and lets neighbouring networks be combined into one route.",
 };

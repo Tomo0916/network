@@ -11,5 +11,15 @@ export default {
   "ls.30.p3": "Si la passerelle par défaut manque ou est fausse, le PC peut communiquer dans son réseau mais n'atteint pas Internet. Quand vous joignez le PC voisin mais n'ouvrez aucune page web, vérifiez le réglage de la passerelle.",
   "ls.30.pt1": "La [[gateway:passerelle par défaut]] est le routeur de sortie du réseau.",
   "ls.30.pt2": "Même réseau : directement. Autre réseau : vers la passerelle.",
-  "ls.30.pt3": "Avec une mauvaise passerelle, les réseaux extérieurs sont injoignables."
+  "ls.30.pt3": "Avec une mauvaise passerelle, les réseaux extérieurs sont injoignables.",
+  "ls.30.c1q": "Comment un PC envoie-t-il à un correspondant du même réseau ?",
+  "ls.30.c1a": "Directement",
+  "ls.30.c1b": "Toujours à la passerelle",
+  "ls.30.c1c": "Au serveur DNS",
+  "ls.30.c1x": "Dans le même réseau, le PC trouve l'adresse MAC et envoie directement.",
+  "ls.30.c2q": "« Je joins le PC voisin mais pas le web. » Que vérifier d'abord ?",
+  "ls.30.c2a": "Le réglage de la passerelle par défaut",
+  "ls.30.c2b": "Le câble de l'écran",
+  "ls.30.c2c": "Le clavier",
+  "ls.30.c2x": "On ne sort pas du réseau : on soupçonne la sortie, la passerelle.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.32.p3": "Protokol routing dibagi dua menurut tempat pemakaiannya. Yang dipakai di dalam AS disebut IGP, misalnya RIP dan OSPF. Yang dipakai antar AS disebut EGP; Internet saat ini memakai BGP.",
   "ls.32.pt1": "Dengan [[rtproto:protokol routing]], router saling memberi tahu rute.",
   "ls.32.pt2": "Sekelompok jaringan yang dikelola satu organisasi adalah [[as:AS]].",
-  "ls.32.pt3": "Di dalam AS: IGP (RIP, OSPF). Antar AS: EGP (BGP)."
+  "ls.32.pt3": "Di dalam AS: IGP (RIP, OSPF). Antar AS: EGP (BGP).",
+  "ls.32.c1q": "Sekelompok jaringan yang dikelola satu organisasi disebut?",
+  "ls.32.c1a": "AS",
+  "ls.32.c1b": "LAN",
+  "ls.32.c1c": "VLAN",
+  "ls.32.c1x": "Setiap AS (sistem otonom) punya nomor.",
+  "ls.32.c2q": "Protokol routing apa yang dipakai antar AS?",
+  "ls.32.c2a": "BGP",
+  "ls.32.c2b": "RIP",
+  "ls.32.c2c": "OSPF",
+  "ls.32.c2x": "Di dalam AS: IGP (RIP, OSPF). Antar AS: EGP (BGP).",
 };

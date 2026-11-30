@@ -11,5 +11,15 @@ export default {
   "ls.31.p3": "Le routage statique est simple à configurer et convient aux petits réseaux, mais si un chemin se coupe, il ne bascule pas tout seul. Le routage dynamique trouve automatiquement un autre chemin, il convient donc aux grands réseaux. Dans l'animation ci-dessous, voyez comment un routeur consulte sa table et passe le paquet.",
   "ls.31.pt1": "Une [[routingtable:table de routage]] contient destinations, prochains sauts et interfaces.",
   "ls.31.pt2": "Si aucune ligne ne correspond, le paquet part par 0.0.0.0/0 (route par défaut).",
-  "ls.31.pt3": "La table s'écrit à la main ([[staticrt:statique]]) ou se construit seule ([[dynamicrt:dynamique]])."
+  "ls.31.pt3": "La table s'écrit à la main ([[staticrt:statique]]) ou se construit seule ([[dynamicrt:dynamique]]).",
+  "ls.31.c1q": "Un paquet ne correspond à aucune ligne de la table. Que se passe-t-il ?",
+  "ls.31.c1a": "Il part par la ligne 0.0.0.0/0 (route par défaut)",
+  "ls.31.c1b": "Il est jeté tout de suite",
+  "ls.31.c1c": "Il revient à l'expéditeur",
+  "ls.31.c1x": "La route par défaut signifie « tout le reste ».",
+  "ls.31.c2q": "Comment s'appelle une table de routage écrite à la main ?",
+  "ls.31.c2a": "Routage statique",
+  "ls.31.c2b": "Routage dynamique",
+  "ls.31.c2c": "DHCP",
+  "ls.31.c2x": "À la main : statique. Construite par les routeurs entre eux : dynamique.",
 };

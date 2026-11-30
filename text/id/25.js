@@ -12,5 +12,15 @@ export default {
   "ls.25.cap3": "Minta perpanjangan sekitar separuh masa lease. Kembalikan jika tidak dipakai lagi.",
   "ls.25.pt1": "[[dhcp:DHCP]] membagikan pengaturan seperti alamat IP secara otomatis.",
   "ls.25.pt2": "Empat pesan: DISCOVER → OFFER → REQUEST → ACK.",
-  "ls.25.pt3": "Alamat dipinjamkan untuk waktu terbatas (lease)."
+  "ls.25.pt3": "Alamat dipinjamkan untuk waktu terbatas (lease).",
+  "ls.25.c1q": "Bagaimana urutan pesan DHCP?",
+  "ls.25.c1a": "DISCOVER → OFFER → REQUEST → ACK",
+  "ls.25.c1b": "REQUEST → ACK → DISCOVER → OFFER",
+  "ls.25.c1c": "OFFER → DISCOVER → ACK → REQUEST",
+  "ls.25.c1x": "Mencari, menawarkan, meminta, mengonfirmasi.",
+  "ls.25.c2q": "Alamat IP dari DHCP itu apa?",
+  "ls.25.c2a": "Pinjaman berbatas waktu (lease)",
+  "ls.25.c2b": "Milik selamanya",
+  "ls.25.c2c": "Berubah tiap detik",
+  "ls.25.c2x": "Saat waktunya habis, diperpanjang atau dikembalikan.",
 };

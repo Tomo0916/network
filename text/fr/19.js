@@ -11,5 +11,15 @@ export default {
   "ls.19.p3": "Pour livrer loin, il faut deux choses. D'abord une adresse qui distingue chaque destinataire dans le monde : l'[[ipaddress:adresse IP]]. Ensuite, choisir le chemin jusqu'à la destination : c'est le [[routing:routage]], dont s'occupent les routeurs.",
   "ls.19.pt1": "Des réseaux reliés par des [[router:routeurs]] forment un [[internetwork:interréseau]].",
   "ls.19.pt2": "La couche 2 livre au voisin ; la couche 3 livre à la destination finale.",
-  "ls.19.pt3": "La couche 3 a besoin d'une adresse ([[ipaddress:adresse IP]]) et d'un itinéraire ([[routing:routage]])."
+  "ls.19.pt3": "La couche 3 a besoin d'une adresse ([[ipaddress:adresse IP]]) et d'un itinéraire ([[routing:routage]]).",
+  "ls.19.c1q": "Quel appareil relie des réseaux entre eux ?",
+  "ls.19.c1a": "Un routeur",
+  "ls.19.c1b": "Un hub",
+  "ls.19.c1c": "Un répéteur",
+  "ls.19.c1x": "Des réseaux reliés par des routeurs forment un interréseau.",
+  "ls.19.c2q": "Quelle différence entre couche 2 et couche 3 ?",
+  "ls.19.c2a": "La couche 2 livre au voisin ; la couche 3 jusqu'à la destination finale",
+  "ls.19.c2b": "La couche 2 livre plus loin",
+  "ls.19.c2c": "Elles font le même travail",
+  "ls.19.c2x": "La couche 3 livre au-delà des réseaux, jusqu'à la destination.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.29.p3": "La box Wi-Fi de la maison est aussi un routeur : elle relie le réseau de la maison à celui du fournisseur d'accès. Les produits domestiques regroupent aussi dans le même boîtier un switch, un point d'accès sans fil et un serveur DHCP.",
   "ls.29.pt1": "Un [[router:routeur]] relie des réseaux et transfère d'après l'adresse IP.",
   "ls.29.pt2": "Le routeur sépare les [[bcastdomain:domaines de diffusion]].",
-  "ls.29.pt3": "Le [[switch:switch]] est un appareil de couche 2, le routeur de couche 3."
+  "ls.29.pt3": "Le [[switch:switch]] est un appareil de couche 2, le routeur de couche 3.",
+  "ls.29.c1q": "Que se passe-t-il parce qu'un routeur ne transmet pas la diffusion ?",
+  "ls.29.c1a": "Le domaine de diffusion est divisé",
+  "ls.29.c1b": "Les collisions augmentent",
+  "ls.29.c1c": "Les adresses IP deviennent inutiles",
+  "ls.29.c1x": "La zone atteinte par la diffusion est coupée au routeur.",
+  "ls.29.c2q": "Que regarde un routeur pour transférer ?",
+  "ls.29.c2a": "L'adresse IP",
+  "ls.29.c2b": "Seulement l'adresse MAC",
+  "ls.29.c2c": "Le nom de domaine",
+  "ls.29.c2x": "Le routeur est un appareil de couche 3 : il transfère selon l'adresse IP de destination.",
 };

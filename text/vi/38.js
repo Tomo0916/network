@@ -11,5 +11,15 @@ export default {
   "ls.38.p3": "Trong mỗi ACK, bên nhận báo kích thước cửa sổ “bây giờ tôi nhận được chừng này”. Khi bên nhận bận, cửa sổ nhỏ lại và bên gửi gửi ít đi. Nhờ vậy bên nhận không bị tràn.",
   "ls.38.pt1": "[[ack:ACK]] là câu trả lời “đã tới”.",
   "ls.38.pt2": "Với [[window:điều khiển cửa sổ]], gửi liền nhiều segment không chờ ACK.",
-  "ls.38.pt3": "Không có ACK thì gửi lại."
+  "ls.38.pt3": "Không có ACK thì gửi lại.",
+  "ls.38.c1q": "Cửa sổ lớn thì sao?",
+  "ls.38.c1a": "Gửi được nhiều mà không chờ ACK, nên nhanh",
+  "ls.38.c1b": "Chờ sau mỗi segment",
+  "ls.38.c1c": "Gửi lại nhiều hơn",
+  "ls.38.c1x": "Cửa sổ là lượng được gửi liền mà không chờ ACK.",
+  "ls.38.c2q": "Hết thời gian mà không có ACK, TCP làm gì?",
+  "ls.38.c2a": "Gửi lại segment đó",
+  "ls.38.c2b": "Ngừng gửi",
+  "ls.38.c2c": "Tạo kết nối mới",
+  "ls.38.c2x": "Coi như segment bị mất và gửi lại.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.43.p3": "La couche application compte de nombreux protocoles, un par usage : HTTP et HTTPS pour le web, SMTP pour envoyer des e-mails, POP3 et IMAP pour les recevoir, DNS pour les noms, DHCP pour distribuer les adresses. Tous sont envoyés grâce à TCP ou UDP, dans la couche du dessous.",
   "ls.43.pt1": "La [[session:couche session]] gère le début et la fin de la communication.",
   "ls.43.pt2": "La [[presentation:couche présentation]] harmonise la forme des données : codage, chiffrement.",
-  "ls.43.pt3": "La [[application:couche application]] contient les règles des services, comme HTTP et SMTP."
+  "ls.43.pt3": "La [[application:couche application]] contient les règles des services, comme HTTP et SMTP.",
+  "ls.43.c1q": "Quelle couche harmonise la forme des données (codage, chiffrement) ?",
+  "ls.43.c1a": "La couche présentation",
+  "ls.43.c1b": "La couche session",
+  "ls.43.c1c": "La couche transport",
+  "ls.43.c1x": "La couche présentation fait correspondre la façon de représenter les données.",
+  "ls.43.c2q": "Quel protocole de la couche application envoie les e-mails ?",
+  "ls.43.c2a": "SMTP",
+  "ls.43.c2b": "DNS",
+  "ls.43.c2c": "DHCP",
+  "ls.43.c2x": "Envoi : SMTP. Réception : POP3 ou IMAP.",
 };

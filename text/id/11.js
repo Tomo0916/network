@@ -13,5 +13,15 @@ export default {
   "ls.11.cap4": "NIC pengirim mengubah bit menjadi sinyal; NIC penerima mengubah sinyal kembali menjadi bit.",
   "ls.11.pt1": "Layer 1 mengubah bit menjadi sinyal dan membawanya ke perangkat sebelah.",
   "ls.11.pt2": "Yang membawa sinyal adalah [[media:media transmisi]]: kabel LAN, serat optik, gelombang radio, dan lainnya.",
-  "ls.11.pt3": "[[nic:NIC]] mengubah antara bit dan sinyal. Kecepatan dinyatakan dalam [[bps:bps]]."
+  "ls.11.pt3": "[[nic:NIC]] mengubah antara bit dan sinyal. Kecepatan dinyatakan dalam [[bps:bps]].",
+  "ls.11.c1q": "Apa tugas lapisan 1?",
+  "ls.11.c1a": "Mengubah bit menjadi sinyal dan membawanya ke perangkat sebelah",
+  "ls.11.c1b": "Memilih jalan ke tujuan",
+  "ls.11.c1c": "Menyerahkan data ke aplikasi",
+  "ls.11.c1x": "Lapisan fisik mengubah 0 dan 1 menjadi sinyal listrik, cahaya, atau radio.",
+  "ls.11.c2q": "Bagian mana yang mengubah bit dan sinyal?",
+  "ls.11.c2a": "NIC",
+  "ls.11.c2b": "Router",
+  "ls.11.c2c": "Server DNS",
+  "ls.11.c2x": "NIC pada PC mengubah bit menjadi sinyal dan sebaliknya.",
 };

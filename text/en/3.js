@@ -11,5 +11,15 @@ export default {
   "ls.3.p3": "The size of a file is usually shown in bytes (B), and the speed of communication in bits (b). One byte is 8 bits, so when you calculate the time to send a file, multiply its size by 8 to change it into bits. A 100 MB file is 800 Mbit, so it takes about 8 seconds on a 100 Mbps line.",
   "ls.3.pt1": "One digit, 0 or 1, is a [[bit:bit]]. 8 bits are 1 byte.",
   "ls.3.pt2": "The speed of communication is shown in [[bps:bps]] (bits sent per second).",
-  "ls.3.pt3": "To change bytes into bits, multiply by 8."
+  "ls.3.pt3": "To change bytes into bits, multiply by 8.",
+  "ls.3.c1q": "How many bits are in one byte?",
+  "ls.3.c1a": "8 bits",
+  "ls.3.c1b": "10 bits",
+  "ls.3.c1c": "1000 bits",
+  "ls.3.c1x": "One digit of 0 or 1 is a bit, and 8 bits together make one byte.",
+  "ls.3.c2q": "About how long does it take to send a 100 MB file over a 100 Mbps line?",
+  "ls.3.c2a": "About 8 seconds",
+  "ls.3.c2b": "About 1 second",
+  "ls.3.c2c": "About 100 seconds",
+  "ls.3.c2x": "100 MB = 800 Mbit. 800 ÷ 100 = about 8 seconds. To turn bytes into bits, multiply by 8.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.41.p3": "IPv4 has only about 4.3 billion addresses, not enough to give one to every device in the world. With NAT, private addresses are used inside, and a few global addresses are used only when going out. It also makes the devices inside harder to see directly from outside.",
   "ls.41.pt1": "[[nat:NAT]] translates between private and global IP addresses.",
   "ls.41.pt2": "[[privateip:Private IP addresses]]: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
-  "ls.41.pt3": "NAT saves scarce global IP addresses."
+  "ls.41.pt3": "NAT saves scarce global IP addresses.",
+  "ls.41.c1q": "Which is a private IP address?",
+  "ls.41.c1a": "192.168.1.10",
+  "ls.41.c1b": "8.8.8.8",
+  "ls.41.c1c": "203.0.113.5",
+  "ls.41.c1x": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are the private ranges.",
+  "ls.41.c2q": "Why is NAT needed?",
+  "ls.41.c2a": "There are not enough global IP addresses",
+  "ls.41.c2b": "To make communication faster",
+  "ls.41.c2c": "To hide MAC addresses",
+  "ls.41.c2x": "IPv4 has only about 4.3 billion addresses, so private ones are used inside and global ones only outside.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.44.p3": "Quand on sait comment fonctionnent les réseaux, on voit comment marchent vraiment le téléphone et le web de tous les jours. Essayez sur votre propre PC avec les exercices de commandes de la feuille de route.",
   "ls.44.pt1": "Chaque couche a son nom pour les données : bit, trame, paquet, segment.",
   "ls.44.pt2": "On vérifie les problèmes depuis la couche du bas.",
-  "ls.44.pt3": "Essayez ce que vous avez appris sur votre PC avec les exercices de commandes."
+  "ls.44.pt3": "Essayez ce que vous avez appris sur votre PC avec les exercices de commandes.",
+  "ls.44.c1q": "Comment appelle-t-on les données en couche 3 ?",
+  "ls.44.c1a": "Un paquet",
+  "ls.44.c1b": "Une trame",
+  "ls.44.c1c": "Un segment",
+  "ls.44.c1x": "L2 : trame. L3 : paquet. L4 : segment.",
+  "ls.44.c2q": "Quand la communication échoue, que vérifier d'abord ?",
+  "ls.44.c2a": "Les couches basses (câble, voyant)",
+  "ls.44.c2b": "Les réglages de l'application",
+  "ls.44.c2c": "Seulement la couche du haut",
+  "ls.44.c2x": "Si une couche basse a un problème, rien au-dessus ne marche : on part de L1.",
 };

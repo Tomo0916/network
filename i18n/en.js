@@ -1159,4 +1159,8 @@ export default {
   "set.figJa": "Japanese only",
   "set.figTermTip": "The line shown under each key term in the lesson diagrams.",
   "words.more": "Click for more",
+  "lsn.check": "Check your understanding",
+  "lsn.checkSub": "Two questions on this lesson. Choose an answer to see why.",
+  "lsn.ckScore": "{n} of {m} correct",
+  "lsn.ckAgain": "Try again",
 };

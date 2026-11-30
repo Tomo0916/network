@@ -1181,3 +1181,23 @@ svg tspan.ftr { font-size: .74em; font-weight: 500; fill-opacity: .78; font-fami
 .hcard .hc-more { font-size: .74rem; color: var(--ink-3); }
 @keyframes hcIn { from { opacity: 0; transform: translateY(-3px); } }
 .en-name b { color: var(--accent); font-weight: 800; }
+/* check questions at the end of a lesson */
+.lsn-check { margin: 28px 0 8px; padding: 18px 20px; border-top: 3px solid var(--accent); }
+.lsn-check h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 2px; font-size: 1.12rem; }
+.lsn-check h2 svg { width: 20px; height: 20px; color: var(--accent); }
+.lsn-check ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 18px; }
+.ck-stem { margin: 0 0 8px; font-weight: 600; line-height: 1.6; }
+.ck-no { display: inline-block; font-family: var(--mono); font-size: .78rem; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1px 7px; margin-right: 8px; }
+.ck-opts { display: grid; gap: 8px; }
+.ck-opt { display: flex; align-items: flex-start; gap: 8px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 13px; cursor: pointer; line-height: 1.5; }
+.ck-opt:not(:disabled):hover { border-color: var(--accent); background: var(--accent-soft); }
+.ck-opt svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+.ck-opt.ok { border-color: var(--ok); background: var(--ok-soft); }
+.ck-opt.ok svg { color: var(--ok); }
+.ck-opt.ng { border-color: var(--bad, #c0392b); background: color-mix(in srgb, var(--bad, #c0392b) 10%, transparent); }
+.ck-opt.dim { opacity: .55; }
+.ck-opt:disabled { cursor: default; }
+.ck-x { margin: 8px 0 0; padding: 9px 12px; border-radius: 10px; background: var(--surface-2); font-size: .92rem; line-height: 1.6; }
+.ck-x b { margin-right: 4px; }
+.ck-x.ok b { color: var(--ok); } .ck-x.ng b { color: var(--bad, #c0392b); }
+.ck-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 700; }

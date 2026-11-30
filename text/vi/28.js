@@ -11,5 +11,15 @@ export default {
   "ls.28.p3": "Đường tới đích không phải lúc nào cũng chỉ có một. Mỗi khi nhận gói tin, router nhìn địa chỉ IP đích và quyết định “tiếp theo chuyển cho router nào”. Việc này gọi là [[routing:định tuyến]]. Hãy xem gói tin đi từ router này sang router khác trong hoạt hình bên dưới.",
   "ls.28.pt1": "[[ipaddress:Địa chỉ IP]] giữ nguyên tới cuối, [[mac:địa chỉ MAC]] đổi ở mỗi đoạn.",
   "ls.28.pt2": "Đi qua một router là một [[hop:hop]].",
-  "ls.28.pt3": "Quyết định gói tin đi đâu tiếp theo là [[routing:định tuyến]]."
+  "ls.28.pt3": "Quyết định gói tin đi đâu tiếp theo là [[routing:định tuyến]].",
+  "ls.28.c1q": "Cái gì được viết lại mỗi lần qua router?",
+  "ls.28.c1a": "Địa chỉ MAC",
+  "ls.28.c1b": "Địa chỉ IP đích",
+  "ls.28.c1c": "Địa chỉ IP nguồn",
+  "ls.28.c1x": "Địa chỉ IP giữ nguyên; địa chỉ MAC đổi ở mỗi đoạn.",
+  "ls.28.c2q": "Gói tin đi qua 3 router. Số hop là?",
+  "ls.28.c2a": "3",
+  "ls.28.c2b": "1",
+  "ls.28.c2c": "4",
+  "ls.28.c2x": "Đi qua một router là một hop.",
 };

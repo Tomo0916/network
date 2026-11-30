@@ -11,5 +11,15 @@ export default {
   "ls.35.p3": "Quand on ne peut pas communiquer, on vérifie d'abord le plus proche. ping atteint-il la passerelle par défaut ? Puis un serveur extérieur ? Sinon, tracert montre jusqu'où vont les paquets, ce qui permet de localiser le problème. Attention : certains appareils ne répondent pas à ICMP, par sécurité.",
   "ls.35.pt1": "[[ping:ping]] vérifie que ça arrive, avec Echo Request et Echo Reply.",
   "ls.35.pt2": "[[tracert:tracert]] augmente le TTL pas à pas pour trouver le chemin.",
-  "ls.35.pt3": "Vérifier du plus proche au plus loin permet de localiser le problème."
+  "ls.35.pt3": "Vérifier du plus proche au plus loin permet de localiser le problème.",
+  "ls.35.c1q": "Que permet de savoir ping ?",
+  "ls.35.c1a": "Si le correspondant est joignable, et le temps aller-retour",
+  "ls.35.c1b": "L'adresse MAC du correspondant",
+  "ls.35.c1c": "Le chemin suivi",
+  "ls.35.c1x": "ping envoie un Echo Request et attend un Echo Reply. Le chemin, c'est tracert.",
+  "ls.35.c2q": "Pourquoi tracert augmente-t-il le TTL un par un ?",
+  "ls.35.c2a": "Pour recevoir Time Exceeded de chaque routeur, dans l'ordre",
+  "ls.35.c2b": "Pour livrer plus vite",
+  "ls.35.c2c": "Pour moins charger le correspondant",
+  "ls.35.c2x": "TTL=1 est jeté au 1er routeur, TTL=2 au 2e… les réponses montrent le chemin.",
 };

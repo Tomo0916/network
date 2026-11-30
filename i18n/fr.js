@@ -1159,4 +1159,8 @@ export default {
   "set.figJa": "Japonais seulement",
   "set.figTermTip": "La ligne affichée sous chaque terme clé dans les schémas des leçons.",
   "words.more": "Cliquez pour en savoir plus",
+  "lsn.check": "Vérifiez votre compréhension",
+  "lsn.checkSub": "Deux questions sur cette leçon. Choisissez une réponse pour voir pourquoi.",
+  "lsn.ckScore": "{n} sur {m} correctes",
+  "lsn.ckAgain": "Recommencer",
 };

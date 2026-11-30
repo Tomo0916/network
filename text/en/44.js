@@ -11,5 +11,15 @@ export default {
   "ls.44.p3": "Once you know how networks work, you can see how the phone and the web you use every day actually work. Try it out on your own PC with the command practice in the roadmap.",
   "ls.44.pt1": "Each layer has its own name for data: bit, frame, packet, segment.",
   "ls.44.pt2": "Check problems from the bottom layer up.",
-  "ls.44.pt3": "Try what you learned on your own PC with the command practice."
+  "ls.44.pt3": "Try what you learned on your own PC with the command practice.",
+  "ls.44.c1q": "What is data called at layer 3?",
+  "ls.44.c1a": "A packet",
+  "ls.44.c1b": "A frame",
+  "ls.44.c1c": "A segment",
+  "ls.44.c1x": "L2: frame. L3: packet. L4: segment.",
+  "ls.44.c2q": "When communication fails, what should you check first?",
+  "ls.44.c2a": "The bottom layers (cable, link light)",
+  "ls.44.c2b": "The app settings",
+  "ls.44.c2c": "Only the top layer",
+  "ls.44.c2x": "If a lower layer has a problem, nothing above works, so check from L1 upwards.",
 };

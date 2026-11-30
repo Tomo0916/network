@@ -10,5 +10,15 @@ export default {
   "ls.10.p3": "ဤအတန်းတွင် OSI model ၏ အလွှာအလိုက် အောက်မှ အပေါ်သို့ လေ့လာမည်။ အခန်း ၂ တွင် အလွှာ ၁ နှင့် ၂ (signal နှင့် Ethernet)၊ အခန်း ၃ တွင် အလွှာ ၃ (IP)၊ အခန်း ၄ တွင် routing၊ အခန်း ၅ တွင် အလွှာ ၄ နှင့် အထက် (TCP၊ UDP နှင့် app)။",
   "ls.10.pt1": "[[tcpip:TCP/IP model]] သည် အင်တာနက်တွင် သုံးသော အလွှာ ၄ ခု model ဖြစ်သည်။",
   "ls.10.pt2": "OSI ၏ အပေါ်အလွှာ ၃ ခုသည် application layer၊ အောက်အလွှာ ၂ ခုသည် network interface layer ဖြစ်သည်။",
-  "ls.10.pt3": "ဤအတန်းသည် အောက်အလွှာမှ အပေါ်သို့ သွားသည်။"
+  "ls.10.pt3": "ဤအတန်းသည် အောက်အလွှာမှ အပေါ်သို့ သွားသည်။",
+  "ls.10.c1q": "TCP/IP model တွင် အလွှာ ဘယ်နှခု?",
+  "ls.10.c1a": "၄",
+  "ls.10.c1b": "၇",
+  "ls.10.c1c": "၂",
+  "ls.10.c1x": "အောက်မှ network interface၊ internet၊ transport၊ application။",
+  "ls.10.c2q": "OSI အပေါ်အလွှာ ၃ ခု TCP/IP တွင် ဘာဖြစ်သလဲ?",
+  "ls.10.c2a": "Application layer တစ်ခု",
+  "ls.10.c2b": "Internet layer",
+  "ls.10.c2c": "ပျောက်သွား",
+  "ls.10.c2x": "TCP/IP သည် အပေါ်အလွှာ ၃ ခုကို application layer တစ်ခုအဖြစ် ပေါင်းသည်။",
 };

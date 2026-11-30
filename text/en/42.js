@@ -11,5 +11,15 @@ export default {
   "ls.42.p3": "NAPT is also called IP masquerade. Almost every home router does this, so we use it every day without thinking about it.",
   "ls.42.pt1": "[[napt:NAPT]] translates IP addresses and port numbers together.",
   "ls.42.pt2": "Many devices can share one global IP address.",
-  "ls.42.pt3": "To connect from outside in, set up [[portfwd:port forwarding]]."
+  "ls.42.pt3": "To connect from outside in, set up [[portfwd:port forwarding]].",
+  "ls.42.c1q": "What does NAPT translate?",
+  "ls.42.c1a": "IP addresses and port numbers",
+  "ls.42.c1b": "Only MAC addresses",
+  "ls.42.c1c": "Domain names",
+  "ls.42.c1x": "Because it also translates ports, many devices can share one global IP address.",
+  "ls.42.c2q": "What setting lets the outside reach a server inside your home?",
+  "ls.42.c2a": "Port forwarding",
+  "ls.42.c2b": "DHCP",
+  "ls.42.c2c": "ARP",
+  "ls.42.c2x": "You tell the router: what comes to this port goes to this PC.",
 };

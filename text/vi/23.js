@@ -12,5 +12,15 @@ export default {
   "ls.23.cap3": "192.168.1.130 AND 255.255.255.192 được 192.168.1.128.",
   "ls.23.pt1": "[[subnetting:Chia mạng con]] mượn phần host để chia mạng nhỏ hơn.",
   "ls.23.pt2": "[[subnetmask:Subnet mask]] có 1 ở phần mạng, 0 ở phần host.",
-  "ls.23.pt3": "Địa chỉ IP AND mask cho ra địa chỉ mạng."
+  "ls.23.pt3": "Địa chỉ IP AND mask cho ra địa chỉ mạng.",
+  "ls.23.c1q": "Với mặt nạ 255.255.255.0, phần mạng dài bao nhiêu bit?",
+  "ls.23.c1a": "24 bit",
+  "ls.23.c1b": "8 bit",
+  "ls.23.c1c": "32 bit",
+  "ls.23.c1x": "255 là tám số 1. Ba số 255 là 24 bit.",
+  "ls.23.c2q": "Phép tính nào trên địa chỉ IP và mặt nạ cho ra địa chỉ mạng?",
+  "ls.23.c2a": "AND",
+  "ls.23.c2b": "Phép cộng",
+  "ls.23.c2c": "OR",
+  "ls.23.c2x": "AND từng bit làm phần host thành 0, ra địa chỉ mạng.",
 };

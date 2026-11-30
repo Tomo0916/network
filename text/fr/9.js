@@ -11,5 +11,15 @@ export default {
   "ls.9.p3": "Les protocoles sont écrits et publiés par des organisations internationales. Les protocoles d'Internet sont décrits dans des documents appelés RFC, et Ethernet dans des normes de l'IEEE. Comme tout le monde suit les mêmes règles, des appareils de fabricants et de pays différents peuvent communiquer.",
   "ls.9.pt1": "Un [[protocol:protocole]] est un ensemble de règles pour communiquer.",
   "ls.9.pt2": "Chaque couche a ses protocoles, utilisés ensemble.",
-  "ls.9.pt3": "Comme tous suivent les mêmes règles publiées, des appareils de fabricants différents communiquent."
+  "ls.9.pt3": "Comme tous suivent les mêmes règles publiées, des appareils de fabricants différents communiquent.",
+  "ls.9.c1q": "Qu'est-ce qu'un protocole ?",
+  "ls.9.c1a": "Un ensemble de règles pour communiquer",
+  "ls.9.c1b": "Un type de câble",
+  "ls.9.c1c": "Le nom d'un ordinateur",
+  "ls.9.c1x": "Un protocole fixe la forme des données, l'ordre d'envoi et que faire en cas d'erreur.",
+  "ls.9.c2q": "Pourquoi des appareils de fabricants différents peuvent-ils communiquer ?",
+  "ls.9.c2a": "Tous utilisent les mêmes règles publiques",
+  "ls.9.c2b": "Ils sont tous faits par la même entreprise",
+  "ls.9.c2c": "Ils traduisent à chaque fois",
+  "ls.9.c2x": "Les protocoles d'Internet sont publiés (RFC…), donc tout le monde peut utiliser les mêmes règles.",
 };

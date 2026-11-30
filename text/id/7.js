@@ -11,5 +11,15 @@ export default {
   "ls.7.cap3": "Di sisi pengirim, data turun dari atas ke bawah; di sisi penerima, naik dari bawah ke atas.",
   "ls.7.pt1": "[[osi:Model OSI]] membagi tugas komunikasi menjadi 7 lapisan.",
   "ls.7.pt2": "Dengan lapisan, bagian mudah diganti dan masalah mudah dicari.",
-  "ls.7.pt3": "Saat mengirim dari atas ke bawah; saat menerima dari bawah ke atas."
+  "ls.7.pt3": "Saat mengirim dari atas ke bawah; saat menerima dari bawah ke atas.",
+  "ls.7.c1q": "Lapisan paling bawah model OSI adalah?",
+  "ls.7.c1a": "Lapisan fisik",
+  "ls.7.c1b": "Lapisan aplikasi",
+  "ls.7.c1c": "Lapisan jaringan",
+  "ls.7.c1x": "Dari bawah: fisik, data link, jaringan… paling atas aplikasi.",
+  "ls.7.c2q": "Apa kegunaan lapisan?",
+  "ls.7.c2a": "Satu lapisan bisa diganti, lapisan lain tetap dipakai",
+  "ls.7.c2b": "Komunikasi selalu lebih cepat",
+  "ls.7.c2c": "Kabel tidak diperlukan",
+  "ls.7.c2x": "Mengganti LAN kabel ke nirkabel, browser tetap jalan. Penyebab masalah juga lebih mudah dicari.",
 };

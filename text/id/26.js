@@ -12,5 +12,15 @@ export default {
   "ls.26.cap3": "Tabel ARP berisi pasangan alamat IP dan alamat MAC.",
   "ls.26.pt1": "[[arp:ARP]] mencari alamat MAC dari alamat IP.",
   "ls.26.pt2": "Permintaan berupa broadcast, balasan berupa unicast.",
-  "ls.26.pt3": "Hasilnya disimpan sebentar di [[arptable:tabel ARP]]."
+  "ls.26.pt3": "Hasilnya disimpan sebentar di [[arptable:tabel ARP]].",
+  "ls.26.c1q": "ARP mencari apa?",
+  "ls.26.c1a": "Alamat MAC dari alamat IP",
+  "ls.26.c1b": "Alamat IP dari nama domain",
+  "ls.26.c1c": "Nama domain dari alamat MAC",
+  "ls.26.c1x": "Untuk mengirim di jaringan yang sama, perlu alamat MAC lawan. ARP mencarinya.",
+  "ls.26.c2q": "Bagaimana permintaan ARP dikirim?",
+  "ls.26.c2a": "Broadcast",
+  "ls.26.c2b": "Unicast",
+  "ls.26.c2c": "Tidak dikirim",
+  "ls.26.c2x": "Tidak tahu siapa pemilik alamatnya, jadi bertanya ke semua. Jawabannya unicast.",
 };

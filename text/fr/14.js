@@ -13,5 +13,15 @@ export default {
   "ls.14.cap4": "Le « 1010… » du préambule synchronise, puis la lecture des données commence.",
   "ls.14.pt1": "La couche 2 livre les données jusqu'à l'appareil voisin, dans le même réseau.",
   "ls.14.pt2": "Découper le flux de bits, c'est le [[framing:tramage]]. Trame = en-tête + données + en-queue.",
-  "ls.14.pt3": "En [[async:communication asynchrone]], le [[preamble:préambule]] synchronise avant la lecture."
+  "ls.14.pt3": "En [[async:communication asynchrone]], le [[preamble:préambule]] synchronise avant la lecture.",
+  "ls.14.c1q": "Quelle est la forme de base d'une trame ?",
+  "ls.14.c1a": "En-tête + données + queue",
+  "ls.14.c1b": "Les données seules",
+  "ls.14.c1c": "En-tête + adresse IP",
+  "ls.14.c1x": "Une trame met un en-tête devant et une queue derrière, avec les données au milieu.",
+  "ls.14.c2q": "En communication asynchrone, qu'est-ce qui permet de caler le moment de lecture ?",
+  "ls.14.c2a": "Le préambule",
+  "ls.14.c2b": "La FCS",
+  "ls.14.c2c": "Le numéro de port",
+  "ls.14.c2x": "Le préambule « 1010… » avant la trame permet au récepteur de se caler.",
 };

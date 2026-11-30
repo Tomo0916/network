@@ -11,5 +11,15 @@ export default {
   "ls.30.p3": "If the default gateway is missing or wrong, the PC can still talk inside its network but cannot reach the Internet. When you can reach the PC next to you but cannot open web pages, check the gateway setting.",
   "ls.30.pt1": "The [[gateway:default gateway]] is the router that is the exit from the network.",
   "ls.30.pt2": "Same network: send directly. Other network: send to the gateway.",
-  "ls.30.pt3": "With a wrong gateway, outside networks cannot be reached."
+  "ls.30.pt3": "With a wrong gateway, outside networks cannot be reached.",
+  "ls.30.c1q": "How does a PC send to a partner in the same network?",
+  "ls.30.c1a": "Directly",
+  "ls.30.c1b": "Always to the default gateway",
+  "ls.30.c1c": "To the DNS server",
+  "ls.30.c1x": "If the destination is in the same network, the PC finds its MAC address and sends directly.",
+  "ls.30.c2q": "“I can reach the PC next to me, but not web pages.” What should you check first?",
+  "ls.30.c2a": "The default gateway setting",
+  "ls.30.c2b": "The monitor cable",
+  "ls.30.c2c": "The keyboard",
+  "ls.30.c2x": "You cannot get out of your network, so suspect the exit: the gateway setting.",
 };

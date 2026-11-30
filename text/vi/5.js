@@ -11,5 +11,15 @@ export default {
   "ls.5.p3": "Khi nối tới nơi xa bằng đường truyền của nhà mạng, ở đầu đường truyền đặt một thiết bị điều chỉnh tín hiệu cho phù hợp. Thiết bị này gọi là [[dce:DCE]] (thiết bị kết cuối kênh dữ liệu). ONU của cáp quang và modem là ví dụ. Các thiết bị gửi dữ liệu như máy tính, router gọi là DTE.",
   "ls.5.pt1": "Cửa vào mạng là [[interface:giao diện]]; trong máy tính đó là [[nic:NIC]].",
   "ls.5.pt2": "[[p2p:Điểm-điểm]] nối một-một; trong [[multiaccess:đa truy cập]], nhiều thiết bị được nối.",
-  "ls.5.pt3": "Đặt [[dce:DCE]] ở điểm nối với đường truyền của nhà mạng."
+  "ls.5.pt3": "Đặt [[dce:DCE]] ở điểm nối với đường truyền của nhà mạng.",
+  "ls.5.c1q": "Bộ phận nào trong máy tính là cửa vào mạng?",
+  "ls.5.c1a": "NIC",
+  "ls.5.c1b": "CPU",
+  "ls.5.c1c": "Bộ nhớ",
+  "ls.5.c1x": "NIC (card giao tiếp mạng) là giao diện mạng của máy tính.",
+  "ls.5.c2q": "Nhiều máy nối vào switch, liên lạc được với bất kỳ máy nào: đó là mạng gì?",
+  "ls.5.c2a": "Mạng đa truy cập",
+  "ls.5.c2b": "Điểm-điểm",
+  "ls.5.c2c": "Chuyển mạch kênh",
+  "ls.5.c2x": "Điểm-điểm chỉ nối hai thiết bị; đa truy cập là nhiều thiết bị dùng chung một mạng.",
 };

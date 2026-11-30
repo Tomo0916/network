@@ -11,5 +11,15 @@ export default {
   "ls.44.p3": "Setelah tahu cara kerja jaringan, kamu bisa melihat bagaimana ponsel dan web yang dipakai setiap hari benar-benar bekerja. Coba di PC sendiri dengan latihan perintah di peta jalan.",
   "ls.44.pt1": "Setiap lapisan punya nama datanya: bit, frame, paket, segmen.",
   "ls.44.pt2": "Periksa masalah dari lapisan bawah ke atas.",
-  "ls.44.pt3": "Coba yang sudah dipelajari di PC sendiri dengan latihan perintah."
+  "ls.44.pt3": "Coba yang sudah dipelajari di PC sendiri dengan latihan perintah.",
+  "ls.44.c1q": "Apa nama data di lapisan 3?",
+  "ls.44.c1a": "Paket",
+  "ls.44.c1b": "Frame",
+  "ls.44.c1c": "Segmen",
+  "ls.44.c1x": "L2: frame. L3: paket. L4: segmen.",
+  "ls.44.c2q": "Saat komunikasi gagal, apa yang dicek dulu?",
+  "ls.44.c2a": "Lapisan bawah (kabel, lampu link)",
+  "ls.44.c2b": "Pengaturan aplikasi",
+  "ls.44.c2c": "Hanya lapisan teratas",
+  "ls.44.c2x": "Jika lapisan bawah bermasalah, semua di atasnya tidak jalan, jadi cek dari L1.",
 };

@@ -1159,4 +1159,8 @@ export default {
   "set.figJa": "只显示日语",
   "set.figTermTip": "课文图中重要术语下方显示的那一行。",
   "words.more": "点击查看详情",
+  "lsn.check": "理解确认题",
+  "lsn.checkSub": "本课的两道题。选择答案后会显示理由。",
+  "lsn.ckScore": "{m}题中答对{n}题",
+  "lsn.ckAgain": "再做一次",
 };

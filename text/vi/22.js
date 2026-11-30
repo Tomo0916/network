@@ -12,5 +12,15 @@ export default {
   "ls.22.cap3": "Dữ liệu gửi tới 127.0.0.1 không đi ra ngoài mà quay về chính máy đó.",
   "ls.22.pt1": "Ở [[ipclass:lớp]] A, B, C, phần mạng lần lượt là 8, 16, 24 bit.",
   "ls.22.pt2": "Phần host toàn 0 là [[netaddr:địa chỉ mạng]], toàn 1 là [[bcastaddr:địa chỉ quảng bá]].",
-  "ls.22.pt3": "[[loopback:Địa chỉ loopback]] như 127.0.0.1 chỉ chính mình."
+  "ls.22.pt3": "[[loopback:Địa chỉ loopback]] như 127.0.0.1 chỉ chính mình.",
+  "ls.22.c1q": "Địa chỉ có phần host toàn 1 là gì?",
+  "ls.22.c1a": "Địa chỉ broadcast",
+  "ls.22.c1b": "Địa chỉ mạng",
+  "ls.22.c1c": "Địa chỉ loopback",
+  "ls.22.c1x": "Phần host toàn 0: địa chỉ mạng. Toàn 1: địa chỉ broadcast.",
+  "ls.22.c2q": "127.0.0.1 nghĩa là gì?",
+  "ls.22.c2a": "Chính mình (địa chỉ loopback)",
+  "ls.22.c2b": "Router",
+  "ls.22.c2c": "Máy chủ DNS",
+  "ls.22.c2x": "Địa chỉ bắt đầu bằng 127 là chính thiết bị đó.",
 };

@@ -10,5 +10,15 @@ export default {
   "ls.8.p3": "Encapsulation is like putting a letter in an envelope, and then putting the envelope in a bigger box. Each container has an address for the person who carries that container. Each carrier only looks at the address for their part of the job.",
   "ls.8.pt1": "When sending, each layer adds a [[header:header]] and passes the data down ([[encap:encapsulation]]).",
   "ls.8.pt2": "When receiving, each layer reads and removes its own header and passes the data up.",
-  "ls.8.pt3": "Each layer only looks at its own header."
+  "ls.8.pt3": "Each layer only looks at its own header.",
+  "ls.8.c1q": "What is it called when each layer adds a header while sending?",
+  "ls.8.c1a": "Encapsulation",
+  "ls.8.c1b": "Routing",
+  "ls.8.c1c": "Flooding",
+  "ls.8.c1x": "Like putting a letter in an envelope and then in a box, each layer adds a header: encapsulation.",
+  "ls.8.c2q": "What happens to the headers on the receiving side?",
+  "ls.8.c2a": "They are read and removed, from the lower layers upwards",
+  "ls.8.c2b": "They all reach the app still attached",
+  "ls.8.c2c": "Only the top layer reads all of them",
+  "ls.8.c2x": "Each layer reads only its own header, removes it and passes the rest up. The app gets only the original data.",
 };

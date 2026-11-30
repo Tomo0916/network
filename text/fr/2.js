@@ -10,5 +10,15 @@ export default {
   "ls.2.p3": "Avec le courriel, la messagerie et la visioconférence, on peut joindre tout de suite des gens loin. Mais comme tout est relié, des virus peuvent se répandre et des informations peuvent fuir. Les moyens d'utiliser les réseaux en sécurité (la sécurité) sont aussi importants.",
   "ls.2.pt1": "On partage l'information et on utilise toujours les données les plus récentes.",
   "ls.2.pt2": "Tout le monde peut partager des appareils comme les imprimantes.",
-  "ls.2.pt3": "On communique vite avec des gens loin, mais il faut faire attention à la sécurité."
+  "ls.2.pt3": "On communique vite avec des gens loin, mais il faut faire attention à la sécurité.",
+  "ls.2.c1q": "Quel est l'avantage de partager une imprimante en réseau ?",
+  "ls.2.c1a": "Plusieurs personnes utilisent une seule imprimante : on économise argent et place",
+  "ls.2.c1b": "L'impression est toujours plus rapide",
+  "ls.2.c1c": "Il n'y a plus de virus",
+  "ls.2.c1x": "Partager un appareil évite d'en acheter un par personne. La vitesse et la sécurité sont une autre question.",
+  "ls.2.c2q": "À quoi faut-il faire attention en utilisant un réseau ?",
+  "ls.2.c2a": "À la sécurité : virus, fuites d'informations",
+  "ls.2.c2b": "À la luminosité de l'écran",
+  "ls.2.c2c": "À la disposition du clavier",
+  "ls.2.c2x": "Comme tout est relié, les virus peuvent se propager et les informations fuir.",
 };

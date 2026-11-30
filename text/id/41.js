@@ -11,5 +11,15 @@ export default {
   "ls.41.p3": "IPv4 hanya punya sekitar 4,3 miliar alamat, tidak cukup untuk setiap perangkat di dunia. Dengan NAT, di dalam dipakai alamat privat, dan hanya sedikit alamat global yang dipakai saat keluar. Selain itu, perangkat di dalam jadi lebih sulit dilihat langsung dari luar.",
   "ls.41.pt1": "[[nat:NAT]] menerjemahkan antara alamat IP privat dan global.",
   "ls.41.pt2": "[[privateip:Alamat IP privat]]: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
-  "ls.41.pt3": "NAT menghemat alamat IP global yang terbatas."
+  "ls.41.pt3": "NAT menghemat alamat IP global yang terbatas.",
+  "ls.41.c1q": "Mana alamat IP privat?",
+  "ls.41.c1a": "192.168.1.10",
+  "ls.41.c1b": "8.8.8.8",
+  "ls.41.c1c": "203.0.113.5",
+  "ls.41.c1x": "10.0.0.0/8, 172.16.0.0/12, dan 192.168.0.0/16 adalah rentang privat.",
+  "ls.41.c2q": "Mengapa NAT diperlukan?",
+  "ls.41.c2a": "Alamat IP global tidak cukup",
+  "ls.41.c2b": "Agar lebih cepat",
+  "ls.41.c2c": "Untuk menyembunyikan alamat MAC",
+  "ls.41.c2x": "IPv4 hanya punya sekitar 4,3 miliar alamat.",
 };

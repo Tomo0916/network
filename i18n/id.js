@@ -1159,4 +1159,8 @@ export default {
   "set.figJa": "Hanya Jepang",
   "set.figTermTip": "Baris yang tampil di bawah istilah penting pada diagram pelajaran.",
   "words.more": "Klik untuk selengkapnya",
+  "lsn.check": "Cek pemahaman",
+  "lsn.checkSub": "Dua pertanyaan dari pelajaran ini. Pilih jawaban untuk melihat alasannya.",
+  "lsn.ckScore": "{n} dari {m} benar",
+  "lsn.ckAgain": "Coba lagi",
 };

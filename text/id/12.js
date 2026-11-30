@@ -15,5 +15,15 @@ export default {
   "ls.12.cap4": "Repeater mengembalikan sinyal yang melemah ke kekuatan aslinya lalu meneruskannya.",
   "ls.12.pt1": "[[attenuation:Atenuasi]]: sinyal makin lemah saat makin jauh, jadi kabel punya panjang maksimum.",
   "ls.12.pt2": "[[noise:Noise]]: listrik tambahan dari luar merusak bentuk sinyal.",
-  "ls.12.pt3": "[[collision:Tabrakan]]: sinyal yang dikirim bersamaan bertumpuk dan rusak. Solusi untuk atenuasi adalah [[repeater:repeater]]."
+  "ls.12.pt3": "[[collision:Tabrakan]]: sinyal yang dikirim bersamaan bertumpuk dan rusak. Solusi untuk atenuasi adalah [[repeater:repeater]].",
+  "ls.12.c1q": "Apa yang terjadi jika kabel terlalu panjang?",
+  "ls.12.c1a": "Sinyal melemah sehingga 0 dan 1 tidak terbaca",
+  "ls.12.c1b": "Komunikasi lebih cepat",
+  "ls.12.c1c": "Tabrakan hilang",
+  "ls.12.c1x": "Sinyal makin lemah makin jauh (atenuasi), jadi panjang kabel dibatasi.",
+  "ls.12.c2q": "Perangkat apa yang memulihkan sinyal lemah lalu mengirimnya lagi?",
+  "ls.12.c2a": "Repeater",
+  "ls.12.c2b": "Router",
+  "ls.12.c2c": "Server DNS",
+  "ls.12.c2x": "Repeater merapikan sinyal yang lemah dan mengirimnya dengan kekuatan semula.",
 };

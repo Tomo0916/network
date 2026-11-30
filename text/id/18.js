@@ -12,5 +12,15 @@ export default {
   "ls.18.cap3": "Frame untuk C yang tiba bersamaan dari A dan B disimpan di buffer lalu dikirim satu per satu.",
   "ls.18.pt1": "[[halfduplex:Half duplex]]: kirim atau terima, satu per satu. [[fullduplex:Full duplex]]: keduanya bersamaan.",
   "ls.18.pt2": "Pada full duplex, kawat kirim dan terima terpisah, jadi tidak ada tabrakan dan tidak perlu [[csmacd:CSMA/CD]].",
-  "ls.18.pt3": "Switch memakai [[buffering:buffering]] untuk mengirim bergantian frame yang tiba bersamaan."
+  "ls.18.pt3": "Switch memakai [[buffering:buffering]] untuk mengirim bergantian frame yang tiba bersamaan.",
+  "ls.18.c1q": "Mengapa full duplex tidak butuh CSMA/CD?",
+  "ls.18.c1a": "Kirim dan terima memakai jalur terpisah, jadi tidak ada tabrakan",
+  "ls.18.c1b": "Karena lambat",
+  "ls.18.c1c": "Karena memakai hub",
+  "ls.18.c1x": "Pada full duplex, mengirim bersamaan pun tidak bertabrakan.",
+  "ls.18.c2q": "Bagaimana switch mengirim bergiliran frame yang datang bersamaan?",
+  "ls.18.c2a": "Buffering",
+  "ls.18.c2b": "Enkapsulasi",
+  "ls.18.c2c": "Flooding",
+  "ls.18.c2x": "Switch menyimpan frame sebentar lalu mengirimnya bergiliran.",
 };

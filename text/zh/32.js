@@ -11,5 +11,15 @@ export default {
   "ls.32.p3": "路由协议按使用的地方分为两类。在AS内部使用的叫IGP，有RIP和OSPF等。在AS之间使用的叫EGP，现在的互联网使用BGP。",
   "ls.32.pt1": "通过[[rtproto:路由协议]]，路由器之间互相告知路径。",
   "ls.32.pt2": "由一个组织管理的一组网络是[[as:AS]]。",
-  "ls.32.pt3": "AS内部用IGP（RIP、OSPF），AS之间用EGP（BGP）。"
+  "ls.32.pt3": "AS内部用IGP（RIP、OSPF），AS之间用EGP（BGP）。",
+  "ls.32.c1q": "由一个组织管理的一组网络叫？",
+  "ls.32.c1a": "AS",
+  "ls.32.c1b": "LAN",
+  "ls.32.c1c": "VLAN",
+  "ls.32.c1x": "每个AS（自治系统）都有编号。",
+  "ls.32.c2q": "AS之间使用的路由协议是？",
+  "ls.32.c2a": "BGP",
+  "ls.32.c2b": "RIP",
+  "ls.32.c2c": "OSPF",
+  "ls.32.c2x": "AS内部用IGP（RIP、OSPF），AS之间用EGP（BGP）。",
 };

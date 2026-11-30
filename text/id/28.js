@@ -11,5 +11,15 @@ export default {
   "ls.28.p3": "Jalan ke tujuan tidak selalu hanya satu. Setiap menerima paket, router melihat alamat IP tujuan dan memutuskan “berikutnya diteruskan ke router mana”. Ini disebut [[routing:routing]]. Lihat paket berpindah dari router ke router di animasi di bawah.",
   "ls.28.pt1": "[[ipaddress:Alamat IP]] tetap sama; [[mac:alamat MAC]] berubah di setiap ruas.",
   "ls.28.pt2": "Melewati satu router = satu [[hop:hop]].",
-  "ls.28.pt3": "Menentukan ke mana paket dikirim berikutnya adalah [[routing:routing]]."
+  "ls.28.pt3": "Menentukan ke mana paket dikirim berikutnya adalah [[routing:routing]].",
+  "ls.28.c1q": "Apa yang ditulis ulang setiap melewati router?",
+  "ls.28.c1a": "Alamat MAC",
+  "ls.28.c1b": "Alamat IP tujuan",
+  "ls.28.c1c": "Alamat IP sumber",
+  "ls.28.c1x": "Alamat IP tetap sama; alamat MAC berubah di setiap ruas.",
+  "ls.28.c2q": "Paket melewati 3 router. Berapa hop?",
+  "ls.28.c2a": "3",
+  "ls.28.c2b": "1",
+  "ls.28.c2c": "4",
+  "ls.28.c2x": "Melewati satu router = satu hop.",
 };

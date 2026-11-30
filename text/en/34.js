@@ -11,5 +11,15 @@ export default {
   "ls.34.p3": "When routing tables are wrong, a packet can keep going round and round between routers. With a TTL, it always reaches 0 at some point and is thrown away, so the network does not overflow.",
   "ls.34.pt1": "[[icmp:ICMP]] tells the sender about errors and conditions.",
   "ls.34.pt2": "The kind of message is shown by its type number (0, 3, 8, 11, …).",
-  "ls.34.pt3": "The [[ttl:TTL]] goes down by 1 at each router; at 0 the packet is thrown away."
+  "ls.34.pt3": "The [[ttl:TTL]] goes down by 1 at each router; at 0 the packet is thrown away.",
+  "ls.34.c1q": "When does the TTL go down?",
+  "ls.34.c1a": "By 1 each time a router forwards the packet",
+  "ls.34.c1b": "By 1 every second",
+  "ls.34.c1c": "Only when the packet is received",
+  "ls.34.c1x": "A packet whose TTL reaches 0 is thrown away, and Time Exceeded is sent to the sender.",
+  "ls.34.c2q": "What is ICMP type 8?",
+  "ls.34.c2a": "Echo Request",
+  "ls.34.c2b": "Echo Reply",
+  "ls.34.c2c": "Time Exceeded",
+  "ls.34.c2x": "8 is the question (Echo Request), 0 its answer (Echo Reply).",
 };

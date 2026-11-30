@@ -12,5 +12,15 @@ export default {
   "ls.16.cap3": "Trình tự CSMA/CD: nghe trước khi gửi; sau khi xung đột, chờ thời gian ngẫu nhiên rồi nghe lại.",
   "ls.16.pt1": "Frame Ethernet: preamble, MAC đích, MAC nguồn, loại, dữ liệu, FCS.",
   "ls.16.pt2": "[[fcs:FCS]] phát hiện frame hỏng để bỏ đi.",
-  "ls.16.pt3": "[[csmacd:CSMA/CD]]: nghe trước khi gửi; khi xung đột thì chờ thời gian ngẫu nhiên rồi gửi lại."
+  "ls.16.pt3": "[[csmacd:CSMA/CD]]: nghe trước khi gửi; khi xung đột thì chờ thời gian ngẫu nhiên rồi gửi lại.",
+  "ls.16.c1q": "FCS dùng để làm gì?",
+  "ls.16.c1a": "Phát hiện frame bị hỏng",
+  "ls.16.c1b": "Chọn đích",
+  "ls.16.c1c": "Căn thời điểm",
+  "ls.16.c1x": "Bên nhận tính lại FCS, không khớp thì bỏ frame.",
+  "ls.16.c2q": "Với CSMA/CD, khi xung đột thì làm gì?",
+  "ls.16.c2a": "Chờ một thời gian ngẫu nhiên rồi gửi lại",
+  "ls.16.c2b": "Gửi lại ngay cùng lúc",
+  "ls.16.c2c": "Ngừng gửi",
+  "ls.16.c2x": "Nếu mọi máy chờ như nhau thì lại xung đột.",
 };

@@ -11,5 +11,15 @@ export default {
   "ls.38.p3": "Di setiap ACK, penerima memberi tahu ukuran jendela yang bisa ia terima sekarang. Saat penerima sibuk, jendela mengecil dan pengirim mengurangi kiriman. Dengan begitu penerima tidak kebanjiran.",
   "ls.38.pt1": "[[ack:ACK]] adalah jawaban “sudah sampai”.",
   "ls.38.pt2": "Dengan [[window:kontrol jendela]], beberapa segmen dikirim tanpa menunggu setiap ACK.",
-  "ls.38.pt3": "Jika ACK tidak datang, segmen dikirim ulang."
+  "ls.38.pt3": "Jika ACK tidak datang, segmen dikirim ulang.",
+  "ls.38.c1q": "Apa yang terjadi jika jendela besar?",
+  "ls.38.c1a": "Lebih banyak dikirim tanpa menunggu ACK, jadi lebih cepat",
+  "ls.38.c1b": "Menunggu setiap kali",
+  "ls.38.c1c": "Pengiriman ulang bertambah",
+  "ls.38.c1x": "Jendela adalah jumlah yang boleh dikirim berturut-turut tanpa menunggu ACK.",
+  "ls.38.c2q": "Apa yang dilakukan TCP jika ACK tidak datang setelah waktu tertentu?",
+  "ls.38.c2a": "Mengirim ulang segmen itu",
+  "ls.38.c2b": "Berhenti mengirim",
+  "ls.38.c2c": "Membuat koneksi baru",
+  "ls.38.c2x": "Segmen dianggap hilang dan dikirim ulang.",
 };

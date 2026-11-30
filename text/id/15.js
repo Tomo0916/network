@@ -12,5 +12,15 @@ export default {
   "ls.15.cap3": "NIC hanya melihat alamat MAC tujuan untuk memutuskan menerima atau membuang frame.",
   "ls.15.pt1": "[[mac:Alamat MAC]] 48 bit: 24 bit nomor pembuat dan 24 bit nomor seri.",
   "ls.15.pt2": "Ke satu = [[unicast:unicast]], ke semua = [[broadcast:broadcast]], ke kelompok = [[multicast:multicast]].",
-  "ls.15.pt3": "NIC melihat alamat MAC tujuan dan membuang frame yang bukan untuknya."
+  "ls.15.pt3": "NIC melihat alamat MAC tujuan dan membuang frame yang bukan untuknya.",
+  "ls.15.c1q": "Alamat MAC berapa bit?",
+  "ls.15.c1a": "48 bit",
+  "ls.15.c1b": "32 bit",
+  "ls.15.c1c": "8 bit",
+  "ls.15.c1x": "24 bit pertama nomor pembuat, 24 bit terakhir nomor seri.",
+  "ls.15.c2q": "Mana yang mengirim ke semua di jaringan yang sama?",
+  "ls.15.c2a": "Broadcast",
+  "ls.15.c2b": "Unicast",
+  "ls.15.c2c": "Multicast",
+  "ls.15.c2x": "Ke satu perangkat: unicast. Ke semua: broadcast. Ke satu grup: multicast.",
 };

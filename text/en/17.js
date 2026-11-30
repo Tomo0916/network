@@ -12,5 +12,15 @@ export default {
   "ls.17.cap3": "With a hub everyone is in one collision domain; with a switch each port is separate.",
   "ls.17.pt1": "A switch learns source MAC addresses and ports in its [[mactable:MAC address table]].",
   "ls.17.pt2": "If it knows the destination, one port ([[macfilter:filtering]]); if not, all ports ([[flooding:flooding]]).",
-  "ls.17.pt3": "A switch is a Layer 2 device. Each port is its own collision domain."
+  "ls.17.pt3": "A switch is a Layer 2 device. Each port is its own collision domain.",
+  "ls.17.c1q": "What does a switch store in its MAC address table?",
+  "ls.17.c1a": "The source MAC address and the port it came in on",
+  "ls.17.c1b": "The destination IP address",
+  "ls.17.c1c": "Domain names",
+  "ls.17.c1x": "It links the port a frame came in on with the frame's source MAC address.",
+  "ls.17.c2q": "What does a switch do when the destination MAC address is not in its table?",
+  "ls.17.c2a": "Sends it to all ports (flooding)",
+  "ls.17.c2b": "Throws the frame away",
+  "ls.17.c2c": "Asks a router",
+  "ls.17.c2x": "For an unknown destination, it sends to every port except the one the frame came in on.",
 };

@@ -12,5 +12,15 @@ export default {
   "ls.27.cap3": "Máy chủ DNS lần lượt hỏi máy chủ gốc → jp → example.co.jp.",
   "ls.27.pt1": "[[dns:DNS]] liên kết [[domain:tên miền]] với địa chỉ IP.",
   "ls.27.pt2": "Tên miền là các cấp hình cây, càng sang phải càng cao.",
-  "ls.27.pt3": "Câu trả lời được tìm bằng cách dò từ gốc, và được lưu một thời gian."
+  "ls.27.pt3": "Câu trả lời được tìm bằng cách dò từ gốc, và được lưu một thời gian.",
+  "ls.27.c1q": "Vai trò của DNS là gì?",
+  "ls.27.c1a": "Nối tên miền với địa chỉ IP",
+  "ls.27.c1b": "Cấp địa chỉ IP",
+  "ls.27.c1c": "Tìm địa chỉ MAC",
+  "ls.27.c1x": "Đổi tên dễ nhớ thành địa chỉ IP cần cho truyền thông.",
+  "ls.27.c2q": "Trong www.example.com, cấp cao nhất là?",
+  "ls.27.c2a": "com",
+  "ls.27.c2b": "www",
+  "ls.27.c2c": "example",
+  "ls.27.c2x": "Càng về bên phải, cấp càng cao.",
 };

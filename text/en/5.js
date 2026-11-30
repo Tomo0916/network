@@ -11,5 +11,15 @@ export default {
   "ls.5.p3": "When you connect to a far place with a line from a carrier, a device that matches the signal to the line is put at the entrance of the line. This is called [[dce:DCE]] (data circuit-terminating equipment). An optical line's ONU and a modem are examples. Devices that send data, such as PCs and routers, are called DTE.",
   "ls.5.pt1": "The opening to a network is an [[interface:interface]]. In a PC, it is the [[nic:NIC]].",
   "ls.5.pt2": "[[p2p:Point-to-point]] connects one to one; in [[multiaccess:multi-access]], many devices are connected.",
-  "ls.5.pt3": "A [[dce:DCE]] is put at the meeting point with a carrier's line."
+  "ls.5.pt3": "A [[dce:DCE]] is put at the meeting point with a carrier's line.",
+  "ls.5.c1q": "Which part of a PC is its doorway to the network?",
+  "ls.5.c1a": "NIC",
+  "ls.5.c1b": "CPU",
+  "ls.5.c1c": "Memory",
+  "ls.5.c1x": "The NIC (network interface card) is the PC's interface to the network.",
+  "ls.5.c2q": "Many PCs connected to a switch, able to talk to any of the others: what kind of network is this?",
+  "ls.5.c2a": "A multi-access network",
+  "ls.5.c2b": "Point-to-point",
+  "ls.5.c2c": "Circuit switching",
+  "ls.5.c2x": "Point-to-point connects only two devices with one line; in multi-access, many devices share one network.",
 };

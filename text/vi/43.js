@@ -11,5 +11,15 @@ export default {
   "ls.43.p3": "Tầng ứng dụng có nhiều giao thức theo từng mục đích: HTTP và HTTPS cho web, SMTP để gửi email, POP3 và IMAP để nhận, DNS cho tên miền, DHCP để cấp địa chỉ. Tất cả đều được gửi bằng TCP hoặc UDP ở tầng dưới.",
   "ls.43.pt1": "[[session:Tầng phiên]] quản lý bắt đầu và kết thúc truyền thông.",
   "ls.43.pt2": "[[presentation:Tầng trình diễn]] thống nhất hình thức dữ liệu: mã ký tự, mã hóa.",
-  "ls.43.pt3": "[[application:Tầng ứng dụng]] là quy ước của dịch vụ, như HTTP và SMTP."
+  "ls.43.pt3": "[[application:Tầng ứng dụng]] là quy ước của dịch vụ, như HTTP và SMTP.",
+  "ls.43.c1q": "Tầng nào thống nhất hình thức dữ liệu (mã ký tự, mã hóa)?",
+  "ls.43.c1a": "Tầng trình diễn",
+  "ls.43.c1b": "Tầng phiên",
+  "ls.43.c1c": "Tầng giao vận",
+  "ls.43.c1x": "Tầng trình diễn thống nhất cách biểu diễn dữ liệu.",
+  "ls.43.c2q": "Giao thức tầng ứng dụng để gửi email là?",
+  "ls.43.c2a": "SMTP",
+  "ls.43.c2b": "DNS",
+  "ls.43.c2c": "DHCP",
+  "ls.43.c2x": "Gửi: SMTP. Nhận: POP3 hoặc IMAP.",
 };

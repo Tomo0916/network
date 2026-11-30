@@ -12,5 +12,15 @@ export default {
   "ls.26.cap3": "Bảng ARP chứa các cặp địa chỉ IP và địa chỉ MAC.",
   "ls.26.pt1": "[[arp:ARP]] tìm địa chỉ MAC từ địa chỉ IP.",
   "ls.26.pt2": "Yêu cầu là quảng bá, trả lời là unicast.",
-  "ls.26.pt3": "Kết quả được lưu một thời gian trong [[arptable:bảng ARP]]."
+  "ls.26.pt3": "Kết quả được lưu một thời gian trong [[arptable:bảng ARP]].",
+  "ls.26.c1q": "ARP tìm gì?",
+  "ls.26.c1a": "Địa chỉ MAC từ địa chỉ IP",
+  "ls.26.c1b": "Địa chỉ IP từ tên miền",
+  "ls.26.c1c": "Tên miền từ địa chỉ MAC",
+  "ls.26.c1x": "Gửi trong cùng mạng cần địa chỉ MAC của đối tác; ARP tìm nó.",
+  "ls.26.c2q": "Yêu cầu ARP được gửi thế nào?",
+  "ls.26.c2a": "Broadcast",
+  "ls.26.c2b": "Unicast",
+  "ls.26.c2c": "Không gửi",
+  "ls.26.c2x": "Không biết ai có địa chỉ nên hỏi tất cả. Trả lời là unicast.",
 };

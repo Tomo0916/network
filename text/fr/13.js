@@ -15,5 +15,15 @@ export default {
   "ls.13.pt1": "Le concentrateur envoie le signal reçu vers tous les autres ports, sans regarder le destinataire.",
   "ls.13.pt2": "C'est un appareil de couche 1, comparable à un [[repeater:répéteur]] à plusieurs ports.",
   "ls.13.pt3": "Tous les appareils d'un concentrateur forment un seul [[colldomain:domaine de collision]] : plus d'appareils, plus de collisions.",
-  "ls.13.cap4": "Un répéteur a deux ports. Un concentrateur fait le même travail avec beaucoup de ports."
+  "ls.13.cap4": "Un répéteur a deux ports. Un concentrateur fait le même travail avec beaucoup de ports.",
+  "ls.13.c1q": "Où un hub envoie-t-il le signal reçu ?",
+  "ls.13.c1a": "Vers tous les ports sauf celui d'arrivée",
+  "ls.13.c1b": "Seulement vers le port du destinataire",
+  "ls.13.c1c": "Nulle part",
+  "ls.13.c1x": "Le hub ne regarde pas la destination : il envoie à tous les ports. C'est un appareil de couche 1.",
+  "ls.13.c2q": "Que se passe-t-il quand on branche plus d'appareils sur un hub ?",
+  "ls.13.c2a": "Les collisions augmentent dans un seul domaine de collision",
+  "ls.13.c2b": "Le domaine de collision se divise par appareil",
+  "ls.13.c2c": "La diffusion s'arrête",
+  "ls.13.c2x": "Tous les appareils d'un hub sont dans un seul domaine de collision.",
 };

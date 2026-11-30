@@ -10,5 +10,15 @@ export default {
   "ls.6.p3": "A home LAN is also connected to the Internet through the line of a provider (ISP). Inside the home is a LAN, and the line outside the home is a WAN. The Internet that we use every day is also made of LANs and WANs together.",
   "ls.6.pt1": "A [[lan:LAN]] is a network in a limited area, such as a building, that we manage ourselves.",
   "ls.6.pt2": "A [[wan:WAN]] connects places far apart using a carrier's lines.",
-  "ls.6.pt3": "The Internet is a combination of LANs and WANs."
+  "ls.6.pt3": "The Internet is a combination of LANs and WANs.",
+  "ls.6.c1q": "What connects a head office in Tokyo with a branch in Osaka?",
+  "ls.6.c1a": "A WAN",
+  "ls.6.c1b": "A LAN",
+  "ls.6.c1c": "A NIC",
+  "ls.6.c1x": "A network that connects distant places is a WAN, using lines rented from a carrier.",
+  "ls.6.c2q": "Which describes a LAN?",
+  "ls.6.c2a": "A small area such as a building, run by yourselves",
+  "ls.6.c2b": "It always rents a carrier's line",
+  "ls.6.c2c": "It connects the whole world",
+  "ls.6.c2x": "A LAN covers a small area such as a home, a school or an office floor, with devices you prepare and manage.",
 };

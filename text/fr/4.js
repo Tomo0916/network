@@ -11,5 +11,15 @@ export default {
   "ls.4.p3": "En commutation de paquets, la ligne est utilisée sans temps mort, donc beaucoup de personnes communiquent efficacement. De plus, si un chemin tombe en panne, les paquets peuvent en prendre un autre. Le destinataire remet les paquets dans l'ordre de leurs numéros et retrouve les données d'origine.",
   "ls.4.pt1": "La [[circuitsw:commutation de circuits]] réserve un chemin pendant la communication.",
   "ls.4.pt2": "La [[packetsw:commutation de paquets]] découpe les données en [[packet:paquets]] et partage la ligne.",
-  "ls.4.pt3": "Internet utilise la commutation de paquets : efficace, et elle évite les chemins en panne."
+  "ls.4.pt3": "Internet utilise la commutation de paquets : efficace, et elle évite les chemins en panne.",
+  "ls.4.c1q": "Quelle méthode de commutation Internet utilise-t-il ?",
+  "ls.4.c1a": "La commutation de paquets",
+  "ls.4.c1b": "La commutation de circuits",
+  "ls.4.c1c": "La commutation postale",
+  "ls.4.c1x": "Les données sont découpées en petits paquets et les lignes sont partagées.",
+  "ls.4.c2q": "Qu'est-ce qui décrit la commutation de circuits ?",
+  "ls.4.c2a": "Le chemin est réservé pendant la communication, même quand personne ne parle",
+  "ls.4.c2b": "Les données sont découpées en petits morceaux",
+  "ls.4.c2c": "Si un chemin est coupé, un autre est pris automatiquement",
+  "ls.4.c2x": "Le chemin est établi avant de commencer et réservé jusqu'à la fin, comme pour l'ancien téléphone.",
 };

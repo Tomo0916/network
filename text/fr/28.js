@@ -11,5 +11,15 @@ export default {
   "ls.28.p3": "Il n'y a pas toujours un seul chemin vers la destination. À chaque paquet reçu, le routeur regarde l'adresse IP de destination et décide à quel routeur le passer ensuite. C'est le [[routing:routage]]. Regardez dans l'animation ci-dessous un paquet passer de routeur en routeur.",
   "ls.28.pt1": "L'[[ipaddress:adresse IP]] reste la même ; l'[[mac:adresse MAC]] change à chaque tronçon.",
   "ls.28.pt2": "Traverser un routeur = un [[hop:saut]].",
-  "ls.28.pt3": "Décider où envoyer le paquet ensuite, c'est le [[routing:routage]]."
+  "ls.28.pt3": "Décider où envoyer le paquet ensuite, c'est le [[routing:routage]].",
+  "ls.28.c1q": "Qu'est-ce qui est réécrit à chaque passage par un routeur ?",
+  "ls.28.c1a": "Les adresses MAC",
+  "ls.28.c1b": "L'adresse IP de destination",
+  "ls.28.c1c": "L'adresse IP source",
+  "ls.28.c1x": "Les adresses IP restent les mêmes ; les adresses MAC changent à chaque tronçon.",
+  "ls.28.c2q": "Un paquet a traversé trois routeurs. Combien de sauts ?",
+  "ls.28.c2a": "3",
+  "ls.28.c2b": "1",
+  "ls.28.c2c": "4",
+  "ls.28.c2x": "Traverser un routeur = un saut.",
 };

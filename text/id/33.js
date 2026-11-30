@@ -11,5 +11,15 @@ export default {
   "ls.33.p3": "RIP mudah diatur, tetapi karena jumlah hop hanya sampai 15, RIP tidak bisa dipakai untuk jaringan besar. Selain itu, butuh waktu sampai semua router tahu ada jalan yang putus. Karena itu jaringan besar memakai protokol seperti OSPF, yang juga memperhitungkan kecepatan jalur.",
   "ls.33.pt1": "[[rip:RIP]] memilih jalan dengan jumlah hop sebagai [[metric:metrik]].",
   "ls.33.pt2": "Tabel dikirim setiap 30 detik; 16 hop berarti tidak bisa dijangkau.",
-  "ls.33.pt3": "Untuk jaringan kecil. Jaringan besar memakai OSPF dan lainnya."
+  "ls.33.pt3": "Untuk jaringan kecil. Jaringan besar memakai OSPF dan lainnya.",
+  "ls.33.c1q": "Metrik apa yang dipakai RIP?",
+  "ls.33.c1a": "Jumlah hop",
+  "ls.33.c1b": "Kecepatan jalur",
+  "ls.33.c1c": "Jarak km",
+  "ls.33.c1x": "RIP memilih jalan dengan hop paling sedikit, tanpa melihat kecepatan.",
+  "ls.33.c2q": "Di RIP, apa arti 16 hop?",
+  "ls.33.c2a": "Tidak terjangkau",
+  "ls.33.c2b": "Paling dekat",
+  "ls.33.c2c": "Paling cepat",
+  "ls.33.c2x": "RIP hanya sampai 15 hop; 16 berarti tidak terjangkau.",
 };
