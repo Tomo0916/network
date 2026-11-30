@@ -1151,5 +1151,12 @@ export default {
   "cls.logoutConfirm": "Đăng xuất khỏi thiết bị này? Tiến độ vẫn còn trong lớp; đăng nhập lại bằng biệt danh và số để học tiếp.",
   "cls.loggedOut": "Đã đăng xuất.",
   "cls.synced": "Tiến độ học được lưu trên thiết bị này và trong lớp.",
-  "cls.leaveTip": "\"Rời lớp\" sẽ xóa cả tiến độ lưu trong lớp. Thông thường hãy dùng \"Đăng xuất\"."
+  "cls.leaveTip": "\"Rời lớp\" sẽ xóa cả tiến độ lưu trong lớp. Thông thường hãy dùng \"Đăng xuất\".",
+  "words.full": "Tên đầy đủ",
+  "set.figTerm": "Thuật ngữ trong hình",
+  "set.figJaEn": "Tiếng Nhật + tiếng Anh",
+  "set.figJaLocal": "Tiếng Nhật + ngôn ngữ của tôi",
+  "set.figJa": "Chỉ tiếng Nhật",
+  "set.figTermTip": "Dòng hiện dưới mỗi thuật ngữ chính trong hình của bài.",
+  "words.more": "Bấm để xem thêm",
 };

@@ -1158,3 +1158,26 @@ a.lref { font-weight: 700; white-space: nowrap; }
   .toc-list li > a, .toc-list li > div { grid-template-columns: 4.6em minmax(0, 1fr) auto; }
   .toc-prog i { width: 40px; }
 }
+
+/* the term's name in the reader's language, and the formal name of abbreviations */
+.loc-name { display: block; font-size: .86rem; color: var(--ink-2); font-weight: 600; margin-top: 1px; }
+.fn-mini { display: block; font-size: .76rem; color: var(--ink-3); margin-top: 2px; letter-spacing: .01em; }
+.fn-mini b, .fn-n b { color: var(--accent); font-weight: 800; }
+.full-name { display: grid; gap: 2px; margin: 10px 0 4px; padding: 9px 12px; border-radius: 10px; background: var(--surface-2); border-left: 3px solid var(--accent); }
+.full-name .fn-l { font-size: .72rem; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.full-name .fn-n { font-weight: 600; color: var(--ink); }
+.full-name .fn-d { font-size: .88rem; color: var(--ink-2); }
+.full-name.small { margin: 6px 0; padding: 7px 10px; }
+.full-name.small .fn-d { font-size: .82rem; }
+/* second line under a key term in a figure (English or the reader's language) */
+svg tspan.ftr { font-size: .74em; font-weight: 500; fill-opacity: .78; font-family: var(--sans); }
+/* terms found automatically in running text: lighter than the lesson's own terms */
+.tterm.auto { background: none; font-weight: inherit; border-bottom: 1.5px dotted var(--gc, var(--accent)); border-radius: 0; padding: 0 1px; }
+.tterm.auto:hover { background: color-mix(in srgb, var(--gc, var(--accent)) 14%, transparent); }
+/* the small card shown on hover */
+.hcard { position: fixed; z-index: 90; width: min(320px, calc(100vw - 16px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--gc, var(--accent)); border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 20, 35, .18); padding: 12px 14px; pointer-events: none; font-size: .9rem; line-height: 1.55; animation: hcIn .12s ease-out; }
+.hcard .hc-term { font-size: 1.15rem; font-weight: 800; }
+.hcard p { margin: 6px 0 4px; color: var(--ink-2); }
+.hcard .hc-more { font-size: .74rem; color: var(--ink-3); }
+@keyframes hcIn { from { opacity: 0; transform: translateY(-3px); } }
+.en-name b { color: var(--accent); font-weight: 800; }

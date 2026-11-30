@@ -1151,5 +1151,12 @@ export default {
   "cls.logoutConfirm": "Keluar dari perangkat ini? Kemajuan tetap tersimpan di kelas; masuk lagi dengan nama panggilan dan nomor untuk melanjutkan.",
   "cls.loggedOut": "Anda sudah keluar.",
   "cls.synced": "Kemajuan belajar disimpan di perangkat ini dan di kelas.",
-  "cls.leaveTip": "\"Keluar dari kelas\" juga menghapus kemajuan yang tersimpan di kelas. Biasanya gunakan \"Keluar dari perangkat\"."
+  "cls.leaveTip": "\"Keluar dari kelas\" juga menghapus kemajuan yang tersimpan di kelas. Biasanya gunakan \"Keluar dari perangkat\".",
+  "words.full": "Nama lengkap",
+  "set.figTerm": "Istilah di diagram",
+  "set.figJaEn": "Jepang + Inggris",
+  "set.figJaLocal": "Jepang + bahasa saya",
+  "set.figJa": "Hanya Jepang",
+  "set.figTermTip": "Baris yang tampil di bawah istilah penting pada diagram pelajaran.",
+  "words.more": "Klik untuk selengkapnya",
 };

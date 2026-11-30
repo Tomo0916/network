@@ -92,7 +92,7 @@ for (const l of LANGS) {
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort()) {
     const part = (await imp(`text/${l}/${f}`)).default;
     for (const k of Object.keys(part)) if (k in dicts[l]) err(`${l}: "${k}" is in i18n/${l}.js and in text/${l}/${f}`);
-    const want = f === 'fig.js' ? 'fg.' : f === 'road.js' ? 'rd.' : `ls.${f.replace('.js', '')}.`;
+    const want = f === 'fig.js' ? 'fg.' : f === 'road.js' ? 'rd.' : f === 'names.js' ? 'nm.' : `ls.${f.replace('.js', '')}.`;
     for (const k of Object.keys(part)) if (!k.startsWith(want)) err(`text/${l}/${f}: "${k}" belongs in another file (keys here start with ${want})`);
     Object.assign(dicts[l], part);
   }
@@ -106,7 +106,7 @@ for (const l of LANGS) {
   const d = dicts[l];
   const missing = Object.keys(en).filter(k => !(k in d));
   if (missing.length) {
-    if (MUST.includes(l)) missing.forEach(k => err(`${l}.js is missing "${k}"`));
+    if (MUST.includes(l)) missing.filter(k => !(['ja', 'easy'].includes(l) && /^nm\.[a-z0-9]+$/.test(k))).forEach(k => err(`${l}.js is missing "${k}"`));
     else warn(`${l}.js: ${missing.length} of ${Object.keys(en).length} texts not translated yet (shown in English)`);
   }
   Object.keys(d).forEach(k => { if (!(k in en)) warn(`${l}.js has "${k}", which en.js does not have`); });

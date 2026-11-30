@@ -1151,5 +1151,12 @@ export default {
   "cls.logoutConfirm": "Log out of this device? Your progress stays with the class; log in again with your nickname and number to go on.",
   "cls.loggedOut": "You have logged out.",
   "cls.synced": "Your progress is saved on this device and with the class.",
-  "cls.leaveTip": "\"Leave the class\" also deletes your progress kept with the class. Normally use \"Log out\"."
+  "cls.leaveTip": "\"Leave the class\" also deletes your progress kept with the class. Normally use \"Log out\".",
+  "words.full": "Formal name",
+  "set.figTerm": "Terms in the diagrams",
+  "set.figJaEn": "Japanese + English",
+  "set.figJaLocal": "Japanese + my language",
+  "set.figJa": "Japanese only",
+  "set.figTermTip": "The line shown under each key term in the lesson diagrams.",
+  "words.more": "Click for more",
 };

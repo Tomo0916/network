@@ -13,7 +13,7 @@ export const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); retur
 
 /* ---------- settings ---------- */
 export function loadSettings(detected) {
-  return Object.assign({ lang: detected, second: null, theme: 'auto', size: 'm', presenter: false, furi: true, range: 'all' }, Store.get(KEYS.settings, {}));
+  return Object.assign({ lang: detected, second: null, theme: 'auto', size: 'm', presenter: false, furi: true, range: 'all', figTerm: 'en' }, Store.get(KEYS.settings, {}));
 }
 export function saveSettings(s) { Store.set(KEYS.settings, s); }
 

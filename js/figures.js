@@ -17,7 +17,21 @@ const tag = (x, y, txt, cls = '') => `<text class="ftag ${cls}" x="${x}" y="${y}
 
 
 /* ---------- small drawing helpers ---------- */
-const term = id => WORD_BY_ID[id].term;
+/* a key term inside a figure: a marker that termLabels() turns into the Japanese term
+   plus (on a second, smaller line) its name in English or in the reader's language */
+const term = id => `⟦${id}⟧`;
+const MARK = /⟦([a-z0-9]+)⟧/g;
+/** mode: 'ja' (Japanese only) · 'en' (Japanese + English) · 'local' (Japanese + the reader's language); nameOf(id) gives the second line */
+export function termLabels(svg, mode, nameOf) {
+  return svg.replace(/<text([^>]*)>([^<]*⟦[^<]*)<\/text>/g, (m, attrs, body) => {
+    const ids = [...body.matchAll(MARK)].map(x => x[1]);
+    const ja = body.replace(MARK, (_, id) => escAttr(WORD_BY_ID[id].term));
+    if (mode === 'ja') return `<text${attrs.includes('lang=') ? attrs : attrs + ' lang="ja"'}>${ja}</text>`;
+    const x = (attrs.match(/\sx="([^"]+)"/) || [])[1];
+    const second = [...new Set(ids)].map(id => escAttr(nameOf(id))).join(' · ');
+    return `<text${attrs.replace(/\slang="ja"/, '')}><tspan lang="ja" x="${x}" dy="-.45em">${ja}</tspan><tspan class="ftr" x="${x}" dy="1.25em">${second}</tspan></text>`;
+  });
+}
 const txt = (x, y, s, cls = '', anchor = 'middle') => `<text class="ft ${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${escAttr(s)}</text>`;
 const jt = (x, y, s, cls = '', anchor = 'middle') => `<text class="ft ${cls}" lang="ja" x="${x}" y="${y}" text-anchor="${anchor}">${escAttr(s)}</text>`;
 /* a labelled box; cls: hl (accent) · ok · ng · dev (dark device) */

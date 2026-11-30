@@ -14,7 +14,7 @@ import { LANGS, loadLang, loadText, textReady, detectLang, htmlLang, t, th, esc 
 import { WORDS, WORD_BY_ID } from './words.js';
 import { GROUP_BY_ID, DEMOS, CHAPTERS, LESSONS } from './groups.js';
 import { LESSON_PAGES, hasPage, termRefs, PAGE_LIST } from './lessons.js';
-import { FIGURES } from './figures.js';
+import { FIGURES, termLabels } from './figures.js';
 import { STAGES, CMDS, FLOW, LINKS, JOURNEY } from './roadmap.js';
 import { RANGES, RANGE_SETS, isRange, wordsIn, groupsIn, makeQuiz, makeSort, poolSize, taskQuiz, taskKey, qidOf } from './quiz.js';
 import { FACT_BY_ID } from './facts.js';
@@ -169,13 +169,13 @@ function cmdHTML(id) {
   const out = c.out.map(l => { const m = /^(\d)\|/.exec(l); return m ? `<span class="ol mk"><b class="om">${m[1]}</b>${esc(l.slice(2))}</span>` : `<span class="ol">${esc(l) || ' '}</span>`; }).join('');
   const reads = [];
   const nr = Math.max(...c.out.map(l => +((/^(\d)\|/.exec(l) || [])[1] || 0)));
-  for (let i = 1; i <= nr; i++) reads.push(`<li><b class="om">${i}</b><span>${linkLessons(bi(`${k}.r${i}`))}</span></li>`);
+  for (let i = 1; i <= nr; i++) reads.push(`<li><b class="om">${i}</b><span>${autoLink(linkLessons(bi(`${k}.r${i}`)))}</span></li>`);
   return `<section class="card cmd-card">
     <div class="cmd-line"><code class="cmd">${esc(c.cmd)}</code><button class="btn btn-ghost btn-sm" data-act="copyCmd" data-cmd="${esc(c.cmd)}">${I.cards}${H('rd.copy')}</button></div>
-    <p class="cmd-p">${linkLessons(bi(k + '.p'))}</p>
+    <p class="cmd-p">${autoLink(linkLessons(bi(k + '.p')))}</p>
     <div class="cmd-out-h muted small">${H('rd.output')}</div><pre class="cmd-out">${out}</pre>
     <h4 class="sec-mini">${H('rd.reading')}</h4><ol class="cmd-reads">${reads.join('')}</ol>
-    <p class="cmd-task"><b>${I.flag}${H('rd.task')}</b> ${linkLessons(bi(k + '.task'))}</p>
+    <p class="cmd-task"><b>${I.flag}${H('rd.task')}</b> ${autoLink(linkLessons(bi(k + '.task')))}</p>
   </section>`;
 }
 /* "[L23]" in a roadmap text becomes a link to that lesson ("第23回", "Lesson 23" …) */
@@ -183,7 +183,7 @@ const linkLessons = html => html.replace(/\[L(\d{1,2})\]/g, (m, n) => `<a class=
 function stageHTML(i) {
   const st = STAGES[i], x = stageStat(st), ch = roadChecks()[st.id] || {}, read = readMap();
   const lessons = x.ls.length ? `<section class="card road-ls"><h2 class="sec-mini">${H('rd.lessons')}</h2><ol class="toc-list">${x.ls.map(n => `<li>${LESSON_NAV.includes(n) ? `<a href="#/lesson/${n}"><span class="toc-n">${H('range.lesson', { n })}</span><span class="toc-t">${H('lesson.' + n)}</span><span class="toc-tags">${hasPage(n) ? (read[n] ? `<span class="tag ok">${I.check}</span>` : `<span class="tag accent">${I.book}</span>`) : ''}</span></a>` : `<div><span class="toc-n">${H('range.lesson', { n })}</span><span class="toc-t">${H('lesson.' + n)}</span><span></span></div>`}</li>`).join('')}</ol></section>` : '';
-  const flow = st.flow ? `<section class="road-sec"><h2 class="sec-title">${H('rd.u.t')}</h2><ol class="card url-steps">${[1, 2, 3, 4, 5, 6].map(j => `<li><span class="fl-no">${j}</span><span>${linkLessons(bi('rd.u' + j))}</span></li>`).join('')}</ol></section>
+  const flow = st.flow ? `<section class="road-sec"><h2 class="sec-title">${H('rd.u.t')}</h2><ol class="card url-steps">${[1, 2, 3, 4, 5, 6].map(j => `<li><span class="fl-no">${j}</span><span>${autoLink(linkLessons(bi('rd.u' + j)))}</span></li>`).join('')}</ol></section>
     <section class="road-sec"><h2 class="sec-title">${H('rd.flowTitle')}</h2><p class="muted">${bi('rd.flowSub')}</p>
     <ol class="flow">${FLOW.map((f, j) => `<li class="card"><span class="fl-no">${j + 1}</span><div class="fl-b"><div class="fl-top"><b>${bi('rd.f' + (j + 1) + '.t')}</b><span class="tag">${f.layer}</span></div><code class="cmd">${esc(f.cmd)}</code><p class="muted small"><b>${H('rd.flowNg')}:</b> ${bi('rd.f' + (j + 1) + '.ng')}</p></div></li>`).join('')}</ol></section>` : '';
   const links = st.ext ? ['free', 'cert'].map(kd => `<section class="road-sec"><h2 class="sec-title">${H('rd.' + kd)}</h2><div class="road-links">${LINKS.filter(l => l.kind === kd).map(l => `<a class="card road-link" href="${l.url}" target="_blank" rel="noopener"><b>${H('rd.l.' + l.id + '.n')}</b><span class="muted small">${bi('rd.l.' + l.id + '.d')}</span><span class="rl-url mono small">${esc(l.url.replace(/^https:\/\//, '').split('/')[0])} ↗</span></a>`).join('')}</div>${kd === 'cert' ? `<p class="muted small">${bi('rd.asOf')}</p>` : ''}</section>`).join('') : '';
@@ -640,7 +640,7 @@ function wordRow(w, i) {
   const k = !!S.progress.known[w.id];
   return `<tr style="--gc:var(--g-${w.group})">
     <td class="wt-no">${i}</td>
-    <td class="wt-term"><div class="term-row">${termHTML(w)}${speakBtn(w)}</div>${enName(w)}</td>
+    <td class="wt-term"><div class="term-row">${termHTML(w)}${speakBtn(w)}</div>${enNameB(w)}${localName(w)}${w.full && w.full !== w.en ? `<span class="fn-mini" lang="en">${boldInitials(w.full)}</span>` : ''}</td>
     <td class="wt-desc"><button class="wt-open" data-act="termPop" data-id="${w.id}">${bi(`w.${w.id}.desc`)}</button></td>
     <td class="wt-lsn">${hasPage(w.lesson) ? `<a href="#/lesson/${w.lesson}">${H('range.lesson', { n: w.lesson })}</a>` : `<span>${H('range.lesson', { n: w.lesson })}</span>`}</td>
     <td class="wt-known"><button class="wt-chk ${k ? 'on' : ''}" data-act="toggleKnown" data-id="${w.id}" aria-pressed="${k}" title="${esc(T('cards.known'))}">${I.check}</button></td>
@@ -693,7 +693,7 @@ function cardsHTML() {
       <div class="flip ${C.flipped ? 'is-back' : ''}" id="flip" role="button" tabindex="0" data-act="flip" aria-label="${esc(T('cards.flip'))}" style="--gc:var(--g-${w.group})">
         <div class="inner">
           <div class="face front">${groupTag(GROUP_BY_ID[w.group])}<div class="big-term">${termHTML(w)}</div>${enName(w)}${speakBtn(w)}${k ? `<span class="tag ok">${I.check}${H('cards.known')}</span>` : ''}<span class="hint">${H('cards.flip')}</span></div>
-          <div class="face back">${groupTag(GROUP_BY_ID[w.group])}<div class="term-row"><div><div class="mid-term">${termHTML(w)}</div>${enName(w)}</div>${speakBtn(w)}</div><p class="desc">${bi(`w.${w.id}.desc`)}</p><p class="tip"><b>${H('words.tip')}</b>${bi(`w.${w.id}.tip`)}</p></div>
+          <div class="face back">${groupTag(GROUP_BY_ID[w.group])}<div class="term-row"><div><div class="mid-term">${termHTML(w)}</div>${enName(w)}</div>${speakBtn(w)}</div>${fullHTML(w, 'small')}<p class="desc">${bi(`w.${w.id}.desc`)}</p><p class="tip"><b>${H('words.tip')}</b>${bi(`w.${w.id}.tip`)}</p></div>
         </div>
       </div>
       <div class="cardbar">
@@ -913,6 +913,54 @@ async function mountDemoIn(el, id, opts, still = () => true) {
 const linkTerms = html => html.replace(/\[\[([a-z0-9]+):(.*?)\]\]/g, (m, id, txt) => WORD_BY_ID[id]
   ? `<button class="tterm" data-act="termPop" data-id="${id}" style="--gc:var(--g-${WORD_BY_ID[id].group})">${txt}</button>` : txt);
 const lessonWords = n => WORDS.filter(w => w.lesson === n);
+/* ---------- terms inside running text: automatic links ----------
+ * Any term (Japanese, its abbreviation, or its name in the reader's language) found in a text block becomes a link
+ * that opens the term (hover shows a small card on a computer). Only the first time in each block, and very general
+ * words (network, bit …) are left alone so the text stays readable. */
+const AUTO_SKIP = new Set(['network', 'bit', 'packet', 'protocol', 'header', 'connection', 'interface', 'media', 'noise', 'segment', 'buffering']);
+const isLatin = c => /[A-Za-z0-9]/.test(c || '');
+const ACRO = /^[A-Za-z0-9/.-]+$/;
+let autoDict = null;
+function autoDictFor(lang) {
+  if (autoDict && autoDict.lang === lang && autoDict.n === Object.keys(WORD_BY_ID).length && autoDict.ready === textReady(lang, 'names')) return autoDict;
+  const forms = new Map();   // form (lower case) → { id, exact }
+  const put = (f, id, exact) => { f = String(f || '').trim(); if (f.length < 2 || /^nm\./.test(f)) return; const k = f.toLowerCase(); if (!forms.has(k)) forms.set(k, { id, exact: exact ? f : null }); };
+  for (const w of WORDS) {
+    if (AUTO_SKIP.has(w.id)) continue;
+    const base = w.term.split(/[（(]/)[0].trim();
+    put(w.term, w.id, ACRO.test(w.term)); if (base !== w.term) put(base, w.id, ACRO.test(base));
+    if (!['ja', 'easy'].includes(lang)) {
+      const n = lang === 'en' ? w.en : T('nm.' + w.id);
+      if (w.id !== 'as' && n) { put(n, w.id, ACRO.test(n) && n === n.toUpperCase()); const nb = n.split(/\s*[（(]/)[0].trim(); if (nb !== n) put(nb, w.id, ACRO.test(nb) && nb === nb.toUpperCase()); }
+    }
+  }
+  const keys = [...forms.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'));
+  autoDict = { lang, n: WORDS.length, ready: textReady(lang, 'names'), forms, re: keys.length ? new RegExp(keys.join('|'), 'gi') : null };
+  return autoDict;
+}
+function autoLink(html, skipIds = []) {
+  const d = autoDictFor(L());
+  if (!d.re || !html) return html;
+  const done = new Set(skipIds);
+  for (const m of html.matchAll(/data-id="([a-z0-9]+)"/g)) done.add(m[1]);
+  let depth = 0;
+  return html.split(/(<[^>]+>)/).map(part => {
+    if (part.startsWith('<')) {
+      const t = part.match(/^<\/?([a-zA-Z]+)/); const tag = t && t[1].toLowerCase();
+      if (['button', 'a', 'ruby', 'code', 'pre'].includes(tag) && !part.endsWith('/>')) depth += part[1] === '/' ? -1 : 1;
+      return part;
+    }
+    if (depth > 0 || !part.trim()) return part;
+    return part.replace(d.re, (m, off, str) => {
+      const f = d.forms.get(m.toLowerCase());
+      if (!f || done.has(f.id) || (f.exact && m !== f.exact)) return m;
+      if ((isLatin(m[0]) && isLatin(str[off - 1])) || (isLatin(m[m.length - 1]) && isLatin(str[off + m.length]))) return m;
+      done.add(f.id);
+      return `<button class="tterm auto" data-act="termPop" data-id="${f.id}" style="--gc:var(--g-${WORD_BY_ID[f.id].group})">${m}</button>`;
+    });
+  }).join('');
+}
+
 function textHTML() {
   return `<main class="wrap narrow"><div class="page-head"><div><h1 class="page-title">${H('lsn.title')}</h1><p class="muted">${bi('lsn.sub')}</p></div></div>
     ${roadCardHTML()}
@@ -986,19 +1034,19 @@ function lessonHTML() {
   if (!lessonTextReady(S.route.n)) return `<main class="wrap lsn"><div class="loading"><div class="spinner"></div></div></main>`;
   const n = S.route.n, blocks = LESSON_PAGES[n], k = key => `ls.${n}.${key}`;
   markRead(n);
-  const ws = lessonWords(n);
+  const ws = lessonWords(n), own = ws.map(w => w.id);
   const refs = [...new Set(blocks.flatMap(b => ['lead', 'p'].filter(f => b[f]).flatMap(f => termRefs(t(k(b[f]), L())))))].filter(id => WORD_BY_ID[id] && !ws.some(w => w.id === id));
   let fig = 0;
   const body = blocks.map(b => {
-    if (b.lead) return `<p class="lsn-lead">${linkTerms(bi(k(b.lead)))}</p>`;
+    if (b.lead) return `<p class="lsn-lead">${autoLink(linkTerms(bi(k(b.lead))), own)}</p>`;
     if (b.h) return `<h2 class="lsn-h">${bi(k(b.h))}</h2>`;
-    if (b.p) return `<p class="lsn-p">${linkTerms(bi(k(b.p)))}</p>`;
-    if (b.fig) { fig++; return `<figure class="lsn-fig card" data-act="figZoom">${FIGURES[b.fig](T)}<button class="fig-zoom" data-act="figZoom" aria-label="${esc(T('lsn.zoom'))}" title="${esc(T('lsn.zoom'))}">${I.expand}</button><figcaption><b>${H('lsn.fig', { n: fig })}</b> ${bi(k(b.cap))}</figcaption></figure>`; }
+    if (b.p) return `<p class="lsn-p">${autoLink(linkTerms(bi(k(b.p))), own)}</p>`;
+    if (b.fig) { fig++; return `<figure class="lsn-fig card" data-act="figZoom">${figLabels(FIGURES[b.fig](T))}<button class="fig-zoom" data-act="figZoom" aria-label="${esc(T('lsn.zoom'))}" title="${esc(T('lsn.zoom'))}">${I.expand}</button><figcaption><b>${H('lsn.fig', { n: fig })}</b> ${bi(k(b.cap))}</figcaption></figure>`; }
     if (b.demo) return `<section class="lsn-demo"><h3 class="lsn-demo-h">${I.play}${H('lsn.try')} — ${H('demo.' + b.demo)}</h3><div data-demo="${b.demo}" data-opts='${esc(JSON.stringify(b.opts || {}))}'><div class="loading"><div class="spinner"></div></div></div></section>`;
-    if (b.points) return `<section class="lsn-points"><h2>${I.bulb}${H('lsn.points')}</h2><ol>${Array.from({ length: b.points }, (_, i) => `<li>${linkTerms(bi(k('pt' + (i + 1))))}</li>`).join('')}</ol></section>`;
+    if (b.points) return `<section class="lsn-points"><h2>${I.bulb}${H('lsn.points')}</h2><ol>${Array.from({ length: b.points }, (_, i) => `<li>${autoLink(linkTerms(bi(k('pt' + (i + 1)))), own)}</li>`).join('')}</ol></section>`;
     return '';
   }).join('');
-  const tcard = w => `<button class="lsn-term card" data-act="termPop" data-id="${w.id}" style="--gc:var(--g-${w.group})"><span class="term-row"><span>${termHTML(w)}${enName(w)}</span></span><span class="lsn-term-d">${bi(`w.${w.id}.desc`)}</span></button>`;
+  const tcard = w => `<button class="lsn-term card" data-act="termPop" data-id="${w.id}" style="--gc:var(--g-${w.group})"><span class="term-row"><span>${termHTML(w)}${enNameB(w)}${localName(w)}</span></span>${w.full && w.full !== w.en ? `<span class="fn-mini" lang="en">${boldInitials(w.full)}</span>` : ''}<span class="lsn-term-d">${bi(`w.${w.id}.desc`)}</span></button>`;
   return `<main class="wrap lsn">
     <p class="lsn-tip muted">${I.bulb}${H('lsn.tapTip')}</p>
     ${body}
@@ -1050,13 +1098,61 @@ function figZoom(fig) {
   d.querySelector('[data-act=fzClose]').focus({ preventScroll: true });
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const z = document.getElementById('fz'); if (z) z.remove(); } });
+/* key terms in the figures: Japanese, plus English or the reader's language on a second line (setting figTerm) */
+function figLabels(svg) {
+  const mode = S.settings.figTerm || 'en', loc = mode === 'local' && !['ja', 'easy', 'en'].includes(L());
+  return termLabels(svg, mode === 'local' && !loc ? 'en' : mode, id => loc ? T('nm.' + id) : WORD_BY_ID[id].en);
+}
+/* the term's name in the reader's language (not shown for Japanese and English, which the card already shows) */
+function localName(w) {
+  if (['ja', 'easy', 'en'].includes(L())) return '';
+  const n = T('nm.' + w.id);
+  return n && n !== w.en && n !== w.term && n !== 'nm.' + w.id ? `<span class="loc-name">${esc(n)}</span>` : '';
+}
+/* the formal name of an abbreviation, with the letters that make the short name in bold, and what it means */
+/* English name; for an abbreviation the letters of the short name are in bold */
+const enNameB = w => w.full === w.en ? `<span class="en-name" lang="en">${boldInitials(w.full)}</span>` : enName(w);
+const boldInitials = f => esc(f).split(/(\s+|\/)/).map(p => /^[A-Za-z]/.test(p) && p !== 'with' ? `<b>${p[0]}</b>${p.slice(1)}` : p).join('');
+function fullHTML(w, cls = '') {
+  if (!w.full) return '';
+  return `<div class="full-name ${cls}"><span class="fn-l">${H('words.full')}</span><span class="fn-n" lang="en">${boldInitials(w.full)}</span><span class="fn-d">${bi(`nm.${w.id}.full`)}</span></div>`;
+}
 function termPop(id) {
   const w = WORD_BY_ID[id];
   modal(`<div class="modal-head"><h2 class="term-row">${termHTML(w)}${speakBtn(w)}</h2><button class="icon-btn" data-act="closeModal" aria-label="${esc(T('btn.close'))}">${I.x}</button></div>
-    <div class="modal-body">${enName(w)} ${groupTag(GROUP_BY_ID[w.group])}
-      <p class="desc">${bi(`w.${w.id}.desc`)}</p><p class="tip"><b>${H('words.tip')}</b>${bi(`w.${w.id}.tip`)}</p>
+    <div class="modal-body">${w.full === w.en ? '' : enName(w)}${localName(w)} ${groupTag(GROUP_BY_ID[w.group])}
+      ${fullHTML(w)}
+      <p class="desc">${autoLink(bi(`w.${w.id}.desc`), [w.id])}</p><p class="tip"><b>${H('words.tip')}</b>${autoLink(bi(`w.${w.id}.tip`), [w.id])}</p>
       ${w.lesson && hasPage(w.lesson) && !(S.route.view === 'lesson' && S.route.n === w.lesson) ? `<p><a href="#/lesson/${w.lesson}" data-act="goLesson" data-n="${w.lesson}">${I.book}${H('range.lesson', { n: w.lesson })} ${H('lesson.' + w.lesson)}</a></p>` : ''}
     </div>`);
+}
+
+
+/* ---------- hover card: on a computer, resting the mouse on a term shows a short explanation ---------- */
+let hcTimer = null, hcEl = null;
+function hoverCard(btn) {
+  const w = WORD_BY_ID[btn.dataset.id]; if (!w) return;
+  hideHoverCard();
+  hcEl = document.createElement('div');
+  hcEl.className = 'hcard'; hcEl.setAttribute('role', 'tooltip');
+  hcEl.style.setProperty('--gc', `var(--g-${w.group})`);
+  hcEl.innerHTML = `<div class="hc-term">${termHTML(w)}</div>${w.full ? `<span class="fn-mini" lang="en">${boldInitials(w.full)}</span>` : enName(w)}${localName(w)}<p>${bi(`w.${w.id}.desc`)}</p><span class="hc-more">${H('words.more')}</span>`;
+  document.body.appendChild(hcEl);
+  const r = btn.getBoundingClientRect(), cw = hcEl.offsetWidth, ch = hcEl.offsetHeight;
+  let x = Math.min(Math.max(8, r.left + r.width / 2 - cw / 2), window.innerWidth - cw - 8);
+  let y = r.bottom + 8; if (y + ch > window.innerHeight - 8) y = Math.max(8, r.top - ch - 8);
+  hcEl.style.left = x + 'px'; hcEl.style.top = y + 'px';
+}
+function hideHoverCard() { clearTimeout(hcTimer); if (hcEl) { hcEl.remove(); hcEl = null; } }
+if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.addEventListener('mouseover', e => {
+    const b = e.target.closest && e.target.closest('.tterm[data-id]');
+    if (!b) return;
+    clearTimeout(hcTimer); hcTimer = setTimeout(() => hoverCard(b), 280);
+  });
+  document.addEventListener('mouseout', e => { const b = e.target.closest && e.target.closest('.tterm[data-id]'); if (b && !b.contains(e.relatedTarget)) hideHoverCard(); });
+  document.addEventListener('click', hideHoverCard, true);
+  window.addEventListener('scroll', hideHoverCard, { passive: true });
 }
 
 /* =========================================================
@@ -1147,7 +1243,7 @@ document.addEventListener('change', e => {
     const k = el.dataset.setting;
     S.settings[k] = el.type === 'checkbox' ? el.checked : el.value === '' ? null : el.value;
     saveSettings(S.settings);
-    if (k === 'second' && S.settings.second) loadLang(S.settings.second).then(() => { render(); openSettings(); });
+    if (k === 'second' && S.settings.second) loadText(S.settings.second, 'names').then(() => { render(); openSettings(); });
     else { render(); openSettings(); }
   }
 });
@@ -1176,7 +1272,7 @@ document.addEventListener('keydown', e => {
 });
 
 async function setLang(code) {
-  await loadLang(code);
+  await loadText(code, 'names');
   S.settings.lang = code; saveSettings(S.settings);
   render();
 }
@@ -1189,6 +1285,7 @@ function openSettings() {
     <div class="modal-body form">
       <label class="fld"><span>${H('nav.language')}</span><select data-act="lang">${langOptions(L())}</select></label>
       <label class="fld"><span>${H('set.second')}</span><select data-setting="second"><option value="">${esc(T('set.secondNone'))}</option>${LANGS.filter(l => l.code !== L()).map(l => `<option value="${l.code}" ${s.second === l.code ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select><small class="muted">${H('set.secondTip')}</small></label>
+      <label class="fld"><span>${H('set.figTerm')}</span><select data-setting="figTerm">${[['en', 'set.figJaEn'], ['local', 'set.figJaLocal'], ['ja', 'set.figJa']].map(([v, k]) => `<option value="${v}" ${(s.figTerm || 'en') === v ? 'selected' : ''}>${esc(T(k))}</option>`).join('')}</select><small class="muted">${H('set.figTermTip')}</small></label>
       <div class="fld"><span>${H('set.theme')}</span><div class="seg">${radio('theme', 'auto', T('set.themeAuto'))}${radio('theme', 'light', T('set.themeLight'))}${radio('theme', 'dark', T('set.themeDark'))}</div></div>
       <div class="fld"><span>${H('set.size')}</span><div class="seg">${radio('size', 's', 'A')}${radio('size', 'm', 'A+')}${radio('size', 'l', 'A++')}</div></div>
       <label class="chk"><input type="checkbox" data-setting="furi" ${s.furi !== false ? 'checked' : ''}><span>${H('set.furi')}</span></label>
@@ -1200,7 +1297,7 @@ function openSettings() {
 /* ---------- start ---------- */
 (async function start() {
   S.route = parseRoute();
-  await Promise.all([loadLang('en'), loadLang(L()), S.settings.second ? loadLang(S.settings.second) : null]);
+  await Promise.all([loadText('en', 'names'), loadText(L(), 'names'), S.settings.second ? loadText(S.settings.second, 'names') : null]);
   if (S.join.code && !S.cls) { S.route = { view: 'class' }; history.replaceState(null, '', location.pathname + '#/class'); }
   render();
   if (S.cls) bootClass();

@@ -1151,5 +1151,12 @@ export default {
   "cls.logoutConfirm": "要从此设备退出登录吗？记录会保留在班级中，用昵称和数字再次登录即可继续。",
   "cls.loggedOut": "已退出登录。",
   "cls.synced": "学习记录保存在此设备和班级中。",
-  "cls.leaveTip": "“退出班级”会同时删除保存在班级中的记录。平时请使用“退出登录”。"
+  "cls.leaveTip": "“退出班级”会同时删除保存在班级中的记录。平时请使用“退出登录”。",
+  "words.full": "全称",
+  "set.figTerm": "图中的术语",
+  "set.figJaEn": "日语＋英语",
+  "set.figJaLocal": "日语＋我的语言",
+  "set.figJa": "只显示日语",
+  "set.figTermTip": "课文图中重要术语下方显示的那一行。",
+  "words.more": "点击查看详情",
 };

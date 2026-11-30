@@ -1151,5 +1151,12 @@ export default {
   "cls.logoutConfirm": "Se déconnecter de cet appareil ? Votre progression reste avec la classe ; reconnectez-vous avec votre pseudo et votre numéro pour continuer.",
   "cls.loggedOut": "Vous êtes déconnecté.",
   "cls.synced": "Votre progression est enregistrée sur cet appareil et avec la classe.",
-  "cls.leaveTip": "« Quitter la classe » efface aussi la progression gardée avec la classe. Utilisez normalement « Se déconnecter »."
+  "cls.leaveTip": "« Quitter la classe » efface aussi la progression gardée avec la classe. Utilisez normalement « Se déconnecter ».",
+  "words.full": "Nom complet",
+  "set.figTerm": "Termes dans les schémas",
+  "set.figJaEn": "Japonais + anglais",
+  "set.figJaLocal": "Japonais + ma langue",
+  "set.figJa": "Japonais seulement",
+  "set.figTermTip": "La ligne affichée sous chaque terme clé dans les schémas des leçons.",
+  "words.more": "Cliquez pour en savoir plus",
 };
