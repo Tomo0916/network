@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "Lampu link menyala?",
   "fg.ts3": "Pengaturan IP benar? Ping sampai?",
   "fg.ts4": "Pengaturan aplikasi benar?",
-  "fg.startHere": "Dari bawah ke atas"
+  "fg.startHere": "Dari bawah ke atas",
+  "fg.nEthernet": "Ethernet",
+  "fg.nRouter": "Router",
+  "fg.nSwitch": "Switch",
+  "fg.nHub": "Hub"
 };

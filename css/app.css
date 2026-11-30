@@ -1145,3 +1145,16 @@ a.lref { font-weight: 700; white-space: nowrap; }
   .jr-line { flex: 0 0 10px; min-width: 10px; }
   .jr { padding: 5px 10px; font-size: .78rem; }
 }
+
+/* contents: chapter progress, aligned tags */
+.toc-prog { margin-left: auto; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 600; color: var(--ink-3); }
+.toc-prog i { display: block; width: 64px; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.toc-prog s { display: block; height: 100%; background: var(--ok); border-radius: inherit; }
+.toc-prog.full b { color: var(--ok); }
+.toc-tags .tag.cnt { min-width: 3.4em; justify-content: center; }
+.toc-tags .tag.cnt.none { visibility: hidden; }
+.toc-n { white-space: nowrap; }
+@media (max-width: 560px) {
+  .toc-list li > a, .toc-list li > div { grid-template-columns: 4.6em minmax(0, 1fr) auto; }
+  .toc-prog i { width: 40px; }
+}

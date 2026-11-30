@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "ලින්ක් ලාම්පුව දැල්වී ඇත්ද?",
   "fg.ts3": "IP සැකසුම් නිවැරදිද? ping ළඟා වේද?",
   "fg.ts4": "යෙදුම් සැකසුම් නිවැරදිද?",
-  "fg.startHere": "පහළ සිට ඉහළට"
+  "fg.startHere": "පහළ සිට ඉහළට",
+  "fg.nEthernet": "Ethernet",
+  "fg.nRouter": "රවුටරය",
+  "fg.nSwitch": "ස්විච්",
+  "fg.nHub": "හබ්"
 };

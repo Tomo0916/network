@@ -1136,6 +1136,8 @@ export default {
   "nav.s.words": "Mots",
   "nav.s.practice": "Exercices",
   "nav.s.demos": "Animation",
+  "nav.roadmap": "Feuille de route",
+  "nav.s.roadmap": "Parcours",
   "nav.s.task": "Devoir",
   "practice.sub": "Apprenez les termes avec les cartes, les quiz, le tri et la révision. Choisissez les termes avec la plage ci-dessus.",
   "lsn.tabRead": "Explication",

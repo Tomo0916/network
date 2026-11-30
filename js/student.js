@@ -208,15 +208,15 @@ function stageHTML(i) {
 function navItems() {
   const due = dueWords(S.progress).length;
   const items = [['', I.home, 'home'], ['text', I.book, 'text'], ['words', I.list, 'words'],
-    ['practice', I.quiz, 'practice', due ? `<b class="badge">${due}</b>` : ''], ['demos/' + DEMOS[0], I.play, 'demos']];
+    ['practice', I.quiz, 'practice', due ? `<b class="badge">${due}</b>` : ''], ['demos/' + DEMOS[0], I.play, 'demos'], ['roadmap', I.flag, 'roadmap', '', 'wide']];
   if (S.cls && S.klass && S.klass.task) items.push(['task', I.flag, 'task', taskDone() ? '' : '<b class="badge dot"></b>']);
-  const rv = S.route.view, v = rv === 'lesson' || rv === 'roadmap' ? 'text' : ['cards', 'quiz', 'sort', 'review'].includes(rv) ? 'practice' : rv;
-  return items.map(([r, icon, k, extra = '']) => ({ r, icon, extra, on: v === (r.split('/')[0] || 'home'), full: k === 'task' ? 'cls.task' : 'nav.' + k, short: 'nav.s.' + k }));
+  const rv = S.route.view, v = rv === 'lesson' ? 'text' : ['cards', 'quiz', 'sort', 'review'].includes(rv) ? 'practice' : rv;
+  return items.map(([r, icon, k, extra = '', only = '']) => ({ r, icon, extra, only, on: v === (r.split('/')[0] || 'home'), full: k === 'task' ? 'cls.task' : 'nav.' + k, short: 'nav.s.' + k }));
 }
 function headerHTML() {
   return `<header class="topbar"><div class="topbar-in">
     <a class="brand" href="#/"><span class="brand-mark">${I.net}</span><span class="brand-name">${H('app.name')}</span></a>
-    <nav class="topnav" aria-label="${esc(T('app.name'))}">${navItems().map(n => `<a href="#/${n.r}" class="${n.on ? 'on' : ''}" ${n.on ? 'aria-current="page"' : ''} title="${esc(T(n.full))}">${n.icon}<span class="nl">${H(n.full)}</span><span class="ns">${H(n.short)}</span>${n.extra}</a>`).join('')}</nav>
+    <nav class="topnav" aria-label="${esc(T('app.name'))}">${navItems().map(n => `<a href="#/${n.r}" class="${n.on ? 'on' : ''} ${n.only ? 'only-' + n.only : ''}" ${n.on ? 'aria-current="page"' : ''} title="${esc(T(n.full))}">${n.icon}<span class="nl">${H(n.full)}</span><span class="ns">${H(n.short)}</span>${n.extra}</a>`).join('')}</nav>
     <div class="topbar-right">
       ${langSelect(L(), T('nav.language'))}
       <button class="icon-btn" data-act="settings" aria-label="${esc(T('set.title'))}" title="${esc(T('set.title'))}">${I.gear}</button>
@@ -224,7 +224,7 @@ function headerHTML() {
   </div></header>`;
 }
 function tabbarHTML() {
-  return `<nav class="tabbar" aria-label="${esc(T('app.name'))}">${navItems().map(n => `<a href="#/${n.r}" class="${n.on ? 'on' : ''}" ${n.on ? 'aria-current="page"' : ''} aria-label="${esc(T(n.full))}"><span class="ti">${n.icon}${n.extra}</span><span class="tl">${H(n.short)}</span></a>`).join('')}</nav>`;
+  return `<nav class="tabbar" aria-label="${esc(T('app.name'))}">${navItems().filter(n => !n.only).map(n => `<a href="#/${n.r}" class="${n.on ? 'on' : ''}" ${n.on ? 'aria-current="page"' : ''} aria-label="${esc(T(n.full))}"><span class="ti">${n.icon}${n.extra}</span><span class="tl">${H(n.short)}</span></a>`).join('')}</nav>`;
 }
 function footerHTML() {
   return `<footer class="foot"><span>${H(S.cls && BE.enabled ? 'cls.synced' : 'foot.saved')}</span><span><a href="teacher.html">${H('foot.teacher')}</a> · <a href="https://github.com/Tomo0916/network">GitHub</a></span></footer>`;
@@ -917,14 +917,15 @@ function textHTML() {
   return `<main class="wrap narrow"><div class="page-head"><div><h1 class="page-title">${H('lsn.title')}</h1><p class="muted">${bi('lsn.sub')}</p></div></div>
     ${roadCardHTML()}
     ${textEntryHTML(true)}
-    ${CHAPTERS.map(c => `<section class="card toc"><h2 class="toc-ch"><span class="ch-no">${c.n}</span>${H('ch.' + c.n)}</h2><ol class="toc-list">
+    ${CHAPTERS.map(c => { const all = Array.from({ length: c.to - c.from + 1 }, (_, i) => c.from + i).filter(hasPage), done = all.filter(n => readMap()[n]).length;
+      return `<section class="card toc"><h2 class="toc-ch"><span class="ch-no">${c.n}</span>${H('ch.' + c.n)}<span class="toc-prog ${done === all.length && done ? 'full' : ''}" title="${esc(T('lsn.done'))}"><i><s style="width:${all.length ? Math.round(done / all.length * 100) : 0}%"></s></i><b class="mono">${done} / ${all.length}</b></span></h2><ol class="toc-list">
       ${Array.from({ length: c.to - c.from + 1 }, (_, i) => c.from + i).map(n => {
         const ws = lessonWords(n), page = hasPage(n);
         const inner = `<span class="toc-n">${H('range.lesson', { n })}</span><span class="toc-t">${H('lesson.' + n)}</span>`;
-        const tag = page ? (readMap()[n] ? `<span class="tag ok" title="${esc(T('lsn.done'))}">${I.check}<span class="tg-l">${H('lsn.done')}</span></span>` : `<span class="tag accent" title="${esc(T('lsn.read'))}">${I.book}<span class="tg-l">${H('lsn.read')}</span></span>`) : '';
-        const cnt = ws.length ? `<span class="tag cnt" title="${esc(T('lsn.tabWords'))}: ${ws.length}">${I.list}${ws.length}</span>` : '';
+        const tag = page && readMap()[n] ? `<span class="tag ok" title="${esc(T('lsn.done'))}">${I.check}<span class="tg-l">${H('lsn.done')}</span></span>` : '';
+        const cnt = ws.length ? `<span class="tag cnt" title="${esc(T('lsn.tabWords'))}: ${ws.length}">${I.list}${ws.length}</span>` : '<span class="tag cnt none"></span>';
         return `<li class="${page ? 'has-page' : ''}">${LESSON_NAV.includes(n) ? `<a href="#/lesson/${n}">${inner}<span class="toc-tags">${tag}${cnt}</span></a>` : `<div>${inner}</div>`}</li>`;
-      }).join('')}</ol></section>`).join('')}
+      }).join('')}</ol></section>`; }).join('')}
   </main>`;
 }
 /* the lesson's texts are loaded on first use (reading language, English as the fallback, and the second language) */

@@ -409,7 +409,7 @@ Object.assign(FIGURES, {
       ${txt(30, 42, 'L4', 'small mono b')}${txt(30, 92, 'L3', 'small mono b')}${txt(30, 142, 'L2', 'small mono b')}
       ${box(56, 22, 390, 32, 'TCP / UDP', 'dim')}
       ${box(56, 72, 390, 34, 'IP', 'hl')}
-      ${box(56, 124, 124, 34, term('ethernet'), '')}${box(189, 124, 124, 34, T('fg.wifi'), '')}${box(322, 124, 124, 34, T('fg.otherL2'), 'dim')}
+      ${box(56, 124, 124, 34, T('fg.nEthernet'), '')}${box(189, 124, 124, 34, T('fg.wifi'), '')}${box(322, 124, 124, 34, T('fg.otherL2'), 'dim')}
     </svg>`;
   },
   /* L20: an IP packet (HTML boxes so the labels wrap) */
@@ -744,7 +744,7 @@ Object.assign(FIGURES, {
   },
   /* L7: the 7 layers, with an example each */
   osi7(T) {
-    const ex = ['HTTP · DNS', T('fg.ex6'), T('fg.ex5'), 'TCP · UDP', 'IP', term('ethernet'), T('fg.ex1')];
+    const ex = ['HTTP · DNS', T('fg.ex6'), T('fg.ex5'), 'TCP · UDP', 'IP', T('fg.nEthernet'), T('fg.ex1')];
     return `${svgOpen(470, 270, T('fg.osi7Alt'))}
       ${OSI(T).map((n, i) => `${box(10, 8 + i * 36, 250, 31, `L${7 - i}  ${n}`, '')}${txt(276, 29 + i * 36, ex[i], 'small', 'start')}`).join('')}
     </svg>`;
@@ -779,7 +779,7 @@ Object.assign(FIGURES, {
   },
   /* L9: protocols, layer by layer */
   protoLayers(T) {
-    const R = [['L7', OSI(T)[0], 'HTTP · DNS · SMTP'], ['L4', OSI(T)[3], 'TCP · UDP'], ['L3', OSI(T)[4], 'IP · ICMP · ARP'], ['L2', OSI(T)[5], term('ethernet') + ' · ' + T('fg.wifi')]];
+    const R = [['L7', OSI(T)[0], 'HTTP · DNS · SMTP'], ['L4', OSI(T)[3], 'TCP · UDP'], ['L3', OSI(T)[4], 'IP · ICMP · ARP'], ['L2', OSI(T)[5], T('fg.nEthernet') + ' · ' + T('fg.wifi')]];
     return `${svgOpen(470, 170, T('fg.protoLayersAlt'))}
       ${R.map(([l, n, p], i) => `${box(10, 8 + i * 40, 200, 34, `${l}  ${n}`, 'dim')}${cells(214, 8 + i * 40, 34, [{ w: 246, label: p, cls: 'c1' }])}`).join('')}
     </svg>`;
@@ -837,7 +837,7 @@ Object.assign(FIGURES, {
     const R = [['fg.looksAt', 'MAC', 'IP'], ['fg.connects', 'fg.oneNet', 'fg.betweenNets'], ['fg.layerS', 'L2', 'L3']];
     const v = s => s.startsWith('fg.') ? T(s) : s;
     return `${svgOpen(470, 176, T('fg.routerVsSwAlt'))}
-      ${box(130, 8, 160, 34, term('switch'), 'dev')}${box(300, 8, 160, 34, term('router'), 'dev')}
+      ${box(130, 8, 160, 34, T('fg.nSwitch'), 'dev')}${box(300, 8, 160, 34, T('fg.nRouter'), 'dev')}
       ${R.map(([k, a, b], i) => { const y = 52 + i * 40;
         return `${txt(118, y + 21, T(k), 'small b', 'end')}<g class="ftable"><rect x="130" y="${y}" width="160" height="34"/></g><g class="ftable"><rect x="300" y="${y}" width="160" height="34"/></g>${txt(210, y + 22, v(a), 'small' + (i !== 1 ? ' mono b' : ''))}${txt(380, y + 22, v(b), 'small accent' + (i !== 1 ? ' mono b' : ' b'))}`; }).join('')}
     </svg>`;
@@ -1129,10 +1129,10 @@ Object.assign(FIGURES, {
   },
   /* L44: the seven layers at a glance */
   osiSummary(T) {
-    const R = [['L7–5', T('fg.data'), 'HTTP · DNS', T('fg.server')], ['L4', T('fg.segS'), 'TCP · UDP', '—'], ['L3', T('fg.pktS'), 'IP · ICMP', term('router')], ['L2', T('fg.frame'), term('ethernet'), term('switch')], ['L1', T('fg.bitS'), T('fg.ex1'), term('hub')]];
+    const R = [['L7–5', T('fg.data'), 'HTTP · DNS', T('fg.server')], ['L4', T('fg.segS'), 'TCP · UDP', '—'], ['L3', T('fg.pktS'), 'IP · ICMP', T('fg.nRouter')], ['L2', T('fg.frame'), T('fg.nEthernet'), T('fg.nSwitch')], ['L1', T('fg.bitS'), T('fg.ex1'), T('fg.nHub')]];
     return `${svgOpen(470, 236, T('fg.osiSummaryAlt'))}
       ${cells(10, 6, 30, [{ w: 60, label: '', cls: 'c0' }, { w: 110, label: T('fg.unitS'), cls: 'c1 tiny' }, { w: 150, label: T('fg.proto'), cls: 'c2 tiny' }, { w: 130, label: T('fg.deviceS'), cls: 'c3 tiny' }])}
-      ${R.map(([l, u, p, d], i) => { const y = 40 + i * 38; return `<g class="ftable"><rect x="10" y="${y}" width="450" height="34"/></g>${txt(40, y + 22, l, 'small mono b')}${txt(125, y + 22, u, 'small')}${txt(245, y + 22, p, 'small')}${txt(395, y + 22, d, 'small')}`; }).join('')}
+      ${R.map(([l, u, p, d], i) => { const y = 40 + i * 38; return `<g class="ftable"><rect x="10" y="${y}" width="450" height="34"/></g>${txt(40, y + 22, l, 'small mono b')}${txt(125, y + 22, u.charAt(0).toUpperCase() + u.slice(1), 'small')}${txt(245, y + 22, p, 'small')}${txt(395, y + 22, d, 'small')}`; }).join('')}
     </svg>`;
   },
   /* L44: check from the bottom layer up */

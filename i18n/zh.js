@@ -1136,6 +1136,8 @@ export default {
   "nav.s.words": "术语",
   "nav.s.practice": "练习",
   "nav.s.demos": "动画",
+  "nav.roadmap": "学习路线",
+  "nav.s.roadmap": "学习路线",
   "nav.s.task": "作业",
   "practice.sub": "用单词卡、测验、分类和复习来掌握术语。可以用上方的“范围”选择要练习的术语。",
   "lsn.tabRead": "讲解",

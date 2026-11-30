@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "লিংক বাতি জ্বলছে?",
   "fg.ts3": "IP সেটিং ঠিক? ping পৌঁছায়?",
   "fg.ts4": "অ্যাপের সেটিং ঠিক?",
-  "fg.startHere": "নিচ থেকে ওপরে"
+  "fg.startHere": "নিচ থেকে ওপরে",
+  "fg.nEthernet": "ইথারনেট",
+  "fg.nRouter": "রাউটার",
+  "fg.nSwitch": "সুইচ",
+  "fg.nHub": "হাব"
 };

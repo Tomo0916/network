@@ -1135,6 +1135,8 @@ export default {
   "nav.s.words": "ことば",
   "nav.s.practice": "{練習|れんしゅう}",
   "nav.s.demos": "アニメ",
+  "nav.roadmap": "ロードマップ",
+  "nav.s.roadmap": "ロードマップ",
   "nav.s.task": "{課題|かだい}",
   "practice.sub": "{単語|たんご}カード・クイズ・{仕分|しわ}け・{復習|ふくしゅう}で、ことばを おぼえます。{上|うえ}の「はんい」で、{練習|れんしゅう}する ことばを えらべます。",
   "lsn.tabRead": "{説明|せつめい}",

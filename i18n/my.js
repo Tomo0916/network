@@ -1136,6 +1136,8 @@ export default {
   "nav.s.words": "စကားလုံး",
   "nav.s.practice": "လေ့ကျင့်",
   "nav.s.demos": "လှုပ်ရှားပုံ",
+  "nav.roadmap": "Roadmap",
+  "nav.s.roadmap": "Roadmap",
   "nav.s.task": "အိမ်စာ",
   "practice.sub": "ကတ်၊ ပဟေဠိ၊ အုပ်စုခွဲ၊ ပြန်လေ့ကျင့်ခြင်းဖြင့် စကားလုံး သင်ယူပါ။ အပေါ်ရှိ အပိုင်းအခြားဖြင့် စကားလုံး ရွေးနိုင်သည်။",
   "lsn.tabRead": "ရှင်းလင်းချက်",

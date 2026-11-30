@@ -1135,6 +1135,8 @@ export default {
   "nav.s.words": "用語",
   "nav.s.practice": "練習",
   "nav.s.demos": "アニメ",
+  "nav.roadmap": "ロードマップ",
+  "nav.s.roadmap": "ロードマップ",
   "nav.s.task": "課題",
   "practice.sub": "単語カード・クイズ・仕分け・復習で、用語を身につけます。上の「範囲」で、練習する用語を選べます。",
   "lsn.tabRead": "解説",

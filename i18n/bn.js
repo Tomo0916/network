@@ -1136,6 +1136,8 @@ export default {
   "nav.s.words": "শব্দ",
   "nav.s.practice": "অনুশীলন",
   "nav.s.demos": "অ্যানিমেশন",
+  "nav.roadmap": "রোডম্যাপ",
+  "nav.s.roadmap": "রোডম্যাপ",
   "nav.s.task": "কাজ",
   "practice.sub": "কার্ড, কুইজ, বাছাই ও পুনরালোচনায় শব্দ শিখুন। উপরের পরিসর থেকে শব্দ বেছে নিন।",
   "lsn.tabRead": "ব্যাখ্যা",

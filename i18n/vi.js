@@ -1136,6 +1136,8 @@ export default {
   "nav.s.words": "Từ vựng",
   "nav.s.practice": "Luyện tập",
   "nav.s.demos": "Hoạt hình",
+  "nav.roadmap": "Lộ trình",
+  "nav.s.roadmap": "Lộ trình",
   "nav.s.task": "Bài tập",
   "practice.sub": "Học thuật ngữ bằng thẻ, câu đố, phân loại và ôn tập. Chọn thuật ngữ bằng phạm vi ở trên.",
   "lsn.tabRead": "Giải thích",

@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "Đèn liên kết có sáng?",
   "fg.ts3": "Cài đặt IP đúng? ping có tới?",
   "fg.ts4": "Cài đặt ứng dụng đúng?",
-  "fg.startHere": "Từ dưới lên"
+  "fg.startHere": "Từ dưới lên",
+  "fg.nEthernet": "Ethernet",
+  "fg.nRouter": "Router",
+  "fg.nSwitch": "Switch",
+  "fg.nHub": "Hub"
 };

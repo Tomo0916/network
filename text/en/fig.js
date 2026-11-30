@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "Is the link light on?",
   "fg.ts3": "IP settings right? Does ping reach?",
   "fg.ts4": "Are the app settings right?",
-  "fg.startHere": "From the bottom up"
+  "fg.startHere": "From the bottom up",
+  "fg.nEthernet": "Ethernet",
+  "fg.nRouter": "Router",
+  "fg.nSwitch": "Switch",
+  "fg.nHub": "Hub"
 };

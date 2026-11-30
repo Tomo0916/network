@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "Le voyant de liaison est-il allumé ?",
   "fg.ts3": "Réglages IP justes ? ping passe ?",
   "fg.ts4": "Réglages de l'appli justes ?",
-  "fg.startHere": "Du bas vers le haut"
+  "fg.startHere": "Du bas vers le haut",
+  "fg.nEthernet": "Ethernet",
+  "fg.nRouter": "Routeur",
+  "fg.nSwitch": "Switch",
+  "fg.nHub": "Hub"
 };

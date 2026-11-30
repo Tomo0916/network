@@ -1136,6 +1136,8 @@ export default {
   "nav.s.words": "शब्द",
   "nav.s.practice": "अभ्यास",
   "nav.s.demos": "एनिमेसन",
+  "nav.roadmap": "रोडम्याप",
+  "nav.s.roadmap": "रोडम्याप",
   "nav.s.task": "गृहकार्य",
   "practice.sub": "कार्ड, क्विज, वर्गीकरण र दोहोर्याइबाट शब्द सिक्नुहोस्। माथिको दायराबाट शब्द छान्न सकिन्छ।",
   "lsn.tabRead": "व्याख्या",

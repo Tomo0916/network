@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "Link မီး လင်းသလား?",
   "fg.ts3": "IP setting မှန်? ping ရောက်?",
   "fg.ts4": "App setting မှန်သလား?",
-  "fg.startHere": "အောက်မှ အပေါ်"
+  "fg.startHere": "အောက်မှ အပေါ်",
+  "fg.nEthernet": "Ethernet",
+  "fg.nRouter": "Router",
+  "fg.nSwitch": "Switch",
+  "fg.nHub": "Hub"
 };

@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "リンクランプはついている？",
   "fg.ts3": "IP設定は正しい？ pingは届く？",
   "fg.ts4": "アプリの設定は正しい？",
-  "fg.startHere": "下から順に"
+  "fg.startHere": "下から順に",
+  "fg.nEthernet": "イーサネット",
+  "fg.nRouter": "ルーター",
+  "fg.nSwitch": "スイッチ",
+  "fg.nHub": "ハブ"
 };

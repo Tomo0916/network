@@ -1136,6 +1136,8 @@ export default {
   "nav.s.words": "Kata",
   "nav.s.practice": "Latihan",
   "nav.s.demos": "Animasi",
+  "nav.roadmap": "Peta jalan",
+  "nav.s.roadmap": "Peta jalan",
   "nav.s.task": "Tugas",
   "practice.sub": "Pelajari istilah dengan kartu, kuis, pengelompokan, dan ulangan. Pilih istilah dengan rentang di atas.",
   "lsn.tabRead": "Penjelasan",

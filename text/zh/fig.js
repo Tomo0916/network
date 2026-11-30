@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "链路指示灯亮了吗？",
   "fg.ts3": "IP设置正确吗？ping能通吗？",
   "fg.ts4": "应用设置正确吗？",
-  "fg.startHere": "从下往上"
+  "fg.startHere": "从下往上",
+  "fg.nEthernet": "以太网",
+  "fg.nRouter": "路由器",
+  "fg.nSwitch": "交换机",
+  "fg.nHub": "集线器"
 };

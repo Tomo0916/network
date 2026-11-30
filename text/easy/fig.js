@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "リンクランプは ついている？",
   "fg.ts3": "IPの せっていは ただしい？ pingは とどく？",
   "fg.ts4": "アプリの せっていは ただしい？",
-  "fg.startHere": "したから じゅんばんに"
+  "fg.startHere": "したから じゅんばんに",
+  "fg.nEthernet": "イーサネット",
+  "fg.nRouter": "ルーター",
+  "fg.nSwitch": "スイッチ",
+  "fg.nHub": "ハブ"
 };

@@ -1136,6 +1136,8 @@ export default {
   "nav.s.words": "වචන",
   "nav.s.practice": "පුහුණුව",
   "nav.s.demos": "සජීවිකරණ",
+  "nav.roadmap": "මාර්ග සිතියම",
+  "nav.s.roadmap": "මාර්ග සිතියම",
   "nav.s.task": "පැවරුම",
   "practice.sub": "කාඩ්, ප්‍රශ්නාවලි, වර්ගීකරණය සහ පුනරීක්ෂණයෙන් වචන ඉගෙන ගන්න. ඉහළ පරාසයෙන් වචන තෝරන්න.",
   "lsn.tabRead": "පැහැදිලි කිරීම",

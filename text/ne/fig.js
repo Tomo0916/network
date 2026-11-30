@@ -355,5 +355,9 @@ export default {
   "fg.ts2": "लिङ्क बत्ती बलेको छ?",
   "fg.ts3": "IP सेटिङ सही? ping पुग्छ?",
   "fg.ts4": "एपको सेटिङ सही?",
-  "fg.startHere": "तलबाट माथि"
+  "fg.startHere": "तलबाट माथि",
+  "fg.nEthernet": "इथरनेट",
+  "fg.nRouter": "राउटर",
+  "fg.nSwitch": "स्विच",
+  "fg.nHub": "हब"
 };
