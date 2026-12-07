@@ -1207,3 +1207,16 @@ svg tspan.ftr { font-size: .74em; font-weight: 500; fill-opacity: .78; font-fami
 .sn-bits .b { flex: 1 1 0; min-width: 0; width: auto; max-width: 1.25em; }
 @media (max-width: 860px) { .demo.sn-wide { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .sn-stage { padding: 12px 10px; } .sn-bits { font-size: .74rem; } .sn-bits .b.dot { margin-right: 3px; } }
+/* teacher: access history */
+.tc-mem-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; }
+.tc-members .seen { color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 6.5em; }
+.acc-dots { display: inline-flex; gap: 2px; align-items: center; }
+.acc-dots i { width: 8px; height: 8px; border-radius: 2px; background: var(--line); }
+.acc-dots i.on { background: var(--ok); }
+.tc-members li.idle { opacity: .6; }
+.tc-members li.idle .seen { color: var(--bad); }
+.idle-h { font-size: .85rem; color: var(--ink-2); margin: 14px 0 6px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.live-tbl th.nm .seen { display: block; font-weight: 400; font-size: .7rem; color: var(--ink-2); }
+.live-tbl tr.idle th, .live-tbl tr.idle td { opacity: .55; }
+.live-tbl tr.idle th.nm .seen { color: var(--bad); }
+.live-tbl tr.idle-sep td { text-align: left; font-size: .75rem; color: var(--ink-2); background: var(--surface-2); padding: 4px 8px; }

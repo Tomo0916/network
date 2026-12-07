@@ -187,7 +187,7 @@ function testHTML() {
  * C.cur = the open class; C.all = every answer of the class; C.view = what the live table shows:
  *   'task' (the assignment) or a quick test's id. In a table the first answer per question counts.
  * ========================================================= */
-const C = { sort: (() => { try { return localStorage.getItem('netw.tcSort') || 'join'; } catch (e) { return 'join'; } })(), all: [], view: 'task', qdraft: { range: 'all', mode: 'mix', n: 5, min: 5 }, slide: null, id: null, ready: false, session: null, teacher: null, classes: null, cur: null, members: [], pins: {}, att: [], err: '', busy: false, draft: null, hide: false, unwatch: null, status: '' };
+const C = { sort: (() => { try { return localStorage.getItem('netw.tcSort') || 'join'; } catch (e) { return 'join'; } })(), all: [], view: 'task', qdraft: { range: 'all', mode: 'mix', n: 5, min: 5 }, slide: null, id: null, ready: false, session: null, teacher: null, classes: null, cur: null, members: [], access: [], idle: (() => { try { return +localStorage.getItem('netw.tcIdle') || 7; } catch (e) { return 7; } })(), pins: {}, att: [], err: '', busy: false, draft: null, hide: false, unwatch: null, status: '' };
 const pad = n => String(n).padStart(2, '0');
 const hhmm = iso => { const d = new Date(iso); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const newSeed = () => { const d = new Date(); return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.random().toString(36).slice(2, 5)}`; };
@@ -226,7 +226,8 @@ async function openClass(id) {
   }, () => loadMembers().then(() => { drawTable(); drawMembers(); }), st => { C.status = st; const b = document.getElementById('rt-status'); if (b) b.outerHTML = rtStatus(); }).catch(() => null);
 }
 async function loadMembers() {
-  C.members = await BE.members(C.cur.id);
+  const from = new Date(Date.now() - 27 * 864e5).toLocaleDateString('sv', { timeZone: 'Asia/Tokyo' });
+  [C.members, C.access] = await Promise.all([BE.members(C.cur.id), BE.accessLog(C.cur.id, from).catch(() => [])]);
   try { C.pins = Object.fromEntries((await BE.pinStatus(C.cur.id)).map(p => [p.user_id, p])); } catch (e) { C.pins = {}; }
 }
 async function loadAttempts() { C.all = await BE.attempts(C.cur.id); }
@@ -412,6 +413,41 @@ function rtStatus() {
   const on = C.status === 'SUBSCRIBED';
   return `<span id="rt-status" class="rt ${on ? 'on' : ''}">${on ? H('tc.rtOn') : H('tc.rtOff')}</span>`;
 }
+/* ---------- access history: who opened the app lately (supabase/network-access.sql) ----------
+ * last access = net_members.last_seen_at, or (before the SQL was run) the last answer / the day they joined.
+ * Students with no access for C.idle days go to the bottom of every list. */
+const IDLE_OPTS = [3, 7, 14, 30];
+const jstDay = t => new Date(t).toLocaleDateString('sv', { timeZone: 'Asia/Tokyo' });
+let seenCache = null;
+function seenMap() {
+  const key = `${C.members.length}|${C.access.length}|${C.all.length}|${C.members.map(m => m.last_seen_at || '').join()}`;
+  if (seenCache && seenCache.key === key) return seenCache.map;
+  const map = {};
+  const up = (u, t) => { const x = Date.parse(t) || 0; if (x > (map[u] || 0)) map[u] = x; };
+  for (const m of C.members) { up(m.user_id, m.joined_at); up(m.user_id, m.last_seen_at); }
+  for (const a of C.access) up(a.user_id, a.last_at);
+  for (const a of C.all) up(a.user_id, a.created_at);
+  seenCache = { key, map };
+  return map;
+}
+const lastSeen = m => seenMap()[m.user_id] || 0;
+const isIdle = m => Date.now() - lastSeen(m) > C.idle * 864e5;
+function seenText(t) {
+  if (!t) return H('tc.seenNever');
+  const hm = new Date(t).toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' });
+  const d = Math.round((Date.parse(jstDay(Date.now())) - Date.parse(jstDay(t))) / 864e5);
+  return d <= 0 ? H('tc.seenToday', { t: hm }) : d === 1 ? H('tc.seenYday', { t: hm }) : H('tc.seenDays', { n: d });
+}
+/* the last 14 days as dots: filled = opened the app that day */
+function accessDots(m) {
+  const by = {}; for (const a of C.access) if (a.user_id === m.user_id) by[a.day] = a;
+  for (const a of C.all) if (a.user_id === m.user_id) { const d = jstDay(a.created_at); if (!by[d]) by[d] = { hits: 1 }; }
+  return `<span class="acc-dots" title="${esc(T('tc.access14'))}">${Array.from({ length: 14 }, (_, i) => { const d = jstDay(Date.now() - (13 - i) * 864e5), a = by[d];
+    return `<i class="${a ? 'on' : ''}" title="${d.slice(5).replace('-', '/')}${a ? ' · ' + esc(T('tc.hits', { n: a.hits || 1 })) : ''}"></i>`; }).join('')}</span>`;
+}
+/* recent first, the idle ones at the bottom (keeps the order inside each group) */
+const activeFirst = (list, get = x => x) => { const a = list.filter(x => !isIdle(get(x))), b = list.filter(x => isIdle(get(x))); return { a, b }; };
+const idleSelect = () => `<label class="sort-sel"><span class="muted small">${H('tc.idleSel')}</span><select data-act="tcIdle">${IDLE_OPTS.map(n => `<option value="${n}" ${C.idle === n ? 'selected' : ''}>${esc(T('tc.idleOpt', { n }))}</option>`).join('')}</select></label>`;
 function tableHTML() {
   const vd = viewData();
   if (!vd) return `<p class="muted">${H('tc.noTask')}</p>`;
@@ -428,11 +464,14 @@ function tableHTML() {
     name: (a, b) => a.m.nickname.localeCompare(b.m.nickname, 'ja') || a.i - b.i,
     progress: (a, b) => b.done - a.done || b.ok - a.ok || a.i - b.i,
     rate: (a, b) => b.rate - a.rate || b.done - a.done || a.i - b.i,
-    low: (a, b) => (a.done ? a.rate : 2) - (b.done ? b.rate : 2) || b.done - a.done || a.i - b.i
+    low: (a, b) => (a.done ? a.rate : 2) - (b.done ? b.rate : 2) || b.done - a.done || a.i - b.i,
+    recent: (a, b) => lastSeen(b.m) - lastSeen(a.m) || a.i - b.i
   }[C.sort] || ((a, b) => a.i - b.i);
   const pc = r => r < 0 ? '' : ` <span class="muted">${Math.round(r * 100)}%</span>`;
-  const rows = stats.slice().sort(by).map(({ m, i, u, done, ok, rate }) =>
-    `<tr><th class="nm">${C.hide ? '#' + (i + 1) : esc(m.nickname)}</th><td class="num">${done === qs.length ? I.check : `${done}/${qs.length}`}</td><td class="num">${ok}/${done}${pc(rate)}</td>${qs.map((q, p) => `<td class="${p in u ? (u[p] ? 'ok' : 'ng') : ''}">${p in u ? (u[p] ? '○' : '×') : ''}</td>`).join('')}</tr>`).join('');
+  const g = activeFirst(stats.slice().sort(by), x => x.m), cols = qs.length + 3;
+  const row = idle => ({ m, i, u, done, ok, rate }) =>
+    `<tr class="${idle ? 'idle' : ''}"><th class="nm">${C.hide ? '#' + (i + 1) : esc(m.nickname)}${C.hide ? '' : `<small class="seen">${seenText(lastSeen(m))}</small>`}</th><td class="num">${done === qs.length ? I.check : `${done}/${qs.length}`}</td><td class="num">${ok}/${done}${pc(rate)}</td>${qs.map((q, p) => `<td class="${p in u ? (u[p] ? 'ok' : 'ng') : ''}">${p in u ? (u[p] ? '○' : '×') : ''}</td>`).join('')}</tr>`;
+  const rows = g.a.map(row(false)).join('') + (g.b.length ? `<tr class="idle-sep"><td colspan="${cols}">${H('tc.idleHead', { n: C.idle, c: g.b.length })}</td></tr>` + g.b.map(row(true)).join('') : '');
   const rate = qs.map((q, p) => { const v = C.members.map(m => (first[m.user_id] || {})[p]).filter(x => x !== undefined); return v.length ? Math.round(v.filter(Boolean).length / v.length * 100) : null; });
   const head = qs.map((q, p) => { const w = WORD_BY_ID[q.id]; return `<th title="${esc(w.term)} · ${esc(T('quiz.' + q.type))}"><button class="qhead-btn" data-act="tcSlide" data-p="${p}"><span class="qn">${p + 1}</span><span class="qt">${esc(w.term)}</span></button></th>`; }).join('');
   const all = stats.reduce((a, x) => ({ ok: a.ok + x.ok, done: a.done + x.done }), { ok: 0, done: 0 });
@@ -440,7 +479,7 @@ function tableHTML() {
     <tbody>${rows}</tbody>
     <tfoot><tr><th class="nm">${H('tc.rate')}</th><td></td><td class="num">${all.done ? Math.round(all.ok / all.done * 100) + '%' : ''}</td>${rate.map(r => `<td class="rate ${r === null ? '' : r < 50 ? 'low' : r < 80 ? 'mid' : 'high'}">${r === null ? '' : r + '%'}</td>`).join('')}</tr></tfoot></table></div>`;
 }
-const SORTS = ['join', 'progress', 'rate', 'low', 'name'];
+const SORTS = ['join', 'recent', 'progress', 'rate', 'low', 'name'];
 const sortSelect = () => `<label class="sort-sel"><span class="muted small">${H('tc.sort')}</span><select data-act="tcSort">${SORTS.map(k => `<option value="${k}" ${C.sort === k ? 'selected' : ''}>${esc(T('tc.sort.' + k))}</option>`).join('')}</select></label>`;
 /* keep the table's scroll position when it is redrawn (new answers arrive all the time) */
 function keepScroll(fn) {
@@ -451,9 +490,13 @@ function keepScroll(fn) {
 }
 function membersHTML() {
   if (!C.members.length) return `<p class="muted">${H('tc.noStudents')}</p>`;
-  return `<ul class="tc-members">${C.members.map(m => { const p = C.pins[m.user_id];
-    return `<li><b>${esc(m.nickname)}</b><span class="muted small">${p ? (p.locked ? H('tc.pinLocked') : p.has_pin ? H('tc.pinSet') : H('tc.pinNone')) : ''}</span>
-      <button class="linkbtn" data-act="tcPin" data-u="${m.user_id}">${I.key}${H('tc.newPin')}</button><button class="linkbtn danger" data-act="tcRemove" data-u="${m.user_id}">${H('tc.remove')}</button></li>`; }).join('')}</ul>`;
+  const li = idle => m => { const p = C.pins[m.user_id];
+    return `<li class="${idle ? 'idle' : ''}"><b>${esc(m.nickname)}</b><span class="seen small" title="${esc(T('tc.lastSeen'))}">${seenText(lastSeen(m))}</span>${accessDots(m)}<span class="muted small">${p ? (p.locked ? H('tc.pinLocked') : p.has_pin ? H('tc.pinSet') : H('tc.pinNone')) : ''}</span>
+      <button class="linkbtn" data-act="tcPin" data-u="${m.user_id}">${I.key}${H('tc.newPin')}</button><button class="linkbtn danger" data-act="tcRemove" data-u="${m.user_id}">${H('tc.remove')}</button></li>`; };
+  const g = activeFirst(C.members.slice().sort((a, b) => lastSeen(b) - lastSeen(a)));
+  return `<div class="tc-mem-head">${idleSelect()}<span class="muted small">${H('tc.access14')}</span></div>
+    <ul class="tc-members">${g.a.map(li(false)).join('')}</ul>
+    ${g.b.length ? `<h3 class="idle-h">${H('tc.idleHead', { n: C.idle, c: g.b.length })}</h3><ul class="tc-members">${g.b.map(li(true)).join('')}</ul>` : ''}`;
 }
 const drawTable = () => keepScroll(() => { const el = document.getElementById('live-table'); if (el) el.innerHTML = tableHTML(); });
 const drawMembers = () => { const el = document.getElementById('members'); if (el) el.innerHTML = membersHTML(); };
@@ -527,6 +570,7 @@ document.addEventListener('change', e => {
   const el = e.target;
   if (el.matches('[data-act="tcHide"]')) { C.hide = el.checked; drawTable(); }
   if (el.matches('[data-act="tcView"]')) { C.view = el.value; drawTable(); }
+  if (el.matches('[data-act="tcIdle"]')) { C.idle = +el.value || 7; try { localStorage.setItem('netw.tcIdle', C.idle); } catch (e) {} drawTable(); drawMembers(); }
   if (el.matches('[data-act="tcSort"]')) { C.sort = el.value; try { localStorage.setItem('netw.tcSort', el.value); } catch (e) {} drawTable(); }
   if (el.dataset.q) { C.qdraft[el.dataset.q] = el.dataset.q === 'range' || el.dataset.q === 'mode' ? el.value : Number(el.value); render(); }
   if (el.matches('[data-act="tcOpen"]')) act(async () => keepRow(await BE.updateClass(C.cur.id, { open: el.checked })));

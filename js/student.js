@@ -370,13 +370,16 @@ async function bootClass() {
   await refreshClass();
   if (!S.cls) return;
   pullProgress(S.syncMode || 'merge'); S.syncMode = null;
-  BE.flushAttempts();
+  BE.flushAttempts(); touchSoon(true);
   if (stopWatch) stopWatch();
   BE.watchClass(S.cls.id, () => refreshClass()).then(f => { stopWatch = f; }).catch(() => {});
   clearInterval(pulse);
-  pulse = setInterval(() => { if (document.visibilityState === 'visible') refreshClass(); }, 30000);
+  pulse = setInterval(() => { if (document.visibilityState === 'visible') { refreshClass(); touchSoon(); } }, 30000);
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.cls) { refreshClass(); BE.flushAttempts(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.cls) { refreshClass(); BE.flushAttempts(); touchSoon(); } });
+/* access history for the teacher: when the app is opened or comes back, at most every 5 minutes */
+let lastTouch = 0;
+function touchSoon(force) { if (!S.cls || !BE.enabled || (!force && Date.now() - lastTouch < 300000)) return; lastTouch = Date.now(); BE.touch(S.cls.id); }
 setInterval(() => { if (S.cls && wasLive && !isLive()) { wasLive = false; render(); } }, 15000);   // the live time ran out
 
 function liveBanner() {

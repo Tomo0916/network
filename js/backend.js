@@ -74,6 +74,10 @@ export async function saveProgress(classId, data) {
   const sb = await client(); const s = await session(sb);
   check(await sb.from('net_progress').upsert({ class_id: classId, user_id: s.user.id, data }, { onConflict: 'class_id,user_id' }));
 }
+/** "I am using the app now" (supabase/network-access.sql); quiet when offline or not set up */
+export async function touch(classId) {
+  try { const sb = await client(); const s = await session(sb); if (s) await sb.rpc('net_touch', { p_class: classId }); } catch (e) { /* offline */ }
+}
 /** forget this browser's anonymous account (the class membership stays; log in again with nickname + PIN) */
 export async function signOutDevice() {
   try { const sb = await client(); await sb.auth.signOut({ scope: 'local' }); } catch (e) { /* offline */ }
@@ -156,7 +160,19 @@ export async function startQuick(id, quick, min) { const sb = await client(); re
 export async function extendQuick(id, min) { const sb = await client(); return pinged(id, check(await sb.rpc('net_extend_quick', { p_class: id, p_min: min }))); }
 export async function stopQuick(id) { const sb = await client(); return pinged(id, check(await sb.rpc('net_stop_quick', { p_class: id }))); }
 export async function deleteClass(id) { const sb = await client(); check(await sb.from('net_classes').delete().eq('id', id)); }
-export async function members(classId) { const sb = await client(); return check(await sb.from('net_members').select('user_id, nickname, joined_at').eq('class_id', classId).order('joined_at')); }
+export async function members(classId) {
+  const sb = await client();
+  const r = await sb.from('net_members').select('user_id, nickname, joined_at, last_seen_at').eq('class_id', classId).order('joined_at');
+  if (r.error && notReady(r.error)) return check(await sb.from('net_members').select('user_id, nickname, joined_at').eq('class_id', classId).order('joined_at'));   // network-access.sql not run yet
+  return check(r);
+}
+/** the days each student opened the app (supabase/network-access.sql); [] when not set up */
+export async function accessLog(classId, fromDay) {
+  const sb = await client();
+  const r = await sb.from('net_access').select('user_id, day, first_at, last_at, hits').eq('class_id', classId).gte('day', fromDay).order('day');
+  if (r.error) { if (notReady(r.error)) return []; check(r); }
+  return r.data || [];
+}
 export async function removeMember(classId, userId) { const sb = await client(); check(await sb.from('net_members').delete().eq('class_id', classId).eq('user_id', userId)); }
 export async function pinStatus(classId) { const sb = await client(); return check(await sb.rpc('net_pin_status', { p_class: classId })); }
 export async function teacherSetPin(classId, userId, pin) { const sb = await client(); try { return check(await sb.rpc('net_teacher_set_pin', { p_class: classId, p_user: userId, p_pin: pin })); } catch (e) { throw known(e); } }
