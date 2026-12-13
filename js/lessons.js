@@ -10,6 +10,7 @@
  *   { demo: 'hubswitch', opts: {} }  an animation from js/demos/ (opts are passed to it)
  *   { points: 3 }                    "Key points": ls.<n>.pt1 … pt3
  *   { check: 2 }                     check questions: ls.<n>.c1q (question), c1a (right answer), c1b, c1c (wrong), c1x (why) …
+ *   { help: 1 }                      a card that leads to the binary / subnet help page (#/help) and the drill (#/drill)
  *
  * In a text, [[hub:ハブ]] makes "ハブ" a button that opens the term "hub".
  * After the blocks the page always shows the terms of the lesson and a button to its quiz.
@@ -178,7 +179,7 @@ export const LESSON_PAGES = {
     { check: 2 }
   ],
   21: [
-    { lead: 'lead' },
+    { lead: 'lead' }, { help: 1 },
     { h: 'h1' }, { p: 'p1' }, { fig: 'dotted', cap: 'cap1' },
     { h: 'h2' }, { p: 'p2' }, { fig: 'netHost', cap: 'cap2' },
     { h: 'h3' }, { p: 'p3' }, { demo: 'subnet' },
@@ -188,26 +189,26 @@ export const LESSON_PAGES = {
   22: [
     { lead: 'lead' },
     { h: 'h1' }, { p: 'p1' }, { fig: 'classes', cap: 'cap1' },
-    { h: 'h2' }, { p: 'p2' }, { fig: 'specialAddr', cap: 'cap2' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'specialAddr', cap: 'cap2' }, { help: 1 },
     { h: 'h3' }, { p: 'p3' }, { fig: 'loopbackFig', cap: 'cap3' },
     { points: 3 },
     { check: 2 }
   ],
   23: [
-    { lead: 'lead' },
+    { lead: 'lead' }, { help: 1 },
     { h: 'h1' }, { p: 'p1' }, { fig: 'subnetSplit', cap: 'cap1' },
-    { h: 'h2' }, { p: 'p2' }, { fig: 'maskBits', cap: 'cap2' },
-    { h: 'h3' }, { p: 'p3' }, { fig: 'andCalc', cap: 'cap3' }, { demo: 'subnet' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'maskBits', cap: 'cap2' }, { p: 'p2b' }, { fig: 'maskOctets', cap: 'cap4' },
+    { h: 'h3' }, { p: 'p3' }, { fig: 'andCalc', cap: 'cap3' }, { p: 'p3b' }, { demo: 'subnet' },
     { points: 3 },
-    { check: 2 }
+    { check: 3 }
   ],
   24: [
-    { lead: 'lead' },
+    { lead: 'lead' }, { help: 1 },
     { h: 'h1' }, { p: 'p1' }, { fig: 'classWaste', cap: 'cap1' },
-    { h: 'h2' }, { p: 'p2' }, { fig: 'prefixFig', cap: 'cap2' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'prefixFig', cap: 'cap2' }, { p: 'p2b' },
     { h: 'h3' }, { p: 'p3' }, { fig: 'aggregate', cap: 'cap3' },
     { points: 3 },
-    { check: 2 }
+    { check: 3 }
   ],
   25: [
     { lead: 'lead' },
@@ -370,6 +371,25 @@ export const LESSON_PAGES = {
     { check: 2 }
   ]
 };
+/* =========================================================
+ * Help pages (補習): pages outside the textbook's order, written the same way as a lesson page.
+ * Texts: text/<lang>/<id>.js with keys ls.<id>.*  ·  shown at #/help (bin = binary and subnets, for chapter 3)
+ * ========================================================= */
+export const HELP_PAGES = {
+  bin: [
+    { lead: 'lead' },
+    { h: 'h1' }, { p: 'p1' }, { fig: 'placeValue', cap: 'cap1' }, { demo: 'bits' },
+    { h: 'h2' }, { p: 'p2' }, { fig: 'decToBin', cap: 'cap2' },
+    { h: 'h3' }, { p: 'p3' }, { fig: 'maskOctets', cap: 'cap3' },
+    { h: 'h4' }, { p: 'p4' }, { fig: 'prefixFig', cap: 'cap4' },
+    { h: 'h5' }, { p: 'p5' }, { fig: 'andCalc', cap: 'cap5' }, { p: 'p6' }, { demo: 'subnet' },
+    { points: 4 },
+    { check: 3 }
+  ]
+};
+/* the lessons the help page is for (shown on the page) */
+export const HELP_FOR = { bin: [21, 22, 23, 24] };
+
 export const hasPage = n => !!LESSON_PAGES[n];
 /** lessons that have a page, in order, and the one before / after n */
 export const PAGE_LIST = Object.keys(LESSON_PAGES).map(Number).sort((a, b) => a - b);
@@ -379,7 +399,7 @@ export const nextPage = n => PAGE_LIST.find(x => x > n);
 /** every i18n key the pages use (for tools/check.mjs) */
 export function lessonKeys() {
   const keys = [];
-  for (const [n, blocks] of Object.entries(LESSON_PAGES)) for (const b of blocks) {
+  for (const [n, blocks] of [...Object.entries(LESSON_PAGES), ...Object.entries(HELP_PAGES)]) for (const b of blocks) {
     for (const f of ['lead', 'h', 'p', 'cap']) if (b[f]) keys.push(`ls.${n}.${b[f]}`);
     if (b.points) for (let i = 1; i <= b.points; i++) keys.push(`ls.${n}.pt${i}`);
     if (b.check) for (let i = 1; i <= b.check; i++) for (const f of ['q', 'a', 'b', 'c', 'x']) keys.push(`ls.${n}.c${i}${f}`);

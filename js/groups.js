@@ -41,4 +41,4 @@ export const LESSONS = Array.from({ length: 44 }, (_, i) => i + 1);
 export const chapterOf = lesson => (CHAPTERS.find(c => lesson >= c.from && lesson <= c.to) || {}).n;
 
 /* animations (js/demos/<id>.js) */
-export const DEMOS = ['repeater', 'hubswitch', 'cast', 'frame', 'csmacd', 'subnet', 'arp', 'route'];
+export const DEMOS = ['repeater', 'hubswitch', 'cast', 'frame', 'csmacd', 'bits', 'subnet', 'arp', 'route'];
