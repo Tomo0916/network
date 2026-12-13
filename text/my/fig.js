@@ -359,5 +359,12 @@ export default {
   "fg.nEthernet": "Ethernet",
   "fg.nRouter": "Router",
   "fg.nSwitch": "Switch",
-  "fg.nHub": "Hub"
+  "fg.nHub": "Hub",
+  "fg.placeValueAlt": "8 bit ၏ အလေးချိန် (ဘယ်မှ) မှာ 128, 64, 32, 16, 8, 4, 2 နှင့် 1 ဖြစ်သည်။ 11000000 တွင် 128 နှင့် 64 နေရာ 1 ဖြစ်သည် - 128 + 64 = 192။",
+  "fg.decToBinAlt": "200 မှ 128၊ 64 နှင့် 8 ကို အစဉ်လိုက် နုတ်လျှင် 0 ရောက်သည်။ ထိုနေရာများ 1 - 11001000။",
+  "fg.maskOctetsAlt": "ဘယ်မှ 1 ကို တစ်လုံးစီ တိုးထားသော 8 bit ဂဏန်းများ - 0, 128, 192, 224, 240, 248, 252, 254, 255။",
+  "fg.weight": "အလေးချိန်",
+  "fg.binary": "Binary",
+  "fg.decimal": "ဒဿမ",
+  "fg.onesCol": "1 အရေအတွက်",
 };

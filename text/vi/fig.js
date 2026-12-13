@@ -359,5 +359,12 @@ export default {
   "fg.nEthernet": "Ethernet",
   "fg.nRouter": "Router",
   "fg.nSwitch": "Switch",
-  "fg.nHub": "Hub"
+  "fg.nHub": "Hub",
+  "fg.placeValueAlt": "Trọng số của 8 bit từ trái sang là 128, 64, 32, 16, 8, 4, 2 và 1. Trong 11000000, vị trí 128 và 64 là 1: 128 + 64 = 192.",
+  "fg.decToBinAlt": "Lần lượt trừ 128, 64 và 8 khỏi 200 thì được 0. Các vị trí đó là 1: 11001000.",
+  "fg.maskOctetsAlt": "Các số 8 bit, mỗi lần thêm một số 1 từ bên trái: 0, 128, 192, 224, 240, 248, 252, 254, 255.",
+  "fg.weight": "Trọng số",
+  "fg.binary": "Nhị phân",
+  "fg.decimal": "Thập phân",
+  "fg.onesCol": "Số 1",
 };

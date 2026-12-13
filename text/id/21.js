@@ -2,7 +2,7 @@
 export default {
   "ls.21.lead": "[[ipaddress:Alamat IP]] adalah nomor untuk membedakan perangkat di dalam internetwork. Di sini kita melihat cara menulis alamat IPv4 dan isinya.",
   "ls.21.h1": "32 bit dibagi empat",
-  "ls.21.p1": "Alamat IPv4 panjangnya 32 bit. Tiga puluh dua angka 0 dan 1 sulit dibaca, jadi dibagi menjadi empat kelompok 8 bit, tiap kelompok ditulis dalam desimal, lalu disambung dengan titik. 8 bit dapat menyatakan 0 sampai 255, jadi setiap angka bernilai 0–255.",
+  "ls.21.p1": "Alamat IPv4 panjangnya 32 bit. Tiga puluh dua angka 0 dan 1 sulit dibaca orang, jadi dibagi menjadi empat kelompok 8 bit, tiap kelompok ditulis sebagai bilangan desimal, lalu disambung dengan titik. 8 bit dapat menyatakan bilangan 0 (00000000) sampai 255 (11111111), jadi setiap angka dari keempatnya bernilai antara 0 dan 255. Halaman bantuan menjelaskan cara mengubah biner ke desimal langkah demi langkah.",
   "ls.21.cap1": "Jika ditulis dalam biner, 192.168.1.10 menjadi empat kelompok 8 bit.",
   "ls.21.h2": "Bagian jaringan dan bagian host",
   "ls.21.p2": "Alamat IP terbagi menjadi bagian depan dan bagian belakang. Bagian depan adalah [[netpart:bagian jaringan]] yang menunjukkan jaringan mana. Bagian belakang adalah [[hostpart:bagian host]] yang menunjukkan perangkat mana di jaringan itu. Perangkat di jaringan yang sama memiliki bagian jaringan yang sama.",
