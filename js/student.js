@@ -5,7 +5,7 @@
  *          #/words        word list          #/cards   flashcards
  *          #/quiz         4-choice quiz      #/sort    sorting game
  *          #/review       today's review     #/demos/<id>  animations
- *          #/class        join a class       #/task    the class assignment   #/quick  the quick test
+ *          #/class        join a class       #/task    the class assignment   #/quick  the quick test   #/battle  the quiz battle
  *          #/text         the textbook contents (lessons)   #/lesson/<n>  the explanation page of a lesson
  *          #/help         help page: binary and subnets (補習)   #/drill   binary and subnet drill
  * URL options:  ?lang=vi   ?range=lesson-13   ?present=1   ?class=<class code>
@@ -24,6 +24,7 @@ import { Store, loadSettings, saveSettings, loadProgress, saveProgress, recordAn
 import * as BE from './backend.js';
 import { I, applySettings, langSelect, langOptions, modal, closeModal, seededRandom, toast, shuffle } from './ui.js';
 import { termHTML, enName, rangeLabel as rangeLabelOf, rangeOptions, speakBtn as speakBtnOf, speak, canSpeak, choiceHTML } from './common.js';
+import { installBattle, battleHTML, battleBanner, battleChanged, battleBoard, battleKey, battleOf } from './battle-st.js';
 
 const S = {
   settings: loadSettings(null),
@@ -44,7 +45,7 @@ const qs = new URLSearchParams(location.search);
 if (qs.get('present') === '1') S.settings.presenter = true;
 if (isRange(qs.get('range'))) { S.settings.range = qs.get('range'); saveSettings(S.settings); }
 if (!isRange(S.settings.range)) S.settings.range = 'all';
-if (qs.get('class')) S.join.code = qs.get('class').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+if (qs.get('class')) S.join.code = qs.get('class').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
 
 const app = document.getElementById('app');
 const L = () => S.settings.lang;
@@ -79,7 +80,7 @@ function rangeSelect() {
 /* ---------- routing ---------- */
 function parseRoute() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
-  if (['words', 'cards', 'quiz', 'sort', 'review', 'class', 'task', 'quick', 'practice'].includes(h[0])) return { view: h[0] };
+  if (['words', 'cards', 'quiz', 'sort', 'review', 'class', 'task', 'quick', 'practice', 'battle'].includes(h[0])) return { view: h[0] };
   if (h[0] === 'demos') return { view: 'demos', id: DEMOS.includes(h[1]) ? h[1] : DEMOS[0] };
   if (h[0] === 'text') return { view: 'text' };
   if (h[0] === 'help') return { view: 'help', id: HELP_PAGES[h[1]] ? h[1] : 'bin' };
@@ -106,13 +107,13 @@ window.addEventListener('hashchange', () => {
 function render() {
   applySettings(S.settings, htmlLang(L()));
   const v = S.route.view;
-  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, text: textHTML, lesson: lessonView, practice: practiceHTML, roadmap: roadmapView, help: helpView, drill: drillHTML }[v]();
-  document.title = (v === 'home' ? '' : (v === 'lesson' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'roadmap' ? 'rd.title' : v === 'help' ? 'help.title' : v === 'drill' ? 'dr.title' : 'nav.' + v)) + ' · ') + T('app.name');
+  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, battle: battleHTML, text: textHTML, lesson: lessonView, practice: practiceHTML, roadmap: roadmapView, help: helpView, drill: drillHTML }[v]();
+  document.title = (v === 'home' ? '' : (v === 'lesson' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'battle' ? 'bt.title' : v === 'roadmap' ? 'rd.title' : v === 'help' ? 'help.title' : v === 'drill' ? 'dr.title' : 'nav.' + v)) + ' · ') + T('app.name');
   /* an animation keeps running (and keeps its state, e.g. a switch's MAC table) when the page is drawn again
      for the same page and language, e.g. after a class update */
   const keep = new Map();
   app.querySelectorAll('[data-demo-key]').forEach(el => keep.set(el.dataset.demoKey, el));
-  app.innerHTML = headerHTML() + liveBanner() + body + footerHTML() + tabbarHTML();
+  app.innerHTML = headerHTML() + liveBanner() + battleBanner() + body + footerHTML() + tabbarHTML();
   const slots = v === 'demos' ? [...app.querySelectorAll('#demo-root')] : v === 'lesson' || v === 'help' ? [...app.querySelectorAll('[data-demo]')] : [];
   slots.forEach((el, i) => {
     const id = v === 'demos' ? S.route.id : el.dataset.demo, key = `${location.hash}|${i}|${id}|${L()}`;
@@ -355,8 +356,10 @@ async function refreshClass() {
   try {
     const row = await BE.getClass(S.cls.id);
     if (!row) { forgetClass(); toast(T('cls.removed')); render(); return; }
-    const before = JSON.stringify(S.klass);
+    const before = JSON.stringify(S.klass), prevBt = battleOf();
     S.klass = row;
+    battleChanged(prevBt);
+    if (S.route.view === 'battle') { if (JSON.stringify(S.klass) !== before) render(); return; }
     if (row.name !== S.cls.name) { S.cls.name = row.name; Store.set('netw.class', S.cls); }
     const live = isLive();
     /* the teacher has just started the class: open the assignment (once) */
@@ -377,7 +380,7 @@ async function bootClass() {
   pullProgress(S.syncMode || 'merge'); S.syncMode = null;
   BE.flushAttempts(); touchSoon(true);
   if (stopWatch) stopWatch();
-  BE.watchClass(S.cls.id, () => refreshClass()).then(f => { stopWatch = f; }).catch(() => {});
+  BE.watchClass(S.cls.id, () => refreshClass(), battleBoard).then(f => { stopWatch = f; }).catch(() => {});
   clearInterval(pulse);
   pulse = setInterval(() => { if (document.visibilityState === 'visible') { refreshClass(); touchSoon(); } }, 30000);
 }
@@ -410,6 +413,7 @@ function classCardHTML() {
       <a class="btn ${done ? 'btn-ghost' : 'btn-primary'}" href="#/task">${I.flag}${H(done ? 'cls.taskAgain' : 'cls.taskStart')}</a></div>`
       : `<p class="muted">${H('cls.noTask')}</p>`}
     ${!qk && Object.values(Store.get('netw.quicks', {})).some(r => r.def) ? `<a class="linkbtn" href="#/quick">${I.flag}${H('cls.qtPast')}</a>` : ''}
+    ${battleOf() ? `<a class="btn btn-primary quick-go" href="#/battle">${I.flag}${H('bt.title')}</a>` : ''}
   </section>`;
 }
 const pinInput = () => `<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>`;
@@ -429,7 +433,7 @@ function classHTML() {
   const J = S.join;
   return `<main class="wrap narrow"><div class="page-head"><div><h1 class="page-title">${H(J.resume ? 'cls.resumeTitle' : 'cls.join')}</h1><p class="muted">${bi(J.resume ? 'cls.resumeSub' : 'cls.joinSub')}</p></div></div>
     <form class="card panel form" id="join-form" autocomplete="off">
-      <label class="fld"><span>${H('cls.code')}</span><input name="code" value="${esc(J.code)}" maxlength="8" autocapitalize="characters" class="mono up" required></label>
+      <label class="fld"><span>${H('cls.code')}</span><input name="code" value="${esc(J.code)}" maxlength="12" autocapitalize="characters" class="mono up" required></label>
       <label class="fld"><span>${H('cls.nick')}</span><input name="nick" maxlength="30" value="${esc(J.nick || '')}" required><small class="muted">${H(J.resume ? 'cls.nickSame' : 'cls.nickTip')}</small></label>
       <label class="fld"><span>${H('cls.pin')}</span>${pinInput()}<small class="muted">${H(J.resume ? 'cls.pinSame' : 'cls.pinTip')}</small></label>
       ${J.err ? `<p class="err" role="alert">${J.err}</p>` : ''}
@@ -1147,8 +1151,8 @@ function drillHTML() {
   let input = '';
   if (q.kind === 'num') input = `<div class="dr-num"><input id="dr-num" class="mono" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="${esc(D.given)}" ${a !== null ? 'disabled' : ''} aria-label="${esc(T('dr.input'))}" placeholder="${esc(T('dr.input'))}">
       ${a === null ? `<button class="btn btn-primary" data-act="drillCheck">${H('dr.check')}</button>` : ''}</div>`;
-  if (q.kind === 'bits') input = `<div class="dr-bits ${a !== null ? (ok ? 'ok' : 'ng') : ''}"><div class="bt-row bt-w">${PLACES.map(w => `<span class="mono">${w}</span>`).join('')}</div>
-      <div class="bt-row bt-lamps">${[...D.bits].map((b, i) => `<button class="bt-lamp mono ${b === '1' ? 'on' : ''}" data-act="drillBit" data-i="${i}" aria-pressed="${b === '1'}" aria-label="${PLACES[i]}" ${a !== null ? 'disabled' : ''}>${b}</button>`).join('')}</div>
+  if (q.kind === 'bits') input = `<div class="dr-bits ${a !== null ? (ok ? 'ok' : 'ng') : ''}"><div class="bits-row bits-w">${PLACES.map(w => `<span class="mono">${w}</span>`).join('')}</div>
+      <div class="bits-row bits-lamps">${[...D.bits].map((b, i) => `<button class="bits-lamp mono ${b === '1' ? 'on' : ''}" data-act="drillBit" data-i="${i}" aria-pressed="${b === '1'}" aria-label="${PLACES[i]}" ${a !== null ? 'disabled' : ''}>${b}</button>`).join('')}</div>
       ${a === null ? `<p class="muted small">${H('dr.tapBits')}</p><div class="row-btns left"><button class="btn btn-primary" data-act="drillCheck">${H('dr.check')}</button></div>` : ''}</div>`;
   if (q.kind === 'choice') input = `<div class="opts">${q.opts.map((o, i) => `<button class="opt ${a !== null ? (o === q.answer ? 'ok' : o === a ? 'ng' : '') : ''}" data-act="drillPick" data-o="${esc(o)}" ${a !== null ? 'disabled' : ''}><span class="k">${i + 1}</span><span>${drillOpt(o)}</span></button>`).join('')}</div>`;
   const right = q.kind === 'choice' ? drillOpt(q.answer) : `<span class="mono">${esc(q.answer)}</span>`;
@@ -1355,6 +1359,7 @@ const actions = {
     S.progress = { known: {}, review: {}, stats: {} }; save(); closeModal(); render();
   }
 };
+installBattle({ S, H, T, bi, esc, I, qBox, qOpt, now, BE, Store, render, toast, actions, rangeLabel, record: (id, ok) => { recordAnswer(S.progress, id, ok, false); save(); } });
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el || el.tagName === 'SELECT' || el.tagName === 'INPUT') return;
@@ -1400,6 +1405,7 @@ document.addEventListener('keydown', e => {
   if ((v === 'quiz' || v === 'review' || v === 'task' || (v === 'lesson' && S.route.tab === 'quiz')) && S.quiz && S.quiz.state === 'q' && !S.quiz.ans && /^[1-4]$/.test(e.key)) {
     const id = S.quiz.list[S.quiz.i].opts[+e.key - 1]; if (id) answer(id);
   }
+  if (battleKey(e)) return;
   if (v === 'quick' && S.qt && quickState() === 'q' && /^[1-4]$/.test(e.key)) {
     const id = S.qt.list[S.qt.ans.length].opts[+e.key - 1]; if (id) qtAnswer(id);
   }

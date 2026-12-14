@@ -9,30 +9,30 @@ export default {
   id: 'bits',
   mount(el, ctx, opts = {}) {
     const st = { v: Number.isInteger(opts.v) ? opts.v : 192 };
-    el.innerHTML = `<div class="demo bt-wide">
-      <div class="stage card bt-stage">
-        <div class="bt-row bt-w">${W.map(w => `<span class="mono">${w}</span>`).join('')}</div>
-        <div class="bt-row bt-lamps">${W.map((w, i) => `<button class="bt-lamp mono" data-i="${i}" aria-pressed="false" aria-label="${w}"></button>`).join('')}</div>
-        <div class="bt-eq"><span class="bt-sum mono"></span><span class="bt-dec mono"></span></div>
+    el.innerHTML = `<div class="demo bits-wide">
+      <div class="stage card bits-stage">
+        <div class="bits-row bits-w">${W.map(w => `<span class="mono">${w}</span>`).join('')}</div>
+        <div class="bits-row bits-lamps">${W.map((w, i) => `<button class="bits-lamp mono" data-i="${i}" aria-pressed="false" aria-label="${w}"></button>`).join('')}</div>
+        <div class="bits-eq"><span class="bits-sum mono"></span><span class="bits-dec mono"></span></div>
       </div>
       <div class="demo-side">
         <div class="narr" aria-live="polite">${ctx.H('dm.btIntro')}</div>
-        <div class="demo-ctl"><label>${ctx.H('dm.btType')} <input class="bt-in mono" type="number" inputmode="numeric" min="0" max="255" value="${st.v}"></label></div>
+        <div class="demo-ctl"><label>${ctx.H('dm.btType')} <input class="bits-in mono" type="number" inputmode="numeric" min="0" max="255" value="${st.v}"></label></div>
         <div class="demo-ctl"><button class="btn btn-ghost btn-sm" data-k="zero">${ctx.H('dm.btZero')}</button><button class="btn btn-ghost btn-sm" data-k="all">${ctx.H('dm.btAll')}</button><button class="btn btn-ghost btn-sm" data-k="auto"></button></div>
       </div></div>`;
-    const stage = el.querySelector('.bt-stage'), input = el.querySelector('.bt-in');
+    const stage = el.querySelector('.bits-stage'), input = el.querySelector('.bits-in');
     function draw(fromInput) {
       const bits = st.v.toString(2).padStart(8, '0');
-      el.querySelectorAll('.bt-lamp').forEach((b, i) => { const on = bits[i] === '1'; b.textContent = bits[i]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      el.querySelectorAll('.bits-lamp').forEach((b, i) => { const on = bits[i] === '1'; b.textContent = bits[i]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       const on = W.filter((w, i) => bits[i] === '1');
-      el.querySelector('.bt-sum').textContent = on.length ? on.join(' + ') + ' =' : '';
-      el.querySelector('.bt-dec').textContent = st.v;
+      el.querySelector('.bits-sum').textContent = on.length ? on.join(' + ') + ' =' : '';
+      el.querySelector('.bits-dec').textContent = st.v;
       if (!fromInput) input.value = st.v;
       stage.classList.remove('pulse'); void stage.offsetWidth; stage.classList.add('pulse');
     }
     const set = v => { st.v = Math.max(0, Math.min(255, v | 0)); draw(); };
     el.addEventListener('click', e => {
-      const lamp = e.target.closest('.bt-lamp');
+      const lamp = e.target.closest('.bits-lamp');
       if (lamp) { st.v ^= W[+lamp.dataset.i]; draw(); return; }
       const k = e.target.closest('[data-k]')?.dataset.k;
       if (k === 'zero') set(0);
