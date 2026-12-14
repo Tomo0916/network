@@ -5,7 +5,7 @@
  *          #/words        word list          #/cards   flashcards
  *          #/quiz         4-choice quiz      #/sort    sorting game
  *          #/review       today's review     #/demos/<id>  animations
- *          #/class        join a class       #/task    the class assignment   #/quick  the quick test
+ *          #/class        join a class       #/task    the class assignment   #/quick  the quick test   #/battle  the quiz battle
  *          #/text         the textbook contents (lessons)   #/lesson/<n>  the explanation page of a lesson
  * URL options:  ?lang=vi   ?range=lesson-13   ?present=1   ?class=<class code>
  * Progress is stored by word id, so switching language never touches it.
@@ -22,6 +22,7 @@ import { Store, loadSettings, saveSettings, loadProgress, saveProgress, recordAn
 import * as BE from './backend.js';
 import { I, applySettings, langSelect, langOptions, modal, closeModal, seededRandom, toast, shuffle } from './ui.js';
 import { termHTML, enName, rangeLabel as rangeLabelOf, rangeOptions, speakBtn as speakBtnOf, speak, canSpeak, choiceHTML } from './common.js';
+import { installBattle, battleHTML, battleBanner, battleChanged, battleBoard, battleKey, battleOf } from './battle-st.js';
 
 const S = {
   settings: loadSettings(null),
@@ -77,7 +78,7 @@ function rangeSelect() {
 /* ---------- routing ---------- */
 function parseRoute() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
-  if (['words', 'cards', 'quiz', 'sort', 'review', 'class', 'task', 'quick', 'practice'].includes(h[0])) return { view: h[0] };
+  if (['words', 'cards', 'quiz', 'sort', 'review', 'class', 'task', 'quick', 'practice', 'battle'].includes(h[0])) return { view: h[0] };
   if (h[0] === 'demos') return { view: 'demos', id: DEMOS.includes(h[1]) ? h[1] : DEMOS[0] };
   if (h[0] === 'text') return { view: 'text' };
   if (h[0] === 'roadmap') { const i = STAGES.findIndex(st => st.id === h[1]); return { view: 'roadmap', stage: i < 0 ? null : i }; }
@@ -102,13 +103,13 @@ window.addEventListener('hashchange', () => {
 function render() {
   applySettings(S.settings, htmlLang(L()));
   const v = S.route.view;
-  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, text: textHTML, lesson: lessonView, practice: practiceHTML, roadmap: roadmapView }[v]();
-  document.title = (v === 'home' ? '' : (v === 'lesson' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'roadmap' ? 'rd.title' : 'nav.' + v)) + ' · ') + T('app.name');
+  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, battle: battleHTML, text: textHTML, lesson: lessonView, practice: practiceHTML, roadmap: roadmapView }[v]();
+  document.title = (v === 'home' ? '' : (v === 'lesson' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'battle' ? 'bt.title' : v === 'roadmap' ? 'rd.title' : 'nav.' + v)) + ' · ') + T('app.name');
   /* an animation keeps running (and keeps its state, e.g. a switch's MAC table) when the page is drawn again
      for the same page and language, e.g. after a class update */
   const keep = new Map();
   app.querySelectorAll('[data-demo-key]').forEach(el => keep.set(el.dataset.demoKey, el));
-  app.innerHTML = headerHTML() + liveBanner() + body + footerHTML() + tabbarHTML();
+  app.innerHTML = headerHTML() + liveBanner() + battleBanner() + body + footerHTML() + tabbarHTML();
   const slots = v === 'demos' ? [...app.querySelectorAll('#demo-root')] : v === 'lesson' ? [...app.querySelectorAll('[data-demo]')] : [];
   slots.forEach((el, i) => {
     const id = v === 'demos' ? S.route.id : el.dataset.demo, key = `${location.hash}|${i}|${id}|${L()}`;
@@ -350,8 +351,10 @@ async function refreshClass() {
   try {
     const row = await BE.getClass(S.cls.id);
     if (!row) { forgetClass(); toast(T('cls.removed')); render(); return; }
-    const before = JSON.stringify(S.klass);
+    const before = JSON.stringify(S.klass), prevBt = battleOf();
     S.klass = row;
+    battleChanged(prevBt);
+    if (S.route.view === 'battle') { if (JSON.stringify(S.klass) !== before) render(); return; }
     if (row.name !== S.cls.name) { S.cls.name = row.name; Store.set('netw.class', S.cls); }
     const live = isLive();
     /* the teacher has just started the class: open the assignment (once) */
@@ -372,7 +375,7 @@ async function bootClass() {
   pullProgress(S.syncMode || 'merge'); S.syncMode = null;
   BE.flushAttempts(); touchSoon(true);
   if (stopWatch) stopWatch();
-  BE.watchClass(S.cls.id, () => refreshClass()).then(f => { stopWatch = f; }).catch(() => {});
+  BE.watchClass(S.cls.id, () => refreshClass(), battleBoard).then(f => { stopWatch = f; }).catch(() => {});
   clearInterval(pulse);
   pulse = setInterval(() => { if (document.visibilityState === 'visible') { refreshClass(); touchSoon(); } }, 30000);
 }
@@ -405,6 +408,7 @@ function classCardHTML() {
       <a class="btn ${done ? 'btn-ghost' : 'btn-primary'}" href="#/task">${I.flag}${H(done ? 'cls.taskAgain' : 'cls.taskStart')}</a></div>`
       : `<p class="muted">${H('cls.noTask')}</p>`}
     ${!qk && Object.values(Store.get('netw.quicks', {})).some(r => r.def) ? `<a class="linkbtn" href="#/quick">${I.flag}${H('cls.qtPast')}</a>` : ''}
+    ${battleOf() ? `<a class="btn btn-primary quick-go" href="#/battle">${I.flag}${H('bt.title')}</a>` : ''}
   </section>`;
 }
 const pinInput = () => `<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>`;
@@ -1241,6 +1245,7 @@ const actions = {
     S.progress = { known: {}, review: {}, stats: {} }; save(); closeModal(); render();
   }
 };
+installBattle({ S, H, T, bi, esc, I, qBox, qOpt, now, BE, Store, render, toast, actions, rangeLabel });
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el || el.tagName === 'SELECT' || el.tagName === 'INPUT') return;
@@ -1278,6 +1283,7 @@ document.addEventListener('keydown', e => {
   if ((v === 'quiz' || v === 'review' || v === 'task' || (v === 'lesson' && S.route.tab === 'quiz')) && S.quiz && S.quiz.state === 'q' && !S.quiz.ans && /^[1-4]$/.test(e.key)) {
     const id = S.quiz.list[S.quiz.i].opts[+e.key - 1]; if (id) answer(id);
   }
+  if (battleKey(e)) return;
   if (v === 'quick' && S.qt && quickState() === 'q' && /^[1-4]$/.test(e.key)) {
     const id = S.qt.list[S.qt.ans.length].opts[+e.key - 1]; if (id) qtAnswer(id);
   }

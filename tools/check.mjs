@@ -130,7 +130,7 @@ for (const l of LANGS) {
 /* ---------- 3. keys used by the screens ---------- */
 console.log('3. Text keys used in the code');
 const used = new Set();
-for (const f of ['js/student.js', 'js/teacher.js', 'js/common.js', 'js/figures.js', ...DEMOS.map(d => `js/demos/${d}.js`)]) {
+for (const f of ['js/student.js', 'js/teacher.js', 'js/common.js', 'js/figures.js', 'js/battle-st.js', 'js/battle-tc.js', ...DEMOS.map(d => `js/demos/${d}.js`)]) {
   const src = fs.readFileSync(path.join(root, f), 'utf8');
   for (const m of src.matchAll(/\b(?:T|H|bi)\(\s*'([a-z]+(?:\.[A-Za-z0-9]+)+)'(?!\s*\+)/g)) used.add(m[1]);
   for (const m of src.matchAll(/'((?:dm|quiz|cards|review|home|words|sort|btn|set|pres|prog|range|demos?|layer|nav|mode|t|foot)\.[A-Za-z0-9]+)'(?!\s*\+)/g)) used.add(m[1]);
@@ -147,6 +147,15 @@ DEMOS.forEach(d => used.add('demo.' + d));
 for (let i = 0; i < 6; i++) used.add('dm.cs' + i);
 lessonKeys().forEach(k => used.add(k));
 for (const n of Object.keys(LESSON_PAGES)) used.add('lesson.' + n);
+/* the quiz battle: keys made from parts */
+{ const B = await imp('js/battle.js'), A = await imp('js/battle-art.js');
+  B.BT_MODES.forEach(m => used.add('bt.mode.' + m)); B.BT_TYPES.forEach(t => used.add('bt.type.' + t)); B.BT_BONUS_KEYS.forEach(k => { used.add('bt.bonus.' + k); used.add('bt.bonusD.' + k); });
+  for (let i = 0; i < B.BT_MAX_TEAMS; i++) used.add('bt.team.' + i);
+  B.RAID_LEVELS.forEach(k => used.add('raid.lv.' + k)); B.RAID_BOSSES.forEach(k => used.add('raid.tc.kind.' + k)); B.RAID_SKILL_KEYS.forEach(k => used.add('raid.sk.' + k));
+  ['hit', 'hp', 'miss', 'cpu', 'teacher', 'big', 'end'].forEach(k => used.add('raid.r.' + k));
+  [...A.RAID_SKINS.cpu, ...A.RAID_SKINS.teacher].forEach(s => used.add('raid.skin.' + s));
+  ['bt.banner', 'bt.bannerJoin', 'bt.back', 'bt.join', 'bt.joinLead', 'bt.joinLate', 'bt.tc.recruit', 'bt.tc.recruitSolo', 'bt.tc.soundOn', 'bt.tc.soundOff', 'bt.tc.shown', 'bt.tc.saving',
+    'raid.end.win', 'raid.end.lose', 'raid.fx.ready', 'raid.fx.gauge', 'raid.hitYou', 'bt.right', 'raid.tc.skinAuto', 'raid.tc.skinAutoT', 'raid.fx.hit', 'raid.fx.bigHit', 'raid.fx.broke'].forEach(k => used.add(k)); }
 /* lesson texts: [[id:…]] must name a real term, and every language links the same terms */
 for (const k of lessonKeys()) for (const [l, d] of Object.entries(dicts)) {
   if (!(k in d)) continue;

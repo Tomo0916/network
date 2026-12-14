@@ -16,6 +16,7 @@ import { FACT_BY_ID } from './facts.js';
 import { Store, loadSettings, saveSettings } from './store.js';
 import { I, applySettings, langSelect, shuffle, seededRandom, toast } from './ui.js';
 import { termHTML, enName, rangeLabel as rangeLabelOf, rangeOptions, speakBtn as speakBtnOf, speak, choiceHTML } from './common.js';
+import { installBattleTc, battlePanelHTML, battleChange, drawBattle } from './battle-tc.js';
 
 const KEY = 'netw.teacher';
 const S = {
@@ -222,7 +223,7 @@ async function openClass(id) {
   await Promise.all([loadMembers(), loadAttempts()]);
   if (C.unwatch) C.unwatch();
   C.unwatch = await BE.watchDashboard(id, row => {
-    C.all.push(row); drawTable(); drawWeak(); if (C.slide) drawSlide();
+    C.all.push(row); if (row.kind === 'battle') { drawBattle(); return; } drawTable(); drawWeak(); if (C.slide) drawSlide();
   }, () => loadMembers().then(() => { drawTable(); drawMembers(); }), st => { C.status = st; const b = document.getElementById('rt-status'); if (b) b.outerHTML = rtStatus(); }).catch(() => null);
 }
 async function loadMembers() {
@@ -309,6 +310,7 @@ function classViewHTML() {
       </section>
       ${quickCardHTML()}
     </div>
+    ${battlePanelHTML()}
     <section class="card panel tc-table-card">
       <div class="tc-table-head"><h2>${I.eye} ${H('tc.table')}</h2>${rtStatus()}${viewSelect()}${sortSelect()}
         <button class="btn btn-ghost btn-sm" data-act="tcSlide" data-p="worst" ${viewData() ? '' : 'disabled'}>${I.screen}${H('tc.mistakes')}</button>
@@ -634,6 +636,8 @@ const actions = {
   closeQR() { const d = document.getElementById('qrfull'); if (d) d.remove(); },
   print() { window.print(); }
 };
+installBattleTc({ C, H, T, esc, I, BE, act, keepRow, render, toast, actions, rangeLabel,
+  rangeSelect: (v, attr) => `<select ${attr}>${rangeOptions(RANGE_SETS, v, rangeWithCount, T)}</select>` });
 function selectURL() { const el = document.getElementById('url'); const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
@@ -644,6 +648,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', async e => {
   const el = e.target;
   if (el.matches('[data-act="lang"]')) { await loadLang(el.value); S.settings.lang = el.value; saveSettings(S.settings); render(); return; }
+  if (battleChange(el)) return;
   if (el.dataset.d) { C.draft[el.dataset.d] = el.dataset.d === 'n' ? Number(el.value) : el.value; render(); return; }
   if (el.dataset.t) {
     S.t[el.dataset.t] = el.value; saveT();

@@ -54,7 +54,7 @@
 
 **Supabase の設定（最初に1回、アプリを更新したときにもう一度）**
 1. Supabase の SQL Editor に `supabase/network.sql` を全部貼って Run（何度実行しても安全）。
-   続けて `supabase/network-progress.sql`（学習記録の保存）と `supabase/network-quick-extend.sql`（クイックテストの時間延長）も Run（どちらも2026年11月に追加）。
+   続けて `supabase/network-progress.sql`（学習記録の保存）、`supabase/network-quick-extend.sql`（クイックテストの時間延長）、`supabase/network-access.sql`（アクセス履歴）、`supabase/network-battle.sql`（クイズバトル）も、この順に Run。
 2. 先生のアカウントと先生リスト（`teachers`）は SQL Practice と共通。SQL Practice で登録済みの先生はそのまま使える。
 3. `config.js` は SQL Practice と同じ接続先。
 
@@ -160,6 +160,8 @@ js/backend.js              クラス機能（Supabase。SQL Practice と共有�
 supabase/network.sql       クラス機能のテーブル（Supabase の SQL Editor で実行）
 supabase/network-progress.sql  学習記録の保存（network.sql のあとに実行）
 supabase/network-quick-extend.sql  クイックテストの時間延長（network.sql のあとに実行）
+supabase/network-access.sql        アクセス履歴（最終アクセス・日ごとの記録）
+supabase/network-battle.sql        クイズバトル（チーム戦・個人戦・ボス戦）
 js/scenes.js               場面問題（「こんなとき、どの用語？」）
 js/facts.js                数字・順番の問題（ビット数、長さ、フレームの順番など）
 js/groups.js               レイヤー・グループ・授業回・図解の一覧

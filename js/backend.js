@@ -47,7 +47,7 @@ export async function resumeMember(code, nickname, pin) {
 /** the class row (null when this student is no longer a member) */
 export async function getClass(classId) {
   const sb = await client();
-  return check(await sb.from('net_classes').select('id, code, name, task, live_until, open, quick').eq('id', classId).maybeSingle());
+  return check(await sb.from('net_classes').select('id, code, name, task, live_until, open, quick, battle').eq('id', classId).maybeSingle());
 }
 export async function myNickname(classId) {
   const sb = await client();
@@ -114,13 +114,23 @@ export async function flushAttempts() {
 if (typeof window !== 'undefined') window.addEventListener('online', () => flushAttempts());
 
 /** live changes of the class row (assignment, live) for students. Returns an unsubscribe function. */
-export async function watchClass(classId, onChange) {
+export async function watchClass(classId, onChange, onBattle) {
   const sb = await client();
   const ch = sb.channel('netc-' + classId)
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'net_classes', filter: `id=eq.${classId}` }, p => onChange(p.new))
     .subscribe();
   const ping = sb.channel('netping-' + classId).on('broadcast', { event: 'changed' }, () => onChange(null)).subscribe();
-  return () => { sb.removeChannel(ch); sb.removeChannel(ping); };
+  const bt = sb.channel('netbt-' + classId).on('broadcast', { event: 'bt' }, m => { if (onBattle && m && m.payload) onBattle(m.payload); }).subscribe();   // the quiz battle's live board (battleBroadcast)
+  return () => { sb.removeChannel(ch); sb.removeChannel(ping); sb.removeChannel(bt); };
+}
+/** the quiz battle's live board, from the teacher's page to the students' pages: a broadcast, nothing is written */
+let btCh = null, btChId = null;
+export async function battleBroadcast(classId, payload) {
+  try {
+    const sb = await client();
+    if (!btCh || btChId !== classId) { if (btCh) sb.removeChannel(btCh); btCh = sb.channel('netbt-' + classId); btChId = classId; await new Promise(r => { btCh.subscribe(st => { if (st === 'SUBSCRIBED') r(); }); setTimeout(r, 3000); }); }
+    await btCh.send({ type: 'broadcast', event: 'bt', payload });
+  } catch (e) { /* the next one comes in 2 s */ }
 }
 /** the server's clock (null if unknown) */
 export async function serverNow() {
