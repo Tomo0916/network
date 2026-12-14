@@ -359,5 +359,12 @@ export default {
   "fg.nEthernet": "Ethernet",
   "fg.nRouter": "Router",
   "fg.nSwitch": "Switch",
-  "fg.nHub": "Hub"
+  "fg.nHub": "Hub",
+  "fg.placeValueAlt": "The weights of 8 bits from the left are 128, 64, 32, 16, 8, 4, 2 and 1. In 11000000 the 128 and 64 places are 1: 128 + 64 = 192.",
+  "fg.decToBinAlt": "Taking 128, 64 and 8 away from 200 in turn reaches 0. Those places are 1: 11001000.",
+  "fg.maskOctetsAlt": "8-bit numbers with one more 1 from the left each time: 0, 128, 192, 224, 240, 248, 252, 254, 255.",
+  "fg.weight": "Weight",
+  "fg.binary": "Binary",
+  "fg.decimal": "Decimal",
+  "fg.onesCol": "1s",
 };
