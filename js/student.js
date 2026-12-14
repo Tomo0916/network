@@ -1245,7 +1245,7 @@ const actions = {
     S.progress = { known: {}, review: {}, stats: {} }; save(); closeModal(); render();
   }
 };
-installBattle({ S, H, T, bi, esc, I, qBox, qOpt, now, BE, Store, render, toast, actions, rangeLabel });
+installBattle({ S, H, T, bi, esc, I, qBox, qOpt, now, BE, Store, render, toast, actions, rangeLabel, record: (id, ok) => { recordAnswer(S.progress, id, ok, false); save(); } });
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el || el.tagName === 'SELECT' || el.tagName === 'INPUT') return;

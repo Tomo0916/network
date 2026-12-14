@@ -152,7 +152,11 @@ for (const n of Object.keys(LESSON_PAGES)) used.add('lesson.' + n);
   B.BT_MODES.forEach(m => used.add('bt.mode.' + m)); B.BT_TYPES.forEach(t => used.add('bt.type.' + t)); B.BT_BONUS_KEYS.forEach(k => { used.add('bt.bonus.' + k); used.add('bt.bonusD.' + k); });
   for (let i = 0; i < B.BT_MAX_TEAMS; i++) used.add('bt.team.' + i);
   B.RAID_LEVELS.forEach(k => used.add('raid.lv.' + k)); B.RAID_BOSSES.forEach(k => used.add('raid.tc.kind.' + k)); B.RAID_SKILL_KEYS.forEach(k => used.add('raid.sk.' + k));
-  ['hit', 'hp', 'miss', 'cpu', 'teacher', 'big', 'end'].forEach(k => used.add('raid.r.' + k));
+  ['hit', 'hp', 'auto', 'miss', 'cpu', 'teacher', 'big', 'gim', 'gimT', 'end'].forEach(k => used.add('raid.r.' + k));
+  ['atk', 'heal', 'guard', 'big', 'broke', 'summon', 'mdown', 'weak', 'seal', 'hero', 'heroOn', 'rage'].forEach(k => used.add('raid.log.' + k));
+  ['auto', 'fixed'].forEach(k => used.add('raid.tc.bal.' + k)); ['on', 'off'].forEach(k => used.add('raid.tc.gim.' + k));
+  ['bt.tc.tplayOn', 'bt.tc.tplayOff', 'bt.tc.liveShow', 'bt.tc.liveLast', 'bt.tc.split.skill', 'bt.tc.split.random', 'bt.tplayBossS', 'bt.tplayPartyS', 'bt.tplayRivalS', 'bt.tc.tplayBoss', 'bt.tc.tplayParty', 'bt.tc.tplayRival',
+    'raid.won', 'raid.lostParty', 'raid.lostTime', 'bt.st.showModel', 'bt.st.hideModel', 'bt.tc.shuffle', 'bt.tc.shuffleSkill', 'bt.tc.make', 'bt.tc.open', 'raid.over', 'bt.timeUp', 'raid.ptsNote', 'bt.avgNote', 'raid.r.auto', 'raid.r.hp'].forEach(k => used.add(k));
   [...A.RAID_SKINS.cpu, ...A.RAID_SKINS.teacher].forEach(s => used.add('raid.skin.' + s));
   ['bt.banner', 'bt.bannerJoin', 'bt.back', 'bt.join', 'bt.joinLead', 'bt.joinLate', 'bt.tc.recruit', 'bt.tc.recruitSolo', 'bt.tc.soundOn', 'bt.tc.soundOff', 'bt.tc.shown', 'bt.tc.saving',
     'raid.end.win', 'raid.end.lose', 'raid.fx.ready', 'raid.fx.gauge', 'raid.hitYou', 'bt.right', 'raid.tc.skinAuto', 'raid.tc.skinAutoT', 'raid.fx.hit', 'raid.fx.bigHit', 'raid.fx.broke'].forEach(k => used.add(k)); }

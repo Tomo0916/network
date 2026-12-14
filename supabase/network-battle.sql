@@ -22,3 +22,8 @@ alter table public.net_attempts add column if not exists ms integer;
 alter table public.net_attempts drop constraint if exists net_attempts_ms_check;
 alter table public.net_attempts add constraint net_attempts_ms_check check (ms is null or ms between 0 and 3600000);
 create index if not exists net_attempts_battle on public.net_attempts (class_id, seed) where kind = 'battle';
+
+-- the last battles of the class (for even teams and the boss's strength from the students' records), 2026-12-14
+alter table public.net_classes add column if not exists battle_log jsonb;
+alter table public.net_classes drop constraint if exists net_classes_battle_log_check;
+alter table public.net_classes add constraint net_classes_battle_log_check check (battle_log is null or jsonb_typeof(battle_log) = 'array');

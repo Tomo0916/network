@@ -7,7 +7,7 @@
  *          #/class     classes (login with the same account as SQL Practice):
  *                      #/class/<id>  join QR, assignment, class live, live table, students
  * ========================================================= */
-import { LANGS, loadLang, detectLang, htmlLang, t, th, esc } from './i18n.js';
+import { LANGS, loadLang, hasLang, detectLang, htmlLang, t, th, esc } from './i18n.js';
 import { WORD_BY_ID } from './words.js';
 import { DEMOS } from './groups.js';
 import { RANGES, RANGE_SETS, isRange, wordsIn, makeTest, scenesIn, factsIn, taskQuiz, TASK_MODES, TASK_COUNTS, poolSize } from './quiz.js';
@@ -16,7 +16,7 @@ import { FACT_BY_ID } from './facts.js';
 import { Store, loadSettings, saveSettings } from './store.js';
 import { I, applySettings, langSelect, shuffle, seededRandom, toast } from './ui.js';
 import { termHTML, enName, rangeLabel as rangeLabelOf, rangeOptions, speakBtn as speakBtnOf, speak, choiceHTML } from './common.js';
-import { installBattleTc, battlePanelHTML, battleChange, drawBattle } from './battle-tc.js';
+import { installBattleTc, battlePanelHTML, battleChange, drawBattle, afterBattleRender } from './battle-tc.js';
 
 const KEY = 'netw.teacher';
 const S = {
@@ -63,7 +63,7 @@ function render() {
   document.title = `${T('t.' + S.route)} · ${T('t.title')}`;
   keepScroll(() => { app.innerHTML = headerHTML() + body; });
   if (S.route === 'share') drawQR();
-  if (S.route === 'class' && C.cur) drawQR('cqr', joinURL(C.cur));
+  if (S.route === 'class' && C.cur) { drawQR('cqr', joinURL(C.cur)); afterBattleRender(); }
 }
 function headerHTML() {
   const a = (r, icon) => `<a href="#/${r}" class="${S.route === r ? 'on' : ''}" title="${esc(T('t.' + r))}">${icon}<span>${H('t.' + r)}</span></a>`;
@@ -665,7 +665,8 @@ const actions = {
   closeQR() { const d = document.getElementById('qrfull'); if (d) d.remove(); },
   print() { window.print(); }
 };
-installBattleTc({ C, H, T, esc, I, BE, act, keepRow, render, toast, actions, rangeLabel,
+installBattleTc({ C, H, T, HL: (k, lang, v) => th(k, lang, escVars(v)), esc, I, BE, act, keepRow, render, toast, actions, rangeLabel,
+  drawQR, joinURL, qPrompt, qOptText, LANGS, loadLang, hasLang, lang: () => L(),
   rangeSelect: (v, attr) => `<select ${attr}>${rangeOptions(RANGE_SETS, v, rangeWithCount, T)}</select>` });
 function selectURL() { const el = document.getElementById('url'); const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 document.addEventListener('click', e => {
