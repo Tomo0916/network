@@ -194,7 +194,7 @@ const hhmm = iso => { const d = new Date(iso); return `${pad(d.getHours())}:${pa
 const newSeed = () => { const d = new Date(); return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.random().toString(36).slice(2, 5)}`; };
 function joinURL(c) { const u = new URL('index.html', location.href); u.searchParams.set('class', c.code); return u.href.replace('/index.html', '/'); }
 const isLiveC = c => !!(c && c.live_until && Date.parse(c.live_until) > Date.now());
-const errText = e => H(e && e.message === 'not_ready' ? 'tc.notReady' : e && e.message === 'not_teacher' ? 'tc.notTeacher' : 'tc.error', { msg: (e && e.message) || '' });
+const errText = e => H(e && e.message === 'code_taken' ? 'tc.codeTaken' : e && e.message === 'bad_code' ? 'tc.codeBad' : e && e.message === 'not_ready' ? 'tc.notReady' : e && e.message === 'not_teacher' ? 'tc.notTeacher' : 'tc.error', { msg: (e && e.message) || '' });
 
 async function openRoute() {
   if (C.unwatch && (S.route !== 'class' || !C.id || !C.cur || C.cur.id !== C.id)) { C.unwatch(); C.unwatch = null; }
@@ -207,6 +207,7 @@ async function openRoute() {
     if (C.teacher) {
       try {
         if (!C.classes || !C.id) C.classes = await BE.myClasses();
+        if (!C.codes) C.codes = await BE.myCodes().catch(() => []);
         if (C.id && (!C.cur || C.cur.id !== C.id)) await openClass(C.id);
       } catch (e) { C.err = errText(e); }
     }
@@ -272,10 +273,28 @@ function classListHTML() {
   return `<main class="wrap"><div class="page-head"><div><h1 class="page-title">${H('tc.title')}</h1><p class="muted">${H('tc.listSub')}</p></div></div>
     ${C.err ? `<p class="err">${C.err}</p>` : ''}
     <form class="card panel tc-new" id="tc-new"><label class="fld"><span>${H('tc.newName')}</span><input name="name" maxlength="80" placeholder="${esc(T('tc.newPh'))}" required></label>
+      ${codeChoices().length ? `<label class="fld"><span>${H('tc.code')}</span><select name="code"><option value="">${esc(T('tc.codeNew'))}</option>${codeChoices().map(x => `<option value="${esc(x.code)}">${esc(codeLabel(x))}</option>`).join('')}</select></label>` : ''}
       <button class="btn btn-primary" type="submit" ${C.busy ? 'disabled' : ''}>${H('tc.create')}</button></form>
     <div class="tc-list">${list.length ? list.map(c => `<a class="card tc-item" href="#/class/${c.id}">
       <b>${esc(c.name)}</b><span class="mono">${esc(c.code)}</span>${isLiveC(c) ? `<span class="live-tag">${I.live}${H('cls.live')}</span>` : ''}
       <span class="muted small">${c.task ? esc(rangeLabel(c.task.range)) + ' · ' + esc(T('quiz.m.' + c.task.mode)) + ' · ' + c.task.n : esc(T('tc.noTask'))}</span>${I.next}</a>`).join('') : `<p class="muted">${H('tc.none')}</p>`}</div></main>`;
+}
+/* ---------- one class code for every app (SQL Practice, this app, the data science app …) ---------- */
+const APP_TAG = { sql: 'SQL', net: 'NW', kc: 'DS', apt: 'AI' };
+const codeLabel = x => `${x.code} — ${x.classes.map(k => `${k.name} (${APP_TAG[k.app] || k.app})`).join(' · ')}`;
+/** the teacher's codes from the other apps that no class of this app uses yet */
+const codeChoices = (except) => (C.codes || []).filter(x => x.code !== except && !x.classes.some(k => k.app === 'net'));
+function codeEditHTML(c) {
+  const shared = (C.codes || []).find(x => x.code === c.code), others = shared ? shared.classes.filter(k => k.app !== 'net') : [];
+  const info = others.length ? `<p class="muted small tc-code-shared">${H('tc.codeShared', { apps: others.map(k => `${APP_TAG[k.app] || k.app}「${k.name}」`).join('・') })}</p>` : '';
+  const old = (c.old_codes || []).length ? `<p class="muted small">${H('tc.codeOld', { c: c.old_codes.join('、') })}</p>` : '';
+  if (!C.codeEdit) return `${info}<button class="linkbtn" data-act="tcCodeEdit">${H('tc.codeChange')}</button>`;
+  const ch = codeChoices(c.code);
+  return `<form class="tc-code-form" id="tc-code">
+    ${ch.length ? `<label class="fld"><span>${H('tc.codeSame')}</span><select name="pick"><option value="">—</option>${ch.map(x => `<option value="${esc(x.code)}">${esc(codeLabel(x))}</option>`).join('')}</select></label>` : ''}
+    <label class="fld"><span>${H('tc.codeOwn')}</span><input name="code" class="mono" maxlength="12" placeholder="${esc(c.code)}" autocomplete="off"></label>
+    <p class="muted small">${H('tc.codeTip')}</p>
+    <div class="row-btns left"><button class="btn btn-primary btn-sm" type="submit">${H('tc.codeSave')}</button><button class="linkbtn" type="button" data-act="tcCodeEdit">${H('bt.tc.cancel')}</button></div></form>${old}`;
 }
 function classViewHTML() {
   const c = C.cur, d = C.draft, live = isLiveC(c), url = joinURL(c);
@@ -294,7 +313,7 @@ function classViewHTML() {
       <section class="card panel tc-join">
         <h2>${I.qr} ${H('tc.joinTitle')}</h2>
         <div class="tc-join-in"><div id="cqr" class="qr small-qr"></div>
-          <div><span class="muted small">${H('cls.code')}</span><div class="code-big mono">${esc(c.code)}</div>
+          <div><span class="muted small">${H('cls.code')}</span><div class="code-big mono">${esc(c.code)}</div>${codeEditHTML(c)}
           <div class="url-box mono small" id="url">${esc(url)}</div>
           <div class="row-btns left"><button class="btn btn-ghost btn-sm" data-act="tcCopy">${I.link}${H('t.copy')}</button><button class="btn btn-ghost btn-sm" data-act="bigQR" data-cls="1">${I.screen}${H('t.big')}</button></div>
           <label class="chk"><input type="checkbox" data-act="tcOpen" ${c.open ? 'checked' : ''}><span>${H('tc.open')}</span></label></div></div>
@@ -517,6 +536,7 @@ const classActions = {
   },
   tcCopy() { const url = joinURL(C.cur); if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(() => toast(T('t.copied')), selectURL); else selectURL(); },
   tcSeed() { C.draft.seed = newSeed(); render(); },
+  tcCodeEdit() { C.codeEdit = !C.codeEdit; render(); },
   tcUndo() { C.draft = Object.assign({}, C.cur.task); render(); },
   tcSaveTask() {
     act(async () => {
@@ -591,12 +611,21 @@ document.addEventListener('submit', async e => {
     } catch (err) { C.err = /invalid/i.test(err.message) ? H('tc.badLogin') : errText(err); }
     C.busy = false; openRoute();
   }
+  if (f.id === 'tc-code') {
+    e.preventDefault();
+    const fd = new FormData(f), v = String(fd.get('code') || '').trim().toUpperCase() || String(fd.get('pick') || '');
+    if (!v || v === C.cur.code) { C.codeEdit = false; render(); return; }
+    if (!/^[A-Z0-9]{4,12}$/.test(v)) { toast(T('tc.codeBad')); return; }
+    act(async () => { keepRow(await BE.setClassCode(C.cur.id, v)); C.codes = await BE.myCodes().catch(() => []); C.codeEdit = false; toast(T('tc.codeDone', { c: v })); });
+    return;
+  }
   if (f.id === 'tc-new') {
     e.preventDefault();
     const name = String(new FormData(f).get('name') || '').trim();
     if (!name) return;
     C.busy = true; render();
-    try { const c = await BE.createClass(name); C.classes = [c, ...(C.classes || [])]; C.busy = false; location.hash = '#/class/' + c.id; }
+    const code = String(new FormData(f).get('code') || '');
+    try { const c = await BE.createClass(name, code); C.classes = [c, ...(C.classes || [])]; C.codes = null; C.busy = false; location.hash = '#/class/' + c.id; }
     catch (err) { C.busy = false; C.err = errText(err); render(); }
   }
 });

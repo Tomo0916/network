@@ -43,7 +43,7 @@ const qs = new URLSearchParams(location.search);
 if (qs.get('present') === '1') S.settings.presenter = true;
 if (isRange(qs.get('range'))) { S.settings.range = qs.get('range'); saveSettings(S.settings); }
 if (!isRange(S.settings.range)) S.settings.range = 'all';
-if (qs.get('class')) S.join.code = qs.get('class').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+if (qs.get('class')) S.join.code = qs.get('class').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
 
 const app = document.getElementById('app');
 const L = () => S.settings.lang;
@@ -428,7 +428,7 @@ function classHTML() {
   const J = S.join;
   return `<main class="wrap narrow"><div class="page-head"><div><h1 class="page-title">${H(J.resume ? 'cls.resumeTitle' : 'cls.join')}</h1><p class="muted">${bi(J.resume ? 'cls.resumeSub' : 'cls.joinSub')}</p></div></div>
     <form class="card panel form" id="join-form" autocomplete="off">
-      <label class="fld"><span>${H('cls.code')}</span><input name="code" value="${esc(J.code)}" maxlength="8" autocapitalize="characters" class="mono up" required></label>
+      <label class="fld"><span>${H('cls.code')}</span><input name="code" value="${esc(J.code)}" maxlength="12" autocapitalize="characters" class="mono up" required></label>
       <label class="fld"><span>${H('cls.nick')}</span><input name="nick" maxlength="30" value="${esc(J.nick || '')}" required><small class="muted">${H(J.resume ? 'cls.nickSame' : 'cls.nickTip')}</small></label>
       <label class="fld"><span>${H('cls.pin')}</span>${pinInput()}<small class="muted">${H(J.resume ? 'cls.pinSame' : 'cls.pinTip')}</small></label>
       ${J.err ? `<p class="err" role="alert">${J.err}</p>` : ''}

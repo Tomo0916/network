@@ -21,7 +21,7 @@ export function client() {
 function check({ data, error }) { if (error) { const e = new Error(error.message || 'error'); e.code = error.code; e.details = error; throw e; } return data; }
 /** the database has not got the network tables yet (supabase/network.sql not run) */
 export const notReady = e => !!e && (e.code === 'PGRST202' || e.code === 'PGRST205' || e.code === '42P01' || /could not find|schema cache|does not exist/i.test(e.message || ''));
-const KNOWN = ['class_not_found', 'class_closed', 'nickname_taken', 'bad_pin', 'not_member', 'not_teacher'];
+const KNOWN = ['class_not_found', 'class_closed', 'nickname_taken', 'bad_pin', 'not_member', 'not_teacher', 'code_taken', 'bad_code'];
 const known = e => { if (notReady(e)) { e.message = 'not_ready'; return e; } const k = KNOWN.find(x => (e.message || '').includes(x)); if (k) e.message = k; return e; };
 
 /* ---------- students ---------- */
@@ -157,7 +157,11 @@ export async function myClasses() {
   if (!s) return [];
   try { return check(await sb.from('net_classes').select('*').eq('teacher_id', s.user.id).order('created_at', { ascending: false })); } catch (e) { throw known(e); }
 }
-export async function createClass(name) { const sb = await client(); try { return check(await sb.rpc('net_create_class', { p_name: name })); } catch (e) { throw known(e); } }
+export async function createClass(name, code) { const sb = await client(); try { return check(await sb.rpc('net_create_class', { p_name: name, p_code: code || null })); } catch (e) { throw known(e); } }
+/** change a class's code (the old one keeps working): e.g. the same code as the class in SQL Practice */
+export async function setClassCode(id, code) { const sb = await client(); try { return pinged(id, check(await sb.rpc('net_class_set_code', { p_class: id, p_code: code }))); } catch (e) { throw known(e); } }
+/** the teacher's class codes in every app: [{ code, classes: [{ app: sql | net | kc | apt, name }] }] ([] if not set up) */
+export async function myCodes() { const sb = await client(); const r = await sb.rpc('my_class_codes'); return r.error ? [] : r.data || []; }
 /** tell the students' screens that the class row changed (they read it again) */
 export async function pingClass(id) {
   try { const sb = await client(), ch = sb.channel('netping-' + id); await ch.send({ type: 'broadcast', event: 'changed', payload: {} }); sb.removeChannel(ch); } catch (e) { /* the students also look by themselves */ }
