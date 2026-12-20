@@ -1490,4 +1490,8 @@ export default {
   "sw.nextLesson": "Next lesson",
   "sw.again": "From the start",
   "sw.readPage": "Read as a page",
+  "sw.toc": "Cards in this lesson",
+  "sw.cardTerms": "Terms on this card",
+  "sw.cover": "Cover",
+  "sw.end": "The end",
 };

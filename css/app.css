@@ -1512,3 +1512,33 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .sw-kick-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .sw-k-demo .sw-in { padding-bottom: 28px; }
 .sw-cover .lsn-no { align-self: flex-start; }
+/* swipe lesson on a PC: card list | card | terms of the card */
+.sw-body { flex: 1; min-height: 0; display: flex; }
+.sw-body .sw-deck { flex: 1; min-width: 0; }
+.sw-toc, .sw-side { display: none; }
+@media (min-width: 1024px) {
+  .sw-toc, .sw-side { display: block; overflow-y: auto; padding: 14px 12px 24px; background: var(--surface); }
+  .sw-toc { width: 270px; flex: none; border-right: 1px solid var(--line); }
+  .sw-side { width: 310px; flex: none; border-left: 1px solid var(--line); }
+  .sw-toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .sw-wrap .sw-top { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+}
+.sw-side-h { margin: 0 4px 10px; font-size: .78rem; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; }
+.sw-toc-i { width: 100%; display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; padding: 7px 8px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; color: var(--ink-2); font-size: .88rem; line-height: 1.4; }
+.sw-toc-i:hover { background: var(--surface-2); }
+.sw-toc-i.on { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.sw-toc-k { display: grid; place-items: center; color: var(--ink-3); }
+.sw-toc-i.on .sw-toc-k { color: var(--accent); }
+.sw-toc-k svg { width: 16px; height: 16px; }
+.sw-toc-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sw-toc-i.is-term .sw-toc-t ruby rt { display: none; }
+.sw-toc-s { display: flex; gap: 4px; }
+.sw-toc-s i { display: grid; place-items: center; }
+.sw-toc-s svg { width: 14px; height: 14px; }
+.sw-toc-s .ok { color: var(--ok); }
+.sw-toc-s .fl { color: var(--warn); }
+.sw-st { width: 100%; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--line); border-left: 4px solid var(--gc); border-radius: 10px; background: var(--surface); cursor: pointer; color: var(--ink); }
+.sw-st:hover { border-color: var(--line-2); border-left-color: var(--gc); background: var(--surface-2); }
+.sw-st-w .term { font-weight: 700; font-size: 1.05rem; }
+.sw-st-e { font-size: .82rem; color: var(--ink-2); }
+.sw-st-d { font-size: .86rem; line-height: 1.6; color: var(--ink-2); }

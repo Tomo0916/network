@@ -1490,4 +1490,8 @@ export default {
   "sw.nextLesson": "পরের পাঠ",
   "sw.again": "শুরু থেকে",
   "sw.readPage": "পৃষ্ঠা হিসেবে পড়ুন",
+  "sw.toc": "এই পাঠের কার্ড",
+  "sw.cardTerms": "এই কার্ডের শব্দ",
+  "sw.cover": "প্রচ্ছদ",
+  "sw.end": "শেষ",
 };

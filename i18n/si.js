@@ -1490,4 +1490,8 @@ export default {
   "sw.nextLesson": "ඊළඟ පාඩම",
   "sw.again": "මුල සිට",
   "sw.readPage": "පිටුවක් ලෙස කියවන්න",
+  "sw.toc": "මෙම පාඩමේ කාඩ්පත්",
+  "sw.cardTerms": "මෙම කාඩ්පතේ පද",
+  "sw.cover": "කවරය",
+  "sw.end": "අවසානය",
 };

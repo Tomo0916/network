@@ -1490,4 +1490,8 @@ export default {
   "sw.nextLesson": "अर्को पाठ",
   "sw.again": "सुरुदेखि",
   "sw.readPage": "पृष्ठको रूपमा पढ्नुहोस्",
+  "sw.toc": "यो पाठका कार्डहरू",
+  "sw.cardTerms": "यो कार्डका शब्दहरू",
+  "sw.cover": "आवरण",
+  "sw.end": "अन्त्य",
 };

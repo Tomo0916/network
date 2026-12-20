@@ -1490,4 +1490,8 @@ export default {
   "sw.nextLesson": "Pelajaran berikutnya",
   "sw.again": "Dari awal",
   "sw.readPage": "Baca sebagai halaman",
+  "sw.toc": "Kartu pelajaran ini",
+  "sw.cardTerms": "Istilah di kartu ini",
+  "sw.cover": "Sampul",
+  "sw.end": "Selesai",
 };

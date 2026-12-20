@@ -1490,4 +1490,8 @@ export default {
   "sw.nextLesson": "Bài tiếp theo",
   "sw.again": "Từ đầu",
   "sw.readPage": "Đọc dạng trang",
+  "sw.toc": "Các thẻ của bài",
+  "sw.cardTerms": "Thuật ngữ trong thẻ này",
+  "sw.cover": "Bìa",
+  "sw.end": "Kết thúc",
 };

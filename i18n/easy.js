@@ -1489,4 +1489,8 @@ export default {
   "sw.nextLesson": "つぎの {回|かい}へ",
   "sw.again": "はじめから",
   "sw.readPage": "ページで {読|よ}む",
+  "sw.toc": "この {回|かい}の カード",
+  "sw.cardTerms": "この カードの ことば",
+  "sw.cover": "はじめ",
+  "sw.end": "おわり",
 };

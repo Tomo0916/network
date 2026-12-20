@@ -1490,4 +1490,8 @@ export default {
   "sw.nextLesson": "နောက်သင်ခန်းစာ",
   "sw.again": "အစမှ",
   "sw.readPage": "စာမျက်နှာအဖြစ် ဖတ်ရန်",
+  "sw.toc": "ဤသင်ခန်းစာ၏ ကတ်များ",
+  "sw.cardTerms": "ဤကတ်ပါ ဝေါဟာရများ",
+  "sw.cover": "မျက်နှာဖုံး",
+  "sw.end": "အဆုံး",
 };

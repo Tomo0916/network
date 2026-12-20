@@ -1489,4 +1489,8 @@ export default {
   "sw.nextLesson": "次の回へ",
   "sw.again": "最初から",
   "sw.readPage": "ページで読む",
+  "sw.toc": "この回のカード",
+  "sw.cardTerms": "このカードの用語",
+  "sw.cover": "表紙",
+  "sw.end": "おわり",
 };

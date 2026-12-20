@@ -8,6 +8,8 @@
  *             a term: 覚えた / まだ  (まだ puts it into today's review, as a wrong answer in the quiz does)
  *             a check question: the same answers as on the lesson page (netw.checks)
  * Where you are is kept per lesson (netw.swipe), by card number, so switching language keeps it.
+ * On a wide screen (PC) two columns are added: left the list of the cards (seen ✓ / marked ⚑, click to jump),
+ * right the terms on the card you are looking at, with their meaning.
  * ========================================================= */
 let X;                       /* what student.js hands over */
 const POS = 'netw.swipe';
@@ -117,8 +119,43 @@ export function swipeHTML() {
     <div class="sw-top"><a class="icon-btn" href="#/lesson/${n}" aria-label="${X.esc(X.T('sw.close'))}" title="${X.esc(X.T('sw.close'))}">${X.I.x}</a>
       <b class="sw-title">${X.H('range.lesson', { n })} <span>${X.H('lesson.' + n)}</span></b><span class="mono small" id="sw-count">1 / ${deck.length}</span>
       <div class="sw-bar"><i id="sw-bar" style="width:0"></i></div></div>
+    <div class="sw-body"><aside class="sw-toc" id="sw-toc" aria-label="${X.esc(X.T('sw.toc'))}"></aside>
     <div class="sw-deck" id="sw-deck" tabindex="-1">${deck.map(c => cardHTML(n, c, deck)).join('')}</div>
+    <aside class="sw-side" id="sw-side"></aside></div>
   </main>`;
+}
+
+/* ---------- PC: the list of cards (left) and the terms of the card (right) ---------- */
+const wide = () => matchMedia('(min-width: 1024px)').matches;
+function cardLabel(n, c) {
+  if (c.kind === 'cover') return X.H('sw.cover');
+  if (c.kind === 'sec') return c.h ? X.H(k(n, c.h)) : X.H('lesson.' + n);
+  if (c.kind === 'demo') return X.H('demo.' + c.demo);
+  if (c.kind === 'points') return X.H('lsn.points');
+  if (c.kind === 'check') return `Q${c.i} ${X.H('lsn.check')}`;
+  if (c.kind === 'term') return X.termHTML(X.WORD_BY_ID[c.id]);
+  return X.H('sw.end');
+}
+const KIND_ICON = { cover: 'book', sec: 'book', demo: 'play', points: 'bulb', check: 'quiz', term: 'list', end: 'check' };
+function drawToc(no) {
+  const el = document.getElementById('sw-toc'); if (!el || !wide()) return;
+  const n = X.S.route.n, deck = swipeDeck(n), st = swOf(n), flags = st.flags || [], seen = st.max || 0, m = X.checkMap();
+  el.innerHTML = `<p class="sw-side-h">${X.H('sw.toc')}</p><ol>${deck.map(c => {
+    const done = c.kind === 'check' ? !!m[`${n}.${c.i}`] : c.kind === 'term' ? (st.got || {})[c.id] !== undefined : c.no <= seen;
+    return `<li><button class="sw-toc-i ${c.no === no ? 'on' : ''} ${c.kind === 'term' ? 'is-term' : ''}" data-act="swGo" data-no="${c.no}" ${c.no === no ? 'aria-current="step"' : ''}>
+      <span class="sw-toc-k">${X.I[KIND_ICON[c.kind]]}</span><span class="sw-toc-t">${cardLabel(n, c)}</span>
+      <span class="sw-toc-s">${flags.includes(c.no) ? `<i class="fl">${X.I.flag}</i>` : ''}${done ? `<i class="ok">${X.I.check}</i>` : ''}</span></button></li>`;
+  }).join('')}</ol>`;
+  const on = el.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+}
+function drawSide(no) {
+  const el = document.getElementById('sw-side'); if (!el || !wide()) return;
+  const n = X.S.route.n, card = document.querySelector(`.sw-card[data-no="${no}"]`);
+  let ids = card ? [...new Set([...card.querySelectorAll('[data-act="termPop"]')].map(b => b.dataset.id))].filter(id => X.WORD_BY_ID[id]) : [];
+  const onCard = ids.length > 0;
+  if (!onCard) ids = X.lessonWords(n).map(w => w.id);
+  el.innerHTML = `<p class="sw-side-h">${X.H(onCard ? 'sw.cardTerms' : 'lsn.terms')}</p>${ids.map(id => { const w = X.WORD_BY_ID[id];
+    return `<button class="sw-st" data-act="termPop" data-id="${id}" style="--gc:var(--g-${w.group})"><span class="sw-st-w">${X.termHTML(w)}</span><span class="sw-st-e">${X.enNameB(w)}${X.localName(w)}</span><span class="sw-st-d">${X.bi(`w.${id}.desc`)}</span></button>`; }).join('')}`;
 }
 
 /* where we are: the card at the top of the deck */
@@ -131,7 +168,8 @@ function onScroll() {
   const cnt = document.getElementById('sw-count'), bar = document.getElementById('sw-bar');
   if (cnt) cnt.textContent = `${no + 1} / ${deck.length}`;
   if (bar) bar.style.width = `${Math.round(no / (deck.length - 1) * 100)}%`;
-  swSet(X.S.route.n, { pos: no, ...(no === deck.length - 1 ? { done: Date.now() } : {}) });
+  swSet(X.S.route.n, { pos: no, max: Math.max(no, swOf(X.S.route.n).max || 0), ...(no === deck.length - 1 ? { done: Date.now() } : {}) });
+  drawToc(no); drawSide(no);
   if (no === deck.length - 1) redraw(no);   /* the end card counts what was done */
   X.pushSoon();
 }
@@ -143,6 +181,7 @@ function goTo(no, smooth = true) {
 function redraw(no) {
   const n = X.S.route.n, deck = swipeDeck(n), el = document.querySelector(`.sw-card[data-no="${no}"]`);
   if (el && deck[no] && deck[no].kind !== 'demo') el.outerHTML = cardHTML(n, deck[no], deck);
+  drawToc(lastNo);
 }
 
 /** after the page is drawn: back to the card we were at, follow the scrolling */
@@ -182,6 +221,7 @@ export function swipeKey(e) {
 
 export function installSwipe(ctx) {
   X = ctx;
+  matchMedia('(min-width: 1024px)').addEventListener('change', () => { if (X.S.route.view === 'swipe') { drawToc(lastNo); drawSide(lastNo); } });
   Object.assign(X.actions, {
     swFlag(el) {
       const n = X.S.route.n, no = +el.dataset.no, f = new Set(swOf(n).flags || []);
@@ -189,6 +229,7 @@ export function installSwipe(ctx) {
       swSet(n, { flags: [...f] }); X.pushSoon();
       const on = f.has(no); el.classList.toggle('on', on); el.setAttribute('aria-pressed', on);
       el.querySelector('span').innerHTML = X.H(on ? 'sw.unsureOn' : 'sw.unsure');
+      drawToc(lastNo);
     },
     swGot(el) {
       const n = X.S.route.n, id = el.dataset.id, ok = el.dataset.ok === '1', got = { ...(swOf(n).got || {}) };

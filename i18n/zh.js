@@ -1490,4 +1490,8 @@ export default {
   "sw.nextLesson": "下一课",
   "sw.again": "从头开始",
   "sw.readPage": "按页面阅读",
+  "sw.toc": "本课的卡片",
+  "sw.cardTerms": "本卡片的术语",
+  "sw.cover": "封面",
+  "sw.end": "结束",
 };
