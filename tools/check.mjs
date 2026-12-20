@@ -130,7 +130,7 @@ for (const l of LANGS) {
 /* ---------- 3. keys used by the screens ---------- */
 console.log('3. Text keys used in the code');
 const used = new Set();
-for (const f of ['js/student.js', 'js/teacher.js', 'js/common.js', 'js/figures.js', 'js/battle-st.js', 'js/battle-tc.js', ...DEMOS.map(d => `js/demos/${d}.js`)]) {
+for (const f of ['js/student.js', 'js/teacher.js', 'js/common.js', 'js/figures.js', 'js/battle-st.js', 'js/battle-tc.js', 'js/swipe.js', ...DEMOS.map(d => `js/demos/${d}.js`)]) {
   const src = fs.readFileSync(path.join(root, f), 'utf8');
   for (const m of src.matchAll(/\b(?:T|H|bi)\(\s*'([a-z]+(?:\.[A-Za-z0-9]+)+)'(?!\s*\+)/g)) used.add(m[1]);
   for (const m of src.matchAll(/'((?:dm|quiz|cards|review|home|words|sort|btn|set|pres|prog|range|demos?|layer|nav|mode|t|foot)\.[A-Za-z0-9]+)'(?!\s*\+)/g)) used.add(m[1]);
