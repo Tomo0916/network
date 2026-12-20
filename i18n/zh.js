@@ -1522,4 +1522,8 @@ export default {
   "me.strength": "按章的术语熟练度",
   "me.more": "设置和其他页面",
   "me.setSub": "语言、第二语言、字号、外观",
+  "tc.tab.now": "上课中",
+  "tc.tab.task": "作业",
+  "tc.tab.grades": "成绩",
+  "tc.tab.members": "成员",
 };

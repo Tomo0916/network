@@ -1522,4 +1522,8 @@ export default {
   "me.strength": "अध्याय अनुसार शब्दको बल",
   "me.more": "सेटिङ र अन्य पृष्ठ",
   "me.setSub": "भाषा, दोस्रो भाषा, अक्षरको आकार, रूप",
+  "tc.tab.now": "कक्षामा",
+  "tc.tab.task": "असाइनमेन्ट",
+  "tc.tab.grades": "नतिजा",
+  "tc.tab.members": "सदस्यहरू",
 };

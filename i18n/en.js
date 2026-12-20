@@ -1522,4 +1522,8 @@ export default {
   "me.strength": "Strength of your terms by chapter",
   "me.more": "Settings and other pages",
   "me.setSub": "Language, second language, text size, theme",
+  "tc.tab.now": "In class",
+  "tc.tab.task": "Assignment",
+  "tc.tab.grades": "Results",
+  "tc.tab.members": "Members",
 };

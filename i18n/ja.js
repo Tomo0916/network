@@ -1521,4 +1521,8 @@ export default {
   "me.strength": "章ごとの用語の強さ",
   "me.more": "設定とほかのページ",
   "me.setSub": "言語・第2言語・文字の大きさ・表示",
+  "tc.tab.now": "授業中",
+  "tc.tab.task": "課題",
+  "tc.tab.grades": "成績",
+  "tc.tab.members": "メンバー",
 };

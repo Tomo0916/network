@@ -1521,4 +1521,8 @@ export default {
   "me.strength": "{章|しょう}ごとの ことばの つよさ",
   "me.more": "せってい と ほかの ページ",
   "me.setSub": "ことば・2つめの ことば・{字|じ}の {大|おお}きさ",
+  "tc.tab.now": "じゅぎょう{中|ちゅう}",
+  "tc.tab.task": "かだい",
+  "tc.tab.grades": "せいせき",
+  "tc.tab.members": "メンバー",
 };

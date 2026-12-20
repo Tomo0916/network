@@ -1522,4 +1522,8 @@ export default {
   "me.strength": "Kekuatan istilah per bab",
   "me.more": "Pengaturan dan halaman lain",
   "me.setSub": "Bahasa, bahasa kedua, ukuran teks, tema",
+  "tc.tab.now": "Saat kelas",
+  "tc.tab.task": "Tugas",
+  "tc.tab.grades": "Hasil",
+  "tc.tab.members": "Anggota",
 };

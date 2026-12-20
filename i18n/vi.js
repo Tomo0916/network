@@ -1522,4 +1522,8 @@ export default {
   "me.strength": "Độ vững thuật ngữ theo chương",
   "me.more": "Cài đặt và các trang khác",
   "me.setSub": "Ngôn ngữ, ngôn ngữ thứ hai, cỡ chữ, giao diện",
+  "tc.tab.now": "Trong giờ học",
+  "tc.tab.task": "Bài tập",
+  "tc.tab.grades": "Kết quả",
+  "tc.tab.members": "Thành viên",
 };

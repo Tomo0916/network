@@ -1592,3 +1592,11 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .me-str-row { display: grid; grid-template-columns: auto minmax(0, 1.2fr) minmax(60px, 1fr) 3.2em; align-items: center; gap: 10px; }
 .me-str-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .92rem; }
 .me .mode { text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; }
+/* teacher: the class screen's tabs */
+.tc-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 4px 0 16px; overflow-x: auto; scrollbar-width: none; }
+.tc-tab { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border: 0; background: none; color: var(--ink-2); font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; position: relative; }
+.tc-tab svg { width: 18px; height: 18px; }
+.tc-tab:hover { color: var(--ink); }
+.tc-tab.on { color: var(--accent); border-bottom-color: var(--accent); }
+.tc-tab .badge.dot { position: static; }
+.tc-grid.tc-one { grid-template-columns: minmax(0, 640px); }
