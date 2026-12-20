@@ -1542,3 +1542,53 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .sw-st-w .term { font-weight: 700; font-size: 1.05rem; }
 .sw-st-e { font-size: .82rem; color: var(--ink-2); }
 .sw-st-d { font-size: .86rem; line-height: 1.6; color: var(--ink-2); }
+
+/* ---------- 学習 (home): continue, review, class, then the lessons as one path ---------- */
+.learn { display: flex; flex-direction: column; gap: 18px; }
+.lp-top { display: flex; flex-direction: column; gap: 12px; }
+.lp-cont { padding: 18px; display: flex; flex-direction: column; gap: 8px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.lp-cont h1 { margin: 0; font-size: 1.45rem; text-wrap: balance; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.lp-cont .bar { margin-top: 4px; }
+.lp-cont-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.lp-rev { display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-decoration: none; color: var(--ink); }
+.lp-rev > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lp-rev.none { opacity: .75; }
+.lp-rev.none .mode-icon { background: var(--ok-soft); color: var(--ok); }
+.lp-rev.big { padding: 18px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.lp-ch { display: flex; flex-direction: column; gap: 6px; }
+.lp-ch-h { display: flex; align-items: center; gap: 12px; padding: 12px 14px; position: sticky; top: 56px; z-index: 2; }
+.lp-ch-h > div { display: flex; flex-direction: column; min-width: 0; }
+.lp-ch-h .muted { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lp-path { list-style: none; margin: 0; padding: 8px 0 14px; display: flex; flex-direction: column; gap: 10px; }
+.lp-path li { display: flex; justify-content: center; }
+.lp-node { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); width: min(360px, 100%); translate: calc(var(--x) * 34px) 0; padding: 4px; border-radius: 40px; }
+.lp-node:hover .lp-dot { transform: translateY(-2px); }
+.lp-dot { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; background: var(--surface); border: 2px solid var(--line-2); color: var(--ink-2); box-shadow: 0 3px 0 var(--line-2); transition: transform .15s; }
+.lp-dot svg { width: 26px; height: 26px; }
+.lp-node.done .lp-dot { background: var(--ok); border-color: var(--ok); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--ok) 70%, #000); }
+.lp-node.cur .lp-dot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 70%, #000), 0 0 0 6px var(--accent-soft); width: 64px; height: 64px; }
+.lp-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.lp-t b { font-size: .95rem; }
+.lp-here { align-self: flex-start; margin-top: 3px; font-size: .75rem; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 1px 10px; }
+@media (max-width: 480px) { .lp-node { width: min(290px, calc(100% - 64px)); translate: calc(var(--x) * 16px) 0; } }
+.lp-more { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; padding: 6px 0 12px; }
+.lp-more a { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; }
+.lp-more svg, .lp-rev svg { flex: none; }
+.str-dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+.str-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
+.str-dots i.on { background: var(--accent); }
+/* 復習 */
+.drill { display: flex; flex-direction: column; gap: 12px; }
+.dr-set { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.dr-head b { display: flex; align-items: center; gap: 8px; }
+.dr-head > div { display: flex; flex-direction: column; gap: 2px; }
+.dr-head .muted { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dr-modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.dr-modes .btn { justify-content: center; }
+@media (max-width: 420px) { .dr-modes { grid-template-columns: repeat(2, 1fr); } }
+/* じぶん */
+.me { display: flex; flex-direction: column; gap: 12px; }
+.me-str { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.me-str-row { display: grid; grid-template-columns: auto minmax(0, 1.2fr) minmax(60px, 1fr) 3.2em; align-items: center; gap: 10px; }
+.me-str-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .92rem; }
+.me .mode { text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; }
