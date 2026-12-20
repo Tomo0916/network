@@ -10,13 +10,15 @@
  *          #/swipe/<n>    the lesson as cards to swipe up, one at a time (js/swipe.js)
  *          #/me           じぶん: progress, strength by chapter, settings
  * The menu has four places: 学習 (#/ the lessons as a path) · 復習 (#/practice) · クラス (#/class) · じぶん (#/me)
+ *          #/help         help page: binary and subnets (補習)   #/drill   binary and subnet drill
  * URL options:  ?lang=vi   ?range=lesson-13   ?present=1   ?class=<class code>
  * Progress is stored by word id, so switching language never touches it.
  * ========================================================= */
 import { LANGS, loadLang, loadText, textReady, detectLang, htmlLang, t, th, esc } from './i18n.js';
 import { WORDS, WORD_BY_ID } from './words.js';
 import { GROUP_BY_ID, DEMOS, CHAPTERS, LESSONS } from './groups.js';
-import { LESSON_PAGES, hasPage, termRefs, PAGE_LIST } from './lessons.js';
+import { LESSON_PAGES, hasPage, termRefs, PAGE_LIST, HELP_PAGES, HELP_FOR } from './lessons.js';
+import { DRILL_SETS, makeDrill, isRight, PLACES } from './drill.js';
 import { FIGURES, termLabels } from './figures.js';
 import { STAGES, CMDS, FLOW, LINKS, JOURNEY } from './roadmap.js';
 import { RANGES, RANGE_SETS, isRange, wordsIn, groupsIn, makeQuiz, makeSort, poolSize, taskQuiz, taskKey, qidOf } from './quiz.js';
@@ -85,6 +87,8 @@ function parseRoute() {
   if (['words', 'cards', 'quiz', 'sort', 'review', 'class', 'task', 'quick', 'practice', 'battle', 'me'].includes(h[0])) return { view: h[0] };
   if (h[0] === 'demos') return { view: 'demos', id: DEMOS.includes(h[1]) ? h[1] : DEMOS[0] };
   if (h[0] === 'text') return { view: 'text' };
+  if (h[0] === 'help') return { view: 'help', id: HELP_PAGES[h[1]] ? h[1] : 'bin' };
+  if (h[0] === 'drill') return { view: 'drill' };
   if (h[0] === 'roadmap') { const i = STAGES.findIndex(st => st.id === h[1]); return { view: 'roadmap', stage: i < 0 ? null : i }; }
   /* a lesson: its explanation (if written) and its own words, cards and quiz */
   const n = Number(h[1]);
@@ -108,8 +112,8 @@ window.addEventListener('hashchange', () => {
 function render() {
   applySettings(S.settings, htmlLang(L()));
   const v = S.route.view;
-  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, battle: battleHTML, text: textHTML, lesson: lessonView, swipe: swipeHTML, me: meHTML, practice: practiceHTML, roadmap: roadmapView }[v]();
-  document.title = (v === 'home' ? '' : (v === 'lesson' || v === 'swipe' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'battle' ? 'bt.title' : v === 'roadmap' ? 'rd.title' : v === 'practice' ? 'nav.drill' : 'nav.' + v)) + ' · ') + T('app.name');
+  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, battle: battleHTML, text: textHTML, lesson: lessonView, swipe: swipeHTML, me: meHTML, practice: practiceHTML, roadmap: roadmapView, help: helpView, drill: drillHTML }[v]();
+  document.title = (v === 'home' ? '' : (v === 'lesson' || v === 'swipe' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'battle' ? 'bt.title' : v === 'roadmap' ? 'rd.title' : v === 'practice' ? 'nav.drill' : v === 'help' ? 'help.title' : v === 'drill' ? 'dr.title' : 'nav.' + v)) + ' · ') + T('app.name');
   /* an animation keeps running (and keeps its state, e.g. a switch's MAC table) when the page is drawn again
      for the same page and language, e.g. after a class update */
   const keep = new Map();
@@ -117,7 +121,7 @@ function render() {
   /* the swipe lesson fills the screen: no menu, no footer (the class banners stay) */
   app.innerHTML = v === 'swipe' ? liveBanner() + battleBanner() + body : headerHTML() + liveBanner() + battleBanner() + body + footerHTML() + tabbarHTML();
   document.body.classList.toggle('sw-on', v === 'swipe');
-  const slots = v === 'demos' ? [...app.querySelectorAll('#demo-root')] : v === 'lesson' || v === 'swipe' ? [...app.querySelectorAll('[data-demo]')] : [];
+  const slots = v === 'demos' ? [...app.querySelectorAll('#demo-root')] : v === 'lesson' || v === 'swipe' || v === 'help' ? [...app.querySelectorAll('[data-demo]')] : [];
   slots.forEach((el, i) => {
     const id = v === 'demos' ? S.route.id : el.dataset.demo, key = `${location.hash}|${i}|${id}|${L()}`;
     const old = keep.get(key);
@@ -128,6 +132,7 @@ function render() {
   if (v === 'quiz' || v === 'review' || v === 'task' || (v === 'lesson' && S.route.tab === 'quiz')) afterQuizRender();
   if (v === 'quick') afterQuickRender();
   if (v === 'swipe') afterSwipeRender();
+  if (v === 'drill') afterDrillRender();
   if (v === 'words') { const s = document.getElementById('search'); if (s && S.query) { s.focus(); s.setSelectionRange(S.query.length, S.query.length); } }
 }
 /* ---------- learning roadmap: 7 stages along the packet's journey, with commands to try ---------- */
@@ -969,6 +974,7 @@ function autoLink(html, skipIds = []) {
 function textHTML() {
   return `<main class="wrap narrow"><div class="page-head"><div><h1 class="page-title">${H('lsn.title')}</h1><p class="muted">${bi('lsn.sub')}</p></div></div>
     ${roadCardHTML()}
+    ${helpCardHTML(true)}
     ${textEntryHTML(true)}
     ${CHAPTERS.map(c => { const all = Array.from({ length: c.to - c.from + 1 }, (_, i) => c.from + i).filter(hasPage), done = all.filter(n => readMap()[n]).length;
       return `<section class="card toc"><h2 class="toc-ch"><span class="ch-no">${c.n}</span>${H('ch.' + c.n)}<span class="toc-prog ${done === all.length && done ? 'full' : ''}" title="${esc(T('lsn.done'))}"><i><s style="width:${all.length ? Math.round(done / all.length * 100) : 0}%"></s></i><b class="mono">${done} / ${all.length}</b></span></h2><ol class="toc-list">
@@ -985,7 +991,7 @@ function textHTML() {
 function lessonTextReady(n) {
   const langs = [...new Set([L(), 'en', S.settings.second].filter(Boolean))], parts = [String(n), 'fig'];
   if (langs.every(l => parts.every(p => textReady(l, p)))) return true;
-  Promise.all(langs.flatMap(l => parts.map(p => loadText(l, p)))).then(() => { if ((S.route.view === 'lesson' || S.route.view === 'swipe') && S.route.n === n) render(); });
+  Promise.all(langs.flatMap(l => parts.map(p => loadText(l, p)))).then(() => { if (((S.route.view === 'lesson' || S.route.view === 'swipe') && S.route.n === n) || (S.route.view === 'help' && S.route.id === n)) render(); });
   return false;
 }
 /* lessons that can be opened: an explanation is written, or the lesson has words */
@@ -1031,6 +1037,10 @@ function practiceHTML() {
     <div class="dr-modes">${[['cards', I.cards, 'nav.cards'], ['quiz', I.quiz, 'nav.quiz'], ['sort', I.sort, 'nav.sort'], ['words', I.list, 'drill.list']].map(([to, icon, key]) => `<button class="btn btn-ghost btn-sm" data-act="setGo" data-r="${r}" data-to="${to}">${icon}${H(key)}</button>`).join('')}</div></section>`;
   return `<main class="wrap narrow drill"><div class="page-head"><div><h1 class="page-title">${H('nav.drill')}</h1><p class="muted">${bi('drill.sub')}</p></div></div>
     <a class="lp-rev big card ${due ? '' : 'none'}" href="#/review"><span class="mode-icon">${I.repeat}</span><span><b>${H(due ? 'learn.reviewN' : 'learn.reviewNone', { n: due })}</b><span class="muted small">${due ? H('learn.reviewMin', { m: Math.max(1, Math.ceil(due / 5)) }) + ' · ' : ''}${bi('review.sub')}</span></span>${I.next}</a>
+    <section class="modes modes-2">
+      <a class="card mode" href="#/drill"><span class="mode-icon mono txt-ic">01</span><span><b>${H('dr.title')}</b><span class="muted">${bi('dr.modeSub')}</span></span>${I.next}</a>
+      <a class="card mode" href="#/help"><span class="mode-icon">${I.bulb}</span><span><b>${H('help.title')}</b><span class="muted">${bi('help.cardSub')}</span></span>${I.next}</a>
+    </section>
     <h2 class="sec-title">${H('drill.sets')}</h2>
     ${CHAPTERS.map(c => { const ws = wordsIn('ch-' + c.n); return ws.length ? set('ch-' + c.n, `<span class="ch-no">${c.n}</span>${H('ch.' + c.n)}`, ws) : ''; }).join('')}
     ${set('all', H('drill.all'), wordsIn('all'))}
@@ -1062,9 +1072,10 @@ const checkMap = () => Store.get('netw.checks', {}) || {};
 function checkHTML(n, count) {
   const done = checkMap(), k = key => `ls.${n}.${key}`;
   const qs = Array.from({ length: count }, (_, j) => {
-    const i = j + 1, id = `${n}.${i}`, pick = done[id], rot = (n * 7 + i * 5) % 3;
+    const nn = Number(n) || 97;   /* help pages have a name, not a number */
+    const i = j + 1, id = `${n}.${i}`, pick = done[id], rot = (nn * 7 + i * 5) % 3;
     const order = ['a', 'b', 'c'].map((_, m, arr) => arr[(m + rot) % 3]);
-    if ((n + i) % 2) order.reverse();
+    if ((nn + i) % 2) order.reverse();
     const opts = order.map(o => `<button class="ck-opt ${pick ? (o === 'a' ? 'ok' : o === pick ? 'ng' : 'dim') : ''}" data-act="checkPick" data-id="${id}" data-o="${o}" ${pick ? 'disabled' : ''}>${pick ? (o === 'a' ? I.check : o === pick ? I.x : '') : ''}<span>${bi(k(`c${i}${o}`))}</span></button>`).join('');
     return `<li class="ck-q"><p class="ck-stem"><b class="ck-no">Q${i}</b>${autoLink(bi(k(`c${i}q`)))}</p><div class="ck-opts">${opts}</div>
       ${pick ? `<p class="ck-x ${pick === 'a' ? 'ok' : 'ng'}"><b>${H(pick === 'a' ? 'quiz.ok' : 'quiz.ng')}</b> ${autoLink(bi(k(`c${i}x`)))}</p>` : ''}</li>`;
@@ -1073,14 +1084,11 @@ function checkHTML(n, count) {
   return `<section class="lsn-check card" id="lsn-check"><h2>${I.quiz}${H('lsn.check')}</h2><p class="muted small">${H('lsn.checkSub')}</p><ol>${qs}</ol>
     ${all.every(Boolean) ? `<div class="ck-foot"><span>${H('lsn.ckScore', { n: all.filter(x => x === 'a').length, m: count })}</span><button class="linkbtn" data-act="checkReset" data-n="${n}">${H('lsn.ckAgain')}</button></div>` : ''}</section>`;
 }
-function lessonHTML() {
-  if (!lessonTextReady(S.route.n)) return `<main class="wrap lsn"><div class="loading"><div class="spinner"></div></div></main>`;
-  const n = S.route.n, blocks = LESSON_PAGES[n], k = key => `ls.${n}.${key}`;
-  markRead(n);
-  const ws = lessonWords(n), own = ws.map(w => w.id);
-  const refs = [...new Set(blocks.flatMap(b => ['lead', 'p'].filter(f => b[f]).flatMap(f => termRefs(t(k(b[f]), L())))))].filter(id => WORD_BY_ID[id] && !ws.some(w => w.id === id));
+/** the blocks of a page (a lesson, or a help page): n is the lesson number or the help page's name */
+function blocksHTML(n, blocks, own) {
+  const k = key => `ls.${n}.${key}`;
   let fig = 0;
-  const body = blocks.map(b => {
+  return blocks.map(b => {
     if (b.lead) return `<p class="lsn-lead">${autoLink(linkTerms(bi(k(b.lead))), own)}</p>`;
     if (b.h) return `<h2 class="lsn-h">${bi(k(b.h))}</h2>`;
     if (b.p) return `<p class="lsn-p">${autoLink(linkTerms(bi(k(b.p))), own)}</p>`;
@@ -1088,8 +1096,17 @@ function lessonHTML() {
     if (b.demo) return `<section class="lsn-demo"><h3 class="lsn-demo-h">${I.play}${H('lsn.try')} — ${H('demo.' + b.demo)}</h3><div data-demo="${b.demo}" data-opts='${esc(JSON.stringify(b.opts || {}))}'><div class="loading"><div class="spinner"></div></div></div></section>`;
     if (b.check) return checkHTML(n, b.check);
     if (b.points) return `<section class="lsn-points"><h2>${I.bulb}${H('lsn.points')}</h2><ol>${Array.from({ length: b.points }, (_, i) => `<li>${autoLink(linkTerms(bi(k('pt' + (i + 1)))), own)}</li>`).join('')}</ol></section>`;
+    if (b.help) return helpCardHTML();
     return '';
   }).join('');
+}
+function lessonHTML() {
+  if (!lessonTextReady(S.route.n)) return `<main class="wrap lsn"><div class="loading"><div class="spinner"></div></div></main>`;
+  const n = S.route.n, blocks = LESSON_PAGES[n], k = key => `ls.${n}.${key}`;
+  markRead(n);
+  const ws = lessonWords(n), own = ws.map(w => w.id);
+  const refs = [...new Set(blocks.flatMap(b => ['lead', 'p'].filter(f => b[f]).flatMap(f => termRefs(t(k(b[f]), L())))))].filter(id => WORD_BY_ID[id] && !ws.some(w => w.id === id));
+  const body = blocksHTML(n, blocks, own);
   const tcard = w => `<button class="lsn-term card" data-act="termPop" data-id="${w.id}" style="--gc:var(--g-${w.group})"><span class="term-row"><span>${termHTML(w)}${enNameB(w)}${localName(w)}</span></span>${w.full && w.full !== w.en ? `<span class="fn-mini" lang="en">${boldInitials(w.full)}</span>` : ''}<span class="lsn-term-d">${bi(`w.${w.id}.desc`)}</span></button>`;
   return `<main class="wrap lsn">
     <p class="lsn-tip muted">${I.bulb}${H('lsn.tapTip')}</p>
@@ -1100,6 +1117,95 @@ function lessonHTML() {
       <a class="btn btn-primary" href="#/lesson/${n}/quiz">${I.quiz}${H('lsn.quizGo')}${I.next}</a></div>
   </main>${lessonPN(n, 'read')}`;
 }
+/* ---------- help page (補習) and drill: binary and subnets, for chapter 3 ---------- */
+/** the way from a lesson (or the contents) to the help page and the drill */
+function helpCardHTML(onToc) {
+  return `<section class="card help-card ${onToc ? 'toc-help' : ''}"><span class="mode-icon">${I.bulb}</span>
+    <div class="help-body"><b>${H(onToc ? 'help.title' : 'help.cardTitle')}</b><span class="muted small">${bi('help.cardSub')}</span></div>
+    <div class="help-btns"><a class="btn btn-primary btn-sm" href="#/help">${I.book}${H('help.open')}</a><a class="btn btn-ghost btn-sm" href="#/drill">${I.quiz}${H('dr.open')}</a></div></section>`;
+}
+function helpView() {
+  const id = S.route.id, blocks = HELP_PAGES[id];
+  if (!lessonTextReady(id)) return `<main class="wrap lsn"><div class="loading"><div class="spinner"></div></div></main>`;
+  const refs = [...new Set(blocks.flatMap(b => ['lead', 'p'].filter(f => b[f]).flatMap(f => termRefs(t(`ls.${id}.${b[f]}`, L())))))].filter(w => WORD_BY_ID[w]);
+  const tcard = w => `<button class="lsn-term card" data-act="termPop" data-id="${w.id}" style="--gc:var(--g-${w.group})"><span class="term-row"><span>${termHTML(w)}${enNameB(w)}${localName(w)}</span></span><span class="lsn-term-d">${bi(`w.${w.id}.desc`)}</span></button>`;
+  return `<div class="wrap lsn lsn-shell">
+    <div class="lsn-top"><nav class="crumb"><a href="#/text">${H('lsn.title')}</a> › <span>${H('ch.3')}</span></nav></div>
+    <header class="lsn-head"><span class="lsn-no">${H('help.badge')}</span><h1>${bi('help.title')}</h1></header>
+    <p class="help-for muted small">${H('help.for')} ${HELP_FOR[id].map(n => `<a class="tx-chip page" href="#/lesson/${n}" title="${esc(T('lesson.' + n))}">${n}</a>`).join('')}</p>
+  </div>
+  <main class="wrap lsn">
+    ${blocksHTML(id, blocks, [])}
+    ${refs.length ? `<section class="lsn-terms"><h2>${H('lsn.terms')}</h2><div class="lsn-tgrid">${refs.map(w => tcard(WORD_BY_ID[w])).join('')}</div></section>` : ''}
+    <div class="lsn-cta card"><div><b>${H('dr.ctaTitle')}</b><p class="muted">${bi('dr.ctaSub')}</p></div>
+      <a class="btn btn-primary" href="#/drill">${I.quiz}${H('dr.open')}${I.next}</a></div>
+    <nav class="lsn-nav"><a class="btn btn-ghost" href="#/text">${I.list}${H('lsn.toc')}</a></nav>
+  </main>`;
+}
+/* the drill: S.drill = { set, list, i, score, given, bits, ans, state, missed } — the questions come from js/drill.js */
+const drillBest = () => Store.get('netw.drill', {}) || {};
+/** a drill text with its numbers in bold monospace (and the second language underneath, if chosen) */
+function biM(k, v) {
+  const vars = v && Object.fromEntries(Object.entries(v).map(([a, b]) => [a, `<b class="mono nb">${esc(b)}</b>`]));
+  const one = lang => th(k, lang, vars), sec = S.settings.second;
+  if (!sec || sec === L()) return one(L());
+  return `${one(L())}<span class="bi" lang="${htmlLang(sec)}">${one(sec)}</span>`;
+}
+const drillOpt = o => o.startsWith('dr.') ? H(o) : `<span class="mono">${esc(o)}</span>`;
+function drillHTML() {
+  const D = S.drill;
+  if (!D) {
+    const best = drillBest();
+    return `<main class="wrap narrow"><div class="page-head"><div><h1 class="page-title">${H('dr.title')}</h1><p class="muted">${bi('dr.sub')}</p></div></div>
+      <section class="modes modes-2">${DRILL_SETS.map(set => `<button class="card mode" data-act="drillStart" data-set="${set}"><span class="mode-icon ${set === 'bin' || set === 'mask' ? 'mono txt-ic' : ''}">${set === 'bin' ? '01' : set === 'mask' ? '/n' : set === 'addr' ? I.net : I.quiz}</span>
+        <span><b>${H('dr.set.' + set)}</b><span class="muted">${bi('dr.set.' + set + 'Sub')}</span>${best[set] !== undefined ? `<span class="tag ok dr-best">${H('dr.best', { n: best[set], m: 10 })}</span>` : ''}</span>${I.next}</button>`).join('')}</section>
+      ${helpCardHTML()}</main>`;
+  }
+  if (D.state === 'done') {
+    const n = D.list.length, pct = D.score / n;
+    return `<main class="wrap narrow"><section class="card empty">
+      <div class="empty-icon ${pct < .7 ? 'retry' : ''}">${pct === 1 ? I.fire : pct >= .7 ? I.check : I.repeat}</div>
+      <h1>${H(pct === 1 ? 'quiz.perfect' : pct >= .7 ? 'quiz.good' : 'quiz.tryAgain')}</h1>
+      <p class="big-score">${D.score} / ${n}</p>
+      ${pct < .7 ? `<p class="muted">${bi('dr.doneLow')}</p>` : ''}
+      <div class="row-btns"><button class="btn btn-primary" data-act="drillStart" data-set="${D.set}">${I.reset}${H('dr.again')}</button><button class="btn btn-ghost" data-act="drillMenu">${H('dr.other')}</button><a class="btn btn-ghost" href="#/help">${I.book}${H('help.open')}</a></div></section></main>`;
+  }
+  const q = D.list[D.i], a = D.ans, ok = a !== null && isRight(q, a);
+  let input = '';
+  if (q.kind === 'num') input = `<div class="dr-num"><input id="dr-num" class="mono" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="${esc(D.given)}" ${a !== null ? 'disabled' : ''} aria-label="${esc(T('dr.input'))}" placeholder="${esc(T('dr.input'))}">
+      ${a === null ? `<button class="btn btn-primary" data-act="drillCheck">${H('dr.check')}</button>` : ''}</div>`;
+  if (q.kind === 'bits') input = `<div class="dr-bits ${a !== null ? (ok ? 'ok' : 'ng') : ''}"><div class="bits-row bits-w">${PLACES.map(w => `<span class="mono">${w}</span>`).join('')}</div>
+      <div class="bits-row bits-lamps">${[...D.bits].map((b, i) => `<button class="bits-lamp mono ${b === '1' ? 'on' : ''}" data-act="drillBit" data-i="${i}" aria-pressed="${b === '1'}" aria-label="${PLACES[i]}" ${a !== null ? 'disabled' : ''}>${b}</button>`).join('')}</div>
+      ${a === null ? `<p class="muted small">${H('dr.tapBits')}</p><div class="row-btns left"><button class="btn btn-primary" data-act="drillCheck">${H('dr.check')}</button></div>` : ''}</div>`;
+  if (q.kind === 'choice') input = `<div class="opts">${q.opts.map((o, i) => `<button class="opt ${a !== null ? (o === q.answer ? 'ok' : o === a ? 'ng' : '') : ''}" data-act="drillPick" data-o="${esc(o)}" ${a !== null ? 'disabled' : ''}><span class="k">${i + 1}</span><span>${drillOpt(o)}</span></button>`).join('')}</div>`;
+  const right = q.kind === 'choice' ? drillOpt(q.answer) : `<span class="mono">${esc(q.answer)}</span>`;
+  return `<main class="wrap narrow">
+    <div class="qhead"><h1 class="page-title">${H('dr.set.' + D.set)}</h1><div class="qhead-r"><button class="linkbtn" data-act="drillMenu">${H('dr.other')}</button><span class="count">${D.i + 1} / ${D.list.length}</span></div></div>
+    <div class="bar"><i style="width:${(D.i + (a !== null ? 1 : 0)) / D.list.length * 100}%"></i></div>
+    <section class="card qbox dr-q"><p class="dr-prompt">${biM(q.prompt.k, q.prompt.v)}</p></section>
+    ${input}
+    ${a !== null ? `<div class="fb ${ok ? 'ok' : 'ng'}" role="status">
+      <p class="verdict">${ok ? I.check + H('quiz.ok') : I.x + H('quiz.ng') + ' ' + th('quiz.answerIs', L(), { t: right })}</p>
+      <h3 class="dr-how">${H('dr.how')}</h3><ol class="dr-x">${q.x.map(l => `<li>${biM(l.k, l.v)}</li>`).join('')}</ol>
+      <button class="btn btn-primary" data-act="drillNext" id="next-btn">${H(D.i < D.list.length - 1 ? 'btn.next' : 'btn.results')}${I.next}</button></div>` : ''}
+  </main>`;
+}
+function afterDrillRender() {
+  const D = S.drill, inp = document.getElementById('dr-num');
+  if (D && D.ans === null && inp && innerWidth > 700) inp.focus({ preventScroll: true });
+}
+function drillSubmit(given) {
+  const D = S.drill;
+  if (!D || D.ans !== null || D.state !== 'q') return;
+  const q = D.list[D.i];
+  if (q.kind === 'num' && !String(given).trim()) return;
+  D.ans = String(given);
+  if (isRight(q, D.ans)) D.score++; else D.missed.push(q.type);
+  render();
+  const nb = document.getElementById('next-btn'); if (nb) nb.focus({ preventScroll: true });
+  showFeedback();
+}
+
 /* which lessons were read, and the last one (for "continue reading") */
 const readMap = () => Store.get('netw.read', {});
 function markRead(n) { const m = readMap(); if (!m[n]) { m[n] = Date.now(); Store.set('netw.read', m); pushSoon(); } if (Store.get('netw.lastLesson') !== n) { Store.set('netw.lastLesson', n); pushSoon(); } }
@@ -1251,6 +1357,17 @@ const actions = {
     BE.leaveClass(id).catch(() => {});
     forgetClass(); render();
   },
+  drillStart(el) { S.drill = { set: el.dataset.set, list: makeDrill(el.dataset.set, 10), i: 0, score: 0, given: '', bits: '00000000', ans: null, state: 'q', missed: [] }; render(); window.scrollTo(0, 0); },
+  drillMenu() { S.drill = null; render(); window.scrollTo(0, 0); },
+  drillBit(el) { const D = S.drill, i = +el.dataset.i; if (!D || D.ans !== null) return; D.bits = D.bits.slice(0, i) + (D.bits[i] === '1' ? '0' : '1') + D.bits.slice(i + 1); render(); },
+  drillPick(el) { drillSubmit(el.dataset.o); },
+  drillCheck() { const D = S.drill; if (!D) return; const q = D.list[D.i]; drillSubmit(q.kind === 'bits' ? D.bits : (document.getElementById('dr-num') || {}).value || ''); },
+  drillNext() {
+    const D = S.drill; if (!D) return;
+    if (D.i < D.list.length - 1) Object.assign(D, { i: D.i + 1, ans: null, given: '', bits: '00000000' });
+    else { D.state = 'done'; const best = drillBest(); if (!(best[D.set] >= D.score)) { best[D.set] = D.score; Store.set('netw.drill', best); } }
+    render(); window.scrollTo(0, 0);
+  },
   sortStart() { S.sort = { list: makeSort(words().map(w => w.id), 10), i: 0, score: 0, ans: null, state: 'q' }; render(); },
   sortAnswer(el) {
     const R = S.sort; if (R.ans) return;
@@ -1299,11 +1416,19 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'search') { S.query = e.target.value; document.getElementById('wlist').innerHTML = wordListHTML(); }
+  if (e.target.id === 'dr-num' && S.drill) S.drill.given = e.target.value;
 });
 document.addEventListener('keydown', e => {
+  if (e.target.id === 'dr-num' && e.key === 'Enter') { e.preventDefault(); actions.drillCheck(); return; }
   if (document.getElementById('modal') || e.target.closest('input, select, textarea')) return;
   if (swipeKey(e)) return;
   const v = S.route.view;
+  if (v === 'drill' && S.drill && S.drill.state === 'q' && S.drill.ans === null) {
+    const q = S.drill.list[S.drill.i];
+    if (q.kind === 'choice' && /^[1-4]$/.test(e.key) && q.opts[+e.key - 1]) drillSubmit(q.opts[+e.key - 1]);
+    if (q.kind === 'bits' && /^[1-8]$/.test(e.key)) actions.drillBit({ dataset: { i: +e.key - 1 } });
+    if (q.kind === 'bits' && e.key === 'Enter') actions.drillCheck();
+  }
   if ((v === 'quiz' || v === 'review' || v === 'task' || (v === 'lesson' && S.route.tab === 'quiz')) && S.quiz && S.quiz.state === 'q' && !S.quiz.ans && /^[1-4]$/.test(e.key)) {
     const id = S.quiz.list[S.quiz.i].opts[+e.key - 1]; if (id) answer(id);
   }

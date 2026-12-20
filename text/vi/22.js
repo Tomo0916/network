@@ -5,7 +5,7 @@ export default {
   "ls.22.p1": "Với [[ipclass:lớp địa chỉ IP]], số đầu tiên quyết định độ dài phần mạng. Lớp A có 8 bit đầu là phần mạng, lớp B có 16 bit đầu, lớp C có 24 bit đầu. Lớp A dành cho mạng lớn, lớp C cho mạng nhỏ.",
   "ls.22.cap1": "Độ dài phần mạng và phần host của lớp A, B, C, và khoảng của số đầu tiên.",
   "ls.22.h2": "Phần host toàn 0 và toàn 1",
-  "ls.22.p2": "Địa chỉ có các bit phần host đều là 0 là [[netaddr:địa chỉ mạng]], đại diện cho chính mạng đó. Địa chỉ toàn 1 là [[bcastaddr:địa chỉ quảng bá]], dùng để gửi cho tất cả trong mạng. Hai địa chỉ này không gán được cho thiết bị, nên số dùng được bằng số tổ hợp của phần host trừ 2.",
+  "ls.22.p2": "Địa chỉ có các bit phần host đều là 0 là [[netaddr:địa chỉ mạng]]; nó đại diện cho chính mạng đó. Địa chỉ toàn 1 là [[bcastaddr:địa chỉ broadcast]]; nó dùng để gửi cho tất cả trong mạng. Ví dụ, trong mạng từ 192.168.1.0 đến 192.168.1.255, 192.168.1.0 là địa chỉ mạng và 192.168.1.255 là địa chỉ broadcast. Hai địa chỉ này không gán được cho thiết bị, nên thiết bị dùng được từ 1 đến 254: 254 địa chỉ.",
   "ls.22.cap2": "Mạng 192.168.1.0–255. Thiết bị dùng được 1–254, tức 254 địa chỉ.",
   "ls.22.h3": "Địa chỉ chỉ chính mình",
   "ls.22.p3": "Các địa chỉ bắt đầu bằng 127 là [[loopback:địa chỉ loopback]], chỉ chính thiết bị đó. Hay dùng nhất là 127.0.0.1. Dữ liệu gửi tới địa chỉ này không ra mạng mà quay về chính mình, nên rất tiện để thử chương trình trên máy tính của mình.",

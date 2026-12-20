@@ -359,5 +359,12 @@ export default {
   "fg.nEthernet": "以太网",
   "fg.nRouter": "路由器",
   "fg.nSwitch": "交换机",
-  "fg.nHub": "集线器"
+  "fg.nHub": "集线器",
+  "fg.placeValueAlt": "8位的权重从左边起是128、64、32、16、8、4、2和1。11000000中128和64的位为1：128 + 64 = 192。",
+  "fg.decToBinAlt": "从200中依次减去128、64和8，得到0。这些位为1：11001000。",
+  "fg.maskOctetsAlt": "每次从左边多加一个1的8位数：0、128、192、224、240、248、252、254、255。",
+  "fg.weight": "权重",
+  "fg.binary": "二进制",
+  "fg.decimal": "十进制",
+  "fg.onesCol": "1的个数",
 };

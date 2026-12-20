@@ -3,7 +3,7 @@
  *
  * The cards come from the lesson page (js/lessons.js), so nothing is written twice:
  *   cover (title + lead) → one card per heading (its text and its figure) → each animation →
- *   key points → each check question → each term of the lesson → the end
+ *   a link to the binary help page (lessons 21-24) → key points → each check question → each term of the lesson → the end
  * On a card:  わからない  marks it to look at again (shown at the end)
  *             a term: 覚えた / まだ  (まだ puts it into today's review, as a wrong answer in the quiz does)
  *             a check question: the same answers as on the lesson page (netw.checks)
@@ -32,6 +32,7 @@ export function swipeDeck(n) {
       else { const h = cur ? cur.h : null; close(); cards.push({ kind: 'sec', h, ps: [], fig: b, more: true }); }
     }
     else if (b.demo) { const h = cur ? cur.h : null; close(); cards.push({ kind: 'demo', demo: b.demo, opts: b.opts || {}, h }); }
+    else if (b.help) { close(); cards.push({ kind: 'help' }); }   /* lessons 21-24: a way to the binary help page */
     else if (b.points) { close(); cards.push({ kind: 'points', count: b.points }); }
     else if (b.check) { close(); for (let i = 1; i <= b.check; i++) cards.push({ kind: 'check', i }); }
   }
@@ -104,6 +105,9 @@ function cardInner(n, c, deck) {
   if (c.kind === 'demo') return `<div class="sw-kick-row"><p class="sw-kicker">${X.I.play}${X.H('lsn.try')}</p>${flagBtn(n, c)}</div><h2 class="sw-h">${X.H('demo.' + c.demo)}</h2>
     <div class="sw-demo" data-demo="${c.demo}" data-opts='${X.esc(JSON.stringify(c.opts))}'><div class="loading"><div class="spinner"></div></div></div>`;
   if (c.kind === 'points') return `<p class="sw-kicker">${X.I.bulb}${X.H('lsn.points')}</p><ol class="sw-points">${Array.from({ length: c.count }, (_, i) => `<li>${txt(n, 'pt' + (i + 1))}</li>`).join('')}</ol>`;
+  if (c.kind === 'help') return `<p class="sw-kicker">${X.I.bulb}${X.H('help.badge')}</p><h2 class="sw-h">${X.H('help.cardTitle')}</h2><p>${X.bi('help.cardSub')}</p>
+    <a class="sw-entry card" href="#/help"><span class="sw-entry-i">${X.I.book}</span><span><b>${X.H('help.open')}</b></span>${X.I.next}</a>
+    <a class="sw-entry card" href="#/drill"><span class="sw-entry-i mono">01</span><span><b>${X.H('dr.open')}</b></span>${X.I.next}</a>`;
   if (c.kind === 'check') return checkCard(n, c.i);
   if (c.kind === 'term') return termCard(n, c.id);
   return endCard(n, deck);
@@ -132,11 +136,12 @@ function cardLabel(n, c) {
   if (c.kind === 'sec') return c.h ? X.H(k(n, c.h)) : X.H('lesson.' + n);
   if (c.kind === 'demo') return X.H('demo.' + c.demo);
   if (c.kind === 'points') return X.H('lsn.points');
+  if (c.kind === 'help') return X.H('help.title');
   if (c.kind === 'check') return `Q${c.i} ${X.H('lsn.check')}`;
   if (c.kind === 'term') return X.termHTML(X.WORD_BY_ID[c.id]);
   return X.H('sw.end');
 }
-const KIND_ICON = { cover: 'book', sec: 'book', demo: 'play', points: 'bulb', check: 'quiz', term: 'list', end: 'check' };
+const KIND_ICON = { cover: 'book', sec: 'book', demo: 'play', help: 'bulb', points: 'bulb', check: 'quiz', term: 'list', end: 'check' };
 function drawToc(no) {
   const el = document.getElementById('sw-toc'); if (!el || !wide()) return;
   const n = X.S.route.n, deck = swipeDeck(n), st = swOf(n), flags = st.flags || [], seen = st.max || 0, m = X.checkMap();
