@@ -16,6 +16,7 @@ import { FACT_BY_ID } from './facts.js';
 import { Store, loadSettings, saveSettings } from './store.js';
 import { I, applySettings, langSelect, shuffle, seededRandom, toast } from './ui.js';
 import { termHTML, enName, rangeLabel as rangeLabelOf, rangeOptions, speakBtn as speakBtnOf, speak, choiceHTML } from './common.js';
+import { btOf, btPhase } from './battle.js';
 import { installBattleTc, battlePanelHTML, battleChange, drawBattle, afterBattleRender } from './battle-tc.js';
 
 const KEY = 'netw.teacher';
@@ -296,8 +297,13 @@ function codeEditHTML(c) {
     <p class="muted small">${H('tc.codeTip')}</p>
     <div class="row-btns left"><button class="btn btn-primary btn-sm" type="submit">${H('tc.codeSave')}</button><button class="linkbtn" type="button" data-act="tcCodeEdit">${H('bt.tc.cancel')}</button></div></form>${old}`;
 }
+/* the class screen is split into tabs: 授業中 (join, quick test, battle) · 課題 · 成績 (live table, weak terms) · メンバー */
+const TC_TABS = [['now', 'live'], ['task', 'flag'], ['grades', 'eye'], ['members', 'users']];
+const tcTab = () => { try { const v = localStorage.getItem('netw.tcTab'); return TC_TABS.some(x => x[0] === v) ? v : 'now'; } catch (e) { return 'now'; } };
+const battleLive = () => { const p = btPhase(btOf(C.cur), Date.now()); return !!p && p !== 'done'; };
+const quickLive = () => { const q = C.cur && C.cur.quick; return !!(q && !(q.end && Date.parse(q.end) < Date.now())); };
 function classViewHTML() {
-  const c = C.cur, d = C.draft, live = isLiveC(c), url = joinURL(c);
+  const c = C.cur, d = C.draft, live = isLiveC(c), url = joinURL(c), tab = tcTab();
   const ids = wordsIn(d.range).map(w => w.id);
   const saved = c.task && ['range', 'mode', 'n', 'seed'].every(k => String(c.task[k]) === String(d[k]));
   const modeOpts = TASK_MODES.map(m => [m, `${T('quiz.m.' + m)} (${poolSize(ids, m, { listen: m === 'listen' })})`]);
@@ -309,7 +315,8 @@ function classViewHTML() {
         <button class="btn btn-danger btn-sm" data-act="tcStop">${H('tc.stop')}</button>`
         : `<span class="muted small">${H('tc.liveStart')}</span>${[45, 50, 90].map(m => `<button class="btn btn-primary btn-sm" data-act="tcLive" data-min="${m}" ${c.task ? '' : 'disabled'}>${I.live}${m}${esc(T('tc.min'))}</button>`).join('')}`}</div></div>
     ${c.task ? '' : `<p class="note">${H('tc.taskFirst')}</p>`}
-    <div class="tc-grid">
+    <nav class="tc-tabs" role="tablist">${TC_TABS.map(([id, icon]) => `<button role="tab" class="tc-tab ${tab === id ? 'on' : ''}" aria-selected="${tab === id}" data-act="tcTab" data-tab="${id}">${I[icon]}<span>${H('tc.tab.' + id)}</span>${id === 'now' && (battleLive() || quickLive()) ? '<b class="badge dot"></b>' : ''}</button>`).join('')}</nav>
+    ${tab === 'now' ? `<div class="tc-grid">
       <section class="card panel tc-join">
         <h2>${I.qr} ${H('tc.joinTitle')}</h2>
         <div class="tc-join-in"><div id="cqr" class="qr small-qr"></div>
@@ -318,6 +325,10 @@ function classViewHTML() {
           <div class="row-btns left"><button class="btn btn-ghost btn-sm" data-act="tcCopy">${I.link}${H('t.copy')}</button><button class="btn btn-ghost btn-sm" data-act="bigQR" data-cls="1">${I.screen}${H('t.big')}</button></div>
           <label class="chk"><input type="checkbox" data-act="tcOpen" ${c.open ? 'checked' : ''}><span>${H('tc.open')}</span></label></div></div>
       </section>
+      ${quickCardHTML()}
+    </div>
+    ${battlePanelHTML()}` : ''}
+    ${tab === 'task' ? `<div class="tc-grid tc-one">
       <section class="card panel form tc-task">
         <h2>${I.flag} ${H('cls.task')}</h2>
         <label class="fld"><span>${H('range.label')}</span><select data-d="range">${rangeOptions(RANGE_SETS, d.range, rangeWithCount, T)}</select></label>
@@ -327,18 +338,16 @@ function classViewHTML() {
         <div class="row-btns left"><button class="btn btn-primary" data-act="tcSaveTask" ${saved ? 'disabled' : ''}>${H(saved ? 'tc.saved' : 'tc.saveTask')}</button>${c.task && !saved ? `<button class="linkbtn" data-act="tcUndo">${H('tc.undo')}</button>` : ''}</div>
         <p class="muted small">${H('tc.taskTip')}</p>
       </section>
-      ${quickCardHTML()}
-    </div>
-    ${battlePanelHTML()}
-    <section class="card panel tc-table-card">
+    </div>` : ''}
+    ${tab === 'grades' ? `<section class="card panel tc-table-card">
       <div class="tc-table-head"><h2>${I.eye} ${H('tc.table')}</h2>${rtStatus()}${viewSelect()}${sortSelect()}
         <button class="btn btn-ghost btn-sm" data-act="tcSlide" data-p="worst" ${viewData() ? '' : 'disabled'}>${I.screen}${H('tc.mistakes')}</button>
         <label class="chk"><input type="checkbox" data-act="tcHide" ${C.hide ? 'checked' : ''}><span>${H('tc.hide')}</span></label></div>
       <div id="live-table">${tableHTML()}</div>
     </section>
-    <section class="card panel"><h2>${I.bulb} ${H('tc.weak')}</h2><p class="muted small">${H('tc.weakSub')}</p><div id="weak">${weakHTML()}</div></section>
-    <section class="card panel"><h2>${I.users} ${H('tc.students')} <span class="count">${C.members.length}</span></h2><div id="members">${membersHTML()}</div></section>
-    <div class="row-btns left"><button class="linkbtn danger" data-act="tcDelete">${I.trash}${H('tc.delete')}</button></div>
+    <section class="card panel"><h2>${I.bulb} ${H('tc.weak')}</h2><p class="muted small">${H('tc.weakSub')}</p><div id="weak">${weakHTML()}</div></section>` : ''}
+    ${tab === 'members' ? `<section class="card panel"><h2>${I.users} ${H('tc.students')} <span class="count">${C.members.length}</span></h2><div id="members">${membersHTML()}</div></section>
+    <div class="row-btns left"><button class="linkbtn danger" data-act="tcDelete">${I.trash}${H('tc.delete')}</button></div>` : ''}
   </main>`;
 }
 function viewSelect() {
@@ -537,6 +546,7 @@ const classActions = {
   tcCopy() { const url = joinURL(C.cur); if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(() => toast(T('t.copied')), selectURL); else selectURL(); },
   tcSeed() { C.draft.seed = newSeed(); render(); },
   tcCodeEdit() { C.codeEdit = !C.codeEdit; render(); },
+  tcTab(el) { try { localStorage.setItem('netw.tcTab', el.dataset.tab); } catch (e) { /* the tab is only a convenience */ } render(); },
   tcUndo() { C.draft = Object.assign({}, C.cur.task); render(); },
   tcSaveTask() {
     act(async () => {
