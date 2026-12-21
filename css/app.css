@@ -1668,3 +1668,18 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
   .ex-layout { display: block; margin: 0; }
   .ex-right { display: block; }
 }
+/* saved tests */
+.ex-saved { display: flex; flex-direction: column; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.ex-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.ex-now .muted { flex-basis: 100%; }
+.ex-state { font-size: .75rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+.ex-state.ok { background: var(--ok-soft); color: var(--ok); }
+.ex-state.warn { background: var(--warn-soft); color: var(--warn); }
+.ex-save-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-slist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; max-height: 30vh; overflow-y: auto; }
+.ex-slist li { display: flex; align-items: center; gap: 4px; padding-right: 6px; }
+.ex-slist li + li { border-top: 1px solid var(--line); }
+.ex-slist li.on { background: var(--accent-soft); }
+.ex-s { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; padding: 8px 10px; border: 0; background: none; cursor: pointer; color: var(--ink); }
+.ex-s b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-slist .icon-btn { color: var(--ink-3); }

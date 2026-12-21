@@ -9,7 +9,8 @@
  *   moved up/down, given its points, edited (its wording; the teacher's own wording is kept as typed), or removed.
  *   Questions of the same kind next to each other form one part (第1問 …) with its instruction and points.
  * The version (A–D) changes the order of the choices, so neighbours get different letters.
- * Everything is kept in this browser (netw.exam).
+ * The test being made is kept in this browser (netw.exam). Tests can be saved under their title and opened
+ * again later (netw.exams, in this browser too).
  * ========================================================= */
 import { t, th, esc, loadLang, loadText, textReady, htmlLang, LANGS } from './i18n.js';
 import { WORD_BY_ID } from './words.js';
@@ -30,6 +31,39 @@ const E = Object.assign({ title: '', sub: '', minutes: 50, lang: 'ja', version: 
   Store.get(KEY, {}));
 let editing = -1;          /* the question being edited on the sheet */
 const save = () => Store.set(KEY, E);
+
+/* ---------- saved tests ---------- */
+const SAVED = 'netw.exams';
+const CONTENT = ['title', 'sub', 'minutes', 'lang', 'version', 'fid', 'fname', 'items'];
+const contentOf = o => JSON.stringify(CONTENT.map(k => o[k]));
+const savedList = () => Store.get(SAVED, []) || [];
+const savedOf = id => savedList().find(x => x.id === id);
+const nameOf = o => o.title || t('ex.defTitle', o.lang || 'ja');
+/** the test on screen differs from its saved copy (or was never saved and has questions) */
+const dirty = () => { const s0 = E.id && savedOf(E.id); return s0 ? contentOf(s0) !== contentOf(E) : E.items.length > 0; };
+const stamp = ms => { const d = new Date(ms), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+function storeTest(asNew) {
+  const list = savedList(), id = !asNew && E.id && list.some(x => x.id === E.id) ? E.id : 'x' + Date.now().toString(36);
+  const rec = { id, savedAt: Date.now(), ...JSON.parse(JSON.stringify(Object.fromEntries(CONTENT.map(k => [k, E[k]])))) };
+  const i = list.findIndex(x => x.id === id);
+  if (i >= 0) list[i] = rec; else list.unshift(rec);
+  Store.set(SAVED, list); E.id = id; save();
+}
+function savedHTML() {
+  const list = savedList(), cur = E.id && savedOf(E.id), d = dirty();
+  return `<section class="ex-saved">
+    <h2 class="ex-h">${I.book}${X.H('ex.saved')}</h2>
+    <div class="ex-now"><span class="muted small">${X.H('ex.editing')}</span><b>${esc(nameOf(E))}</b>
+      <span class="ex-state ${d ? 'warn' : 'ok'}">${X.H(cur ? (d ? 'ex.changed' : 'ex.isSaved') : 'ex.notSaved')}</span></div>
+    <div class="ex-save-btns"><button class="btn btn-primary btn-sm" data-act="exSave" ${E.items.length && d ? '' : 'disabled'}>${I.check}${X.H(cur ? 'ex.saveOver' : 'ex.save')}</button>
+      ${cur ? `<button class="btn btn-ghost btn-sm" data-act="exSaveNew" ${E.items.length ? '' : 'disabled'}>${X.H('ex.saveCopy')}</button>` : ''}
+      <button class="btn btn-ghost btn-sm" data-act="exNew">${I.plus}${X.H('ex.new')}</button></div>
+    ${list.length ? `<ul class="ex-slist">${list.map(x => `<li class="${x.id === E.id ? 'on' : ''}"><button class="ex-s" data-act="exOpen" data-id="${x.id}">
+        <b>${esc(nameOf(x))}</b><span class="muted small">${x.sub ? esc(x.sub) + ' · ' : ''}${X.H('ex.count', { n: x.items.length, p: x.items.reduce((a, y) => a + (+y.p || 0), 0) })} · ${stamp(x.savedAt)}</span></button>
+        <button class="icon-btn sm" data-act="exSDel" data-id="${x.id}" title="${esc(X.T('ex.sDel'))}" aria-label="${esc(X.T('ex.sDel'))}">${I.trash}</button></li>`).join('')}</ul>`
+      : `<p class="muted small">${X.H('ex.noSaved')}</p>`}
+  </section>`;
+}
 
 /* ---------- the bank ---------- */
 function lessonsIn(r) {
@@ -174,7 +208,7 @@ export function examHTML() {
   if (!textsReady()) return `<main class="wrap"><div class="loading"><div class="spinner"></div></div></main>`;
   return `<main class="wrap wide"><h1 class="page-title">${X.H('t.test')}</h1><p class="muted">${X.H('ex.sub1')}</p>
     <div class="ex-layout">
-      <aside class="card panel form ex-panel">${settingsHTML()}${bankHTML()}</aside>
+      <aside class="card panel form ex-panel">${savedHTML()}${settingsHTML()}${bankHTML()}</aside>
       <div class="ex-right">
         <div class="ex-bar card no-print"><b>${X.H('ex.count', { n: E.items.length, p: total() })}</b>
           <button class="btn btn-primary" data-act="print" ${E.items.length ? '' : 'disabled'}>${I.print}${X.H('t.print')}</button>
@@ -213,6 +247,25 @@ export function installExam(ctx) {
       editing = -1; save(); X.render();
     },
     exRestore(el) { delete E.items[+el.dataset.i].q; editing = -1; save(); X.render(); },
+    exSave() { storeTest(false); X.render(); toast(X.T('ex.didSave', { name: nameOf(E) })); },
+    exSaveNew() { storeTest(true); X.render(); toast(X.T('ex.didSave', { name: nameOf(E) })); },
+    exNew() {
+      if (dirty() && !confirm(X.T('ex.dropAsk'))) return;
+      Object.assign(E, { id: null, title: '', sub: '', items: [] }); editing = -1; save(); X.render();
+    },
+    exOpen(el) {
+      if (el.dataset.id === E.id && !dirty()) return;
+      if (dirty() && !confirm(X.T('ex.dropAsk'))) return;
+      const x = savedOf(el.dataset.id); if (!x) return;
+      CONTENT.forEach(k => { E[k] = JSON.parse(JSON.stringify(x[k])); }); E.id = x.id; editing = -1; save();
+      loadLang(E.lang).then(() => X.render());
+    },
+    exSDel(el) {
+      const x = savedOf(el.dataset.id); if (!x || !confirm(X.T('ex.sDelAsk', { name: nameOf(x) }))) return;
+      Store.set(SAVED, savedList().filter(y => y.id !== x.id));
+      if (E.id === x.id) E.id = null;
+      save(); X.render();
+    },
     exClear() { if (!confirm(X.T('ex.clearAsk'))) return; E.items = []; editing = -1; save(); X.render(); },
   });
   document.addEventListener('change', async e => {
@@ -233,6 +286,8 @@ export function installExam(ctx) {
 function redrawSheets(keepPts) {
   const paper = document.querySelector('.ex-right .paper'), bar = document.querySelector('.ex-bar b');
   if (bar) bar.innerHTML = X.H('ex.count', { n: E.items.length, p: total() });
+  const sv = document.querySelector('.ex-saved');
+  if (sv) sv.outerHTML = savedHTML();
   if (!paper) return;
   const a = document.activeElement, at = a && a.dataset && a.dataset.exPts;
   paper.innerHTML = sheetsHTML();
