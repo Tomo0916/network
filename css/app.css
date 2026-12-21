@@ -1607,14 +1607,14 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .ex-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
 .ex-top .page-title { margin: 0; }
 .ex-top p { margin: 0; }
-.ex-layout { display: grid; grid-template-columns: minmax(300px, 340px) minmax(0, 1fr) minmax(290px, 320px); gap: 16px; align-items: start; margin-top: 12px; }
+.ex-layout { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(0, 520px) minmax(300px, 380px); gap: 16px; align-items: start; margin-top: 12px; }
 .ex-col { position: sticky; top: 150px; max-height: calc(100vh - 166px); overflow-y: auto; }
 .ex-bankcol { padding: 14px; }
 .ex-side { display: flex; flex-direction: column; gap: 12px; }
 .ex-side-c { padding: 14px; display: flex; flex-direction: column; gap: 18px; }
 .ex-side-c > section + section { border-top: 1px solid var(--line); padding-top: 14px; }
 .ex-center { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-@media screen { .ex-center .sheet { zoom: var(--ex-z, 1); } }
+@media screen { .ex-center .sheet { zoom: var(--ex-z, 1); } .ex-center .paper { align-items: center; } }
 .ex-tabs { display: none; }
 /* the band */
 .ex-band { position: sticky; top: calc(var(--ex-tb, 60px) + 4px); z-index: 4; margin-top: 12px; padding: 10px 14px; display: grid; grid-template-columns: auto minmax(220px, 1fr) auto; grid-template-areas: "name main btns" "tags tags tags"; gap: 6px 16px; align-items: center; }

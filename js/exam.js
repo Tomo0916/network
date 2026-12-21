@@ -507,7 +507,7 @@ function fitPaper() {
   const tb = document.querySelector('.topbar'); if (tb) document.documentElement.style.setProperty('--ex-tb', tb.offsetHeight + 'px');
   const c = document.querySelector('.ex-center'); if (!c) return;
   const w = c.clientWidth; if (!w) return;
-  document.documentElement.style.setProperty('--ex-z', Math.min(1, (w - 8) / 800).toFixed(3));
+  document.documentElement.style.setProperty('--ex-z', Math.min(innerWidth < 1280 ? 1 : .63, (w - 8) / 800).toFixed(3));
 }
 
 export function installExam(ctx) {
