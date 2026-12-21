@@ -26,7 +26,7 @@ export default {
   "ls.10.e1b": "Tầng Internet",
   "ls.10.e1c": "Tầng vật lý",
   "ls.10.e1x": "Từ dưới lên: giao diện mạng, Internet, giao vận, ứng dụng.",
-  "ls.10.e2q": "Giao thức trung tâm của tầng Internet trong TCP/IP là gì?",
+  "ls.10.e2q": "Trong mô hình bốn tầng, giao thức nào là trung tâm của tầng Internet?",
   "ls.10.e2a": "IP",
   "ls.10.e2b": "TCP",
   "ls.10.e2c": "HTTP",

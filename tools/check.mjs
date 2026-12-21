@@ -187,5 +187,25 @@ for (const mode of ['mix', 'scene', 'fact', 'listen']) for (let i = 0; i < 10; i
 }
 console.log(`   questions in all words: mix ${poolSize(all, 'mix')}, situations ${poolSize(all, 'scene')}, numbers/order ${poolSize(all, 'fact')}, listening ${poolSize(all, 'listen')}`);
 
+/* a question must not give its answer away: the term (or its English / full / local name) in its own
+   explanation or hint (both are asked as "which term is this?"), in a situation question, and the right
+   choice inside a number/order question or a lesson's check question. Known harmless matches are listed. */
+const LEAK_OK = new Set(['f.gwsame', 'ls.27.c2', 'en:ls.23.c2', 'en:w.ack.desc', 'en:s.ack1', 'en:s.ack2', 'en:w.as.desc', 'id:w.as.desc', 'id:s.as3', 'id:ls.32.c1', 'vi:w.lan.tip']);
+{
+  const nz = t => String(t || '').replace(/\{([^|}]*)\|[^}]*\}/g, '$1').replace(/\[\[[^:\]]*:([^\]]*)\]\]/g, '$1').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  const leaks = [];
+  for (const l of ['ja', 'easy', 'en', 'ne', 'fr', 'my', 'bn', 'si', 'id', 'vi', 'zh']) {
+    const D = (await imp(`i18n/${l}.js`)).default;
+    const names = w => [w.term.replace(/[（(].*$/, ''), w.en, w.full, D['nm.' + w.id]].filter(Boolean).map(nz).filter(x => x.length >= 2);
+    const chk = (key, text, ans) => { if (LEAK_OK.has(key) || LEAK_OK.has(l + ':' + key)) return; const t = nz(text); const hit = ans.find(a => t.includes(a)); if (hit) leaks.push(`${l}:${key} contains "${hit}"`); };
+    WORDS.forEach(w => ['desc', 'tip'].forEach(f => chk(`w.${w.id}.${f}`, D[`w.${w.id}.${f}`], names(w))));
+    SCENES.forEach(sc => chk('s.' + sc.id, D['s.' + sc.id], names(WORD_BY_ID[sc.word])));
+    FACTS.forEach(f => { const a = nz(String(f.opts[0]).replace(/^@/, '')); if (a.length >= 2) chk('f.' + f.id, D['f.' + f.id], [a]); });
+    for (const n of LESSONS) { let T; try { T = (await imp(`text/${l}/${n}.js`)).default; } catch { continue; }
+      ['c1', 'c2', 'e1', 'e2'].forEach(i => { const a = nz(T[`ls.${n}.${i}a`]); if (a.length >= 2) chk(`ls.${n}.${i}`, T[`ls.${n}.${i}q`], [a]); }); }
+  }
+  leaks.forEach(x => warn('the answer shows in the question: ' + x));
+}
+
 console.log(errors ? `\n${errors} error(s), ${warnings} warning(s)` : `\nOK (${warnings} warning(s))`);
 process.exit(errors ? 1 : 0);

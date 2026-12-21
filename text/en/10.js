@@ -26,7 +26,7 @@ export default {
   "ls.10.e1b": "The internet layer",
   "ls.10.e1c": "The physical layer",
   "ls.10.e1x": "From the bottom: network interface, internet, transport and application layers.",
-  "ls.10.e2q": "Which protocol is at the centre of the TCP/IP internet layer?",
+  "ls.10.e2q": "In the four-layer model, which protocol is at the center of the internet layer?",
   "ls.10.e2a": "IP",
   "ls.10.e2b": "TCP",
   "ls.10.e2c": "HTTP",

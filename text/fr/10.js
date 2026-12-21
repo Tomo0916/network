@@ -26,7 +26,7 @@ export default {
   "ls.10.e1b": "La couche internet",
   "ls.10.e1c": "La couche physique",
   "ls.10.e1x": "De bas en haut : interface réseau, internet, transport, application.",
-  "ls.10.e2q": "Quel protocole est au cœur de la couche internet de TCP/IP ?",
+  "ls.10.e2q": "Dans le modèle à quatre couches, quel protocole est au cœur de la couche internet ?",
   "ls.10.e2a": "IP",
   "ls.10.e2b": "TCP",
   "ls.10.e2c": "HTTP",

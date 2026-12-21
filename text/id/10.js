@@ -26,7 +26,7 @@ export default {
   "ls.10.e1b": "Lapisan internet",
   "ls.10.e1c": "Lapisan fisik",
   "ls.10.e1x": "Dari bawah: antarmuka jaringan, internet, transport, aplikasi.",
-  "ls.10.e2q": "Protokol apa yang menjadi pusat lapisan internet TCP/IP?",
+  "ls.10.e2q": "Dalam model empat lapisan, protokol apa yang menjadi inti lapisan internet?",
   "ls.10.e2a": "IP",
   "ls.10.e2b": "TCP",
   "ls.10.e2c": "HTTP",
