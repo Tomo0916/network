@@ -1715,3 +1715,13 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .ex-tools .ex-rate { grid-column: 1 / -1; margin: 0; font-size: 10px; padding: 0 4px; }
 .ex-lv-name { display: block; font-size: 9px; color: #5b6170; line-height: 1.1; }
 .ex-stat { margin: 0; }
+/* written test: sending to a class */
+.ex-send { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.ex-send-h { display: flex; justify-content: space-between; align-items: center; }
+.ex-send-row { display: grid; grid-template-columns: 2fr 1.2fr 1fr; gap: 10px; }
+@media (max-width: 1200px) { .ex-send-row { grid-template-columns: 1fr; } }
+.ex-send-ok { margin: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--ok); font-weight: 700; }
+.ex-send-ok svg { width: 18px; height: 18px; }
+.ex-prints summary { cursor: pointer; font-size: .88rem; font-weight: 700; color: var(--ink-2); }
+.ex-prints .ex-slist { margin-top: 6px; }
+.qt-title { margin: 0 0 4px; }

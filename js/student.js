@@ -19,7 +19,7 @@ import { GROUP_BY_ID, DEMOS, CHAPTERS, LESSONS } from './groups.js';
 import { LESSON_PAGES, hasPage, termRefs, PAGE_LIST } from './lessons.js';
 import { FIGURES, termLabels } from './figures.js';
 import { STAGES, CMDS, FLOW, LINKS, JOURNEY } from './roadmap.js';
-import { RANGES, RANGE_SETS, isRange, wordsIn, groupsIn, makeQuiz, makeSort, poolSize, taskQuiz, taskKey, qidOf } from './quiz.js';
+import { RANGES, RANGE_SETS, isRange, wordsIn, groupsIn, makeQuiz, makeSort, poolSize, taskQuiz, taskKey, qidOf, quickQuiz, ckKey, quizLessons } from './quiz.js';
 import { FACT_BY_ID } from './facts.js';
 import { Store, loadSettings, saveSettings, loadProgress, saveProgress, recordAnswer, dueWords } from './store.js';
 import * as BE from './backend.js';
@@ -489,13 +489,14 @@ function quickHTML() {
   const q = S.klass && S.klass.quick;
   if (q && quickOn() && (!S.qt || S.qt.id !== q.id)) {
     const run = Store.get('netw.qrun', null), past = Store.get('netw.quicks', {})[q.id];
-    const def = { range: q.range, mode: q.mode, n: q.n, at: q.at };
+    const def = { range: q.range, mode: q.mode, n: q.n, at: q.at, ...(q.items ? { items: q.items, title: q.title || '' } : {}) };
     S.qt = { id: q.id, def, list: quickList(q.id, def), ans: past && past.ans ? past.ans : run && run.id === q.id ? run.ans : [] };
   }
   const st = quickState(), qt = S.qt;
+  if (qt && !quizTextsReady(qt.list)) return `<main class="wrap narrow"><div class="loading"><div class="spinner"></div></div></main>`;
   if (st === 'none') return `<main class="wrap narrow"><section class="card empty"><div class="empty-icon">${I.flag}</div><h1>${H('cls.quick')}</h1><p class="muted">${H('cls.noQuick')}</p><div class="row-btns"><a class="btn btn-ghost" href="#/">${H('nav.home')}</a></div></section>${pastQuicksHTML()}</main>`;
   if (st === 'wait') return `<main class="wrap narrow"><section class="card empty quick-wait"><h1>${H('cls.quick')}</h1>
-    <p class="muted">${H('cls.taskInfo', { range: rangeLabel(q.range), mode: T('quiz.m.' + q.mode), n: q.n })}${q.end ? ' · ' + H('cls.quickLimit', { t: mmss(Date.parse(q.end) - Date.parse(q.at)) }) : ''}</p>
+    <p class="muted">${q.items ? `<b>${esc(q.title || T('ex.defTitle'))}</b> · ${H('cls.examInfo', { n: q.n })}` : H('cls.taskInfo', { range: rangeLabel(q.range), mode: T('quiz.m.' + q.mode), n: q.n })}${q.end ? ' · ' + H('cls.quickLimit', { t: mmss(Date.parse(q.end) - Date.parse(q.at)) }) : ''}</p>
     <div class="countdown" id="qt-count">${Math.max(0, Math.ceil((Date.parse(q.at) - now()) / 1000))}</div><p>${H('cls.quickSoon')}</p></section></main>`;
   if (st === 'done') {
     finishQuick();
@@ -507,17 +508,26 @@ function quickHTML() {
       <div class="row-btns"><a class="btn btn-ghost" href="#/">${H('nav.home')}</a></div></section>${pastQuicksHTML(qt.id)}</main>`;
   }
   const x = qt.list[qt.ans.length], w = WORD_BY_ID[x.id];
-  return `<main class="wrap narrow">
+  return `<main class="wrap narrow">${q.items && q.title ? `<p class="muted small qt-title">${esc(q.title)}</p>` : ''}
     <div class="qhead"><h1 class="page-title">${H('cls.quick')}</h1><div class="qhead-r">${q.end ? `<span class="qt-timer" id="qt-timer">${I.repeat}${mmss(Date.parse(q.end) - now())}</span>` : ''}<span class="count">${qt.ans.length + 1} / ${qt.list.length}</span></div></div>
     <div class="bar"><i style="width:${qt.ans.length / qt.list.length * 100}%"></i></div>
-    <p class="prompt">${H('quiz.' + x.type)} ${x.type === 's2t' || x.type === 'fact' ? '' : groupTag(GROUP_BY_ID[w.group])}</p>
+    <p class="prompt">${H('quiz.' + x.type)} ${x.type === 's2t' || x.type === 'fact' || !w ? '' : groupTag(GROUP_BY_ID[w.group])}</p>
     ${qBox(x)}
     <div class="opts">${x.opts.map((v, i) => `<button class="opt" data-act="qtAnswer" data-id="${v}"><span class="k">${i + 1}</span>${qOpt(x, v, false)}</button>`).join('')}</div>
   </main>`;
 }
 /* the questions of a quick test: the same for everyone, and the same again later (seeded by its id) */
-const quickList = (id, def) => taskQuiz({ range: def.range, mode: def.mode, n: def.n, seed: id, at: def.at }, seededRandom);
-const optText = (x, v) => x.type === 'fact' ? choiceHTML(FACT_BY_ID[x.fact].opts[+v], T) : x.type === 't2d' ? bi(`w.${v}.desc`) : termHTML(WORD_BY_ID[v]) + enName(WORD_BY_ID[v]);
+const quickList = (id, def) => quickQuiz({ ...def, id }, seededRandom);
+/* a test sent from the written test builder may ask the textbook's questions: their texts are loaded first */
+const unlinkT = s => String(s).replace(/\[\[[a-z0-9-]+:([^\]]*)\]\]/g, '$1');
+function quizTextsReady(list) {
+  const ls = quizLessons(list || []); if (!ls.length) return true;
+  const langs = [...new Set([L(), 'en', S.settings.second].filter(Boolean))];
+  if (langs.every(l => ls.every(n => textReady(l, String(n))))) return true;
+  Promise.all(langs.flatMap(l => ls.map(n => loadText(l, String(n))))).then(() => render());
+  return false;
+}
+const optText = (x, v) => x.type === 'ck' ? unlinkT(bi(ckKey(x.ck) + v)) : x.type === 'fact' ? choiceHTML(FACT_BY_ID[x.fact].opts[+v], T) : x.type === 't2d' ? bi(`w.${v}.desc`) : termHTML(WORD_BY_ID[v]) + enName(WORD_BY_ID[v]);
 /* every question with ○ × –, the right answer and (when wrong) what the student chose */
 function qtReviewList(list, ans) {
   return `<ol class="qt-review">${list.map((x, i) => {
@@ -541,7 +551,7 @@ function pastQuicksHTML(skip) {
   if (!rows.length) return '';
   return `<section class="card panel qt-past"><h2>${H('cls.qtPast')}</h2><ul>${rows.map(([id, r]) => {
     const wrong = r.n - r.score;
-    return `<li><div><b>${r.score} / ${r.n}</b><span class="muted small">${esc(new Date(r.at).toLocaleDateString())} · ${esc(rangeLabel(r.def.range))}</span></div>
+    return `<li><div><b>${r.score} / ${r.n}</b><span class="muted small">${esc(new Date(r.at).toLocaleDateString())} · ${esc(r.def.items ? r.def.title || T('ex.defTitle') : rangeLabel(r.def.range))}</span></div>
       <div class="row-btns left">${wrong ? `<button class="btn btn-ghost btn-sm" data-act="qtPractice" data-id="${esc(id)}" data-which="wrong">${I.repeat}${H('cls.qtReview', { n: wrong })}</button>` : ''}
       <button class="btn btn-ghost btn-sm" data-act="qtPractice" data-id="${esc(id)}" data-which="all">${I.reset}${H('cls.qtRetry')}</button></div></li>`; }).join('')}</ul></section>`;
 }
@@ -549,7 +559,8 @@ function startQuickPractice(id, which) {
   const r = Store.get('netw.quicks', {})[id];
   const list = S.qt && S.qt.id === id ? S.qt.list : r && r.def ? quickList(id, r.def) : [];
   const ans = S.qt && S.qt.id === id ? S.qt.ans : r ? r.ans || [] : [];
-  const pick = which === 'wrong' ? list.filter((x, i) => !(ans[i] && ans[i].ok)) : list;
+  /* practice uses the quiz screen, which asks about terms: the textbook's questions are left out of it */
+  const pick = (which === 'wrong' ? list.filter((x, i) => !(ans[i] && ans[i].ok)) : list).filter(x => x.type !== 'ck');
   if (!pick.length) return;
   clearAuto();
   S.quiz = { practice: { id, which }, review: false, mode: 'mix', list: pick.map(x => ({ ...x, opts: shuffle([...x.opts]) })), i: 0, score: 0, ans: null, missed: [], state: 'q', spoken: -1 };
@@ -568,7 +579,7 @@ function qtAnswer(v) {
   if (!qt || quickState() !== 'q') return;
   const i = qt.ans.length, x = qt.list[i], ok = v === x.answer;
   qt.ans.push({ v, ok });
-  recordAnswer(S.progress, x.id, ok, false); save();
+  if (WORD_BY_ID[x.id]) { recordAnswer(S.progress, x.id, ok, false); save(); }
   BE.logAttempt({ class_id: S.cls.id, word: x.id, qid: qidOf(x), kind: 'quick', seed: qt.id, pos: i, choice: String(v).slice(0, 40), ok });
   Store.set('netw.qrun', { id: qt.id, ans: qt.ans });
   render(); window.scrollTo(0, 0);
@@ -761,6 +772,9 @@ function scheduleAuto() {
 /* one question: the box above the options, and the text of one option (shown = the answer is known) */
 function qBox(q) {
   const w = WORD_BY_ID[q.id];
+  /* the teacher's own wording (a test from the written test builder), and the textbook's questions */
+  if (q.qt) return `<div class="qbox"><p class="desc">${esc(q.qt)}</p></div>`;
+  if (q.type === 'ck') return `<div class="qbox"><p class="desc">${unlinkT(bi(ckKey(q.ck) + 'q'))}</p></div>`;
   return {
     s2t: () => `<div class="qbox scene">${I.scene}<p class="desc">${bi('s.' + q.scene)}</p></div>`,
     fact: () => `<div class="qbox scene">${I.hash}<p class="desc">${bi('f.' + q.fact)}</p></div>`,
@@ -773,6 +787,7 @@ function qBox(q) {
   }[q.type]();
 }
 function qOpt(q, v, shown) {
+  if (q.type === 'ck') return `<span>${unlinkT(bi(ckKey(q.ck) + v))}</span>`;
   const f = q.fact && FACT_BY_ID[q.fact];
   if (q.type === 'fact') return `<span class="fact-opt">${choiceHTML(f.opts[+v], T)}</span>`;
     const o = WORD_BY_ID[v];

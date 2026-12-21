@@ -18,6 +18,9 @@
  *   5 answers on; when it does not fit the level (70 %+ → 覚える-like, under 40 % → 使う-like) the question is marked,
  *   and the bank can show only those. The level is printed only on the answers.
  * The version (A–D) changes the order of the choices, so neighbours get different letters.
+ * Sending a test to a class: the same questions become a quick test (quick.items, network-exam-quick.sql) —
+ *   the test being made, a saved test, or a printed one (every print is kept: netw.examPrints, newest 30).
+ *   On the phone, "write the term" is asked as "choose the term"; the teacher's own written questions stay on paper.
  * A second language (e.g. English) can be printed under the questions, the translated choices and the instructions.
  * The test being made is kept in this browser (netw.exam). Tests can be saved under their title and opened
  * again later (netw.exams, in this browser too).
@@ -45,6 +48,51 @@ const save = () => Store.set(KEY, E);
 /* the second language printed under the first one (none when it is the same) */
 const L2 = () => E.lang2 && E.lang2 !== E.lang ? E.lang2 : '';
 const bi2 = (html2, inline) => html2 ? `<span class="ex-bi${inline ? ' in' : ''}" lang="${htmlLang(L2())}">${html2}</span>` : '';
+
+/* ---------- printed tests (kept at each print) and sending a test to a class ---------- */
+const PRINTS = 'netw.examPrints';
+const printList = () => Store.get(PRINTS, []) || [];
+function keepPrint() {
+  if (!E.items.length) return;
+  const list = printList(), rec = { id: 'p' + Date.now().toString(36), savedAt: Date.now(), ...JSON.parse(JSON.stringify(Object.fromEntries(CONTENT.map(k => [k, E[k]])))) };
+  /* the same test printed again (e.g. a second copy) is kept once */
+  if (list[0] && contentOf(list[0]) === contentOf(rec)) list[0].savedAt = rec.savedAt; else list.unshift(rec);
+  Store.set(PRINTS, list.slice(0, 30));
+}
+const SEND = { open: false, src: 'cur', cls: '', min: 15, classes: null, state: '', busy: false, done: null };
+const sendItems = o => o.items.filter(x => x.t !== 'free').map(x => ({ t: x.t, r: x.r, ...(x.q != null && x.t !== 'free' ? { q: String(x.q).slice(0, 300) } : {}) }));
+const srcOf = v => v === 'cur' ? E : v.startsWith('s:') ? savedOf(v.slice(2)) : printList().find(x => x.id === v.slice(2));
+async function sendClasses() {
+  if (SEND.classes || SEND.state) return;
+  SEND.state = 'load';
+  try {
+    if (!(await X.BE.teacherSession())) { SEND.state = 'login'; X.render(); return; }
+    SEND.classes = await X.BE.myClasses(); SEND.state = 'ok';
+    if (!SEND.cls && SEND.classes[0]) SEND.cls = SEND.classes[0].id;
+  } catch (e) { SEND.state = 'err'; }
+  X.render();
+}
+function sendHTML() {
+  if (!SEND.open) return '';
+  sendClasses();
+  const src = srcOf(SEND.src) || E, its = sendItems(src), skipped = src.items.filter(x => x.t === 'free').length, writes = src.items.filter(x => x.t === 'write').length;
+  const opt = (v, label) => `<option value="${esc(v)}" ${SEND.src === v ? 'selected' : ''}>${esc(label)}</option>`;
+  const stamp2 = ms => { const d = new Date(ms); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  return `<section class="card ex-send no-print">
+    <div class="ex-send-h"><h2 class="ex-h">${I.users}${X.H('ex.send')}</h2><button class="icon-btn sm" data-act="exSendClose" aria-label="${esc(X.T('sw.close'))}">${I.x}</button></div>
+    ${SEND.done ? `<p class="ex-send-ok">${I.check}${X.H('ex.sendDone', { name: SEND.done.name, cls: SEND.done.cls })} <a href="#/class/${SEND.done.id}">${X.H('ex.sendOpen')}</a></p>` : ''}
+    <div class="ex-send-row">
+      <label class="fld"><span>${X.H('ex.sendSrc')}</span><select data-ex-send="src">${opt('cur', X.T('ex.srcCur') + '：' + nameOf(E))}
+        ${savedList().length ? `<optgroup label="${esc(X.T('ex.saved'))}">${savedList().map(x => opt('s:' + x.id, nameOf(x) + (x.sub ? ' · ' + x.sub : ''))).join('')}</optgroup>` : ''}
+        ${printList().length ? `<optgroup label="${esc(X.T('ex.printed'))}">${printList().map(x => opt('p:' + x.id, stamp2(x.savedAt) + ' ' + nameOf(x))).join('')}</optgroup>` : ''}</select></label>
+      ${SEND.state === 'ok' ? (SEND.classes.length ? `<label class="fld"><span>${X.H('ex.sendCls')}</span><select data-ex-send="cls">${SEND.classes.map(c => `<option value="${c.id}" ${SEND.cls === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : `<p class="muted small">${X.H('ex.noClass')}</p>`) : ''}
+      <label class="fld"><span>${X.H('ex.sendMin')}</span><select data-ex-send="min">${[0, 5, 10, 15, 20, 30, 45, 60].map(m => `<option value="${m}" ${+SEND.min === m ? 'selected' : ''}>${m ? m + X.T('tc.min') : X.T('ex.noLimit')}</option>`).join('')}</select></label>
+    </div>
+    <p class="muted small">${X.H('ex.sendCount', { n: its.length })}${writes ? ' · ' + X.H('ex.sendWrite', { n: writes }) : ''}${skipped ? ' · ' + X.H('ex.sendFree', { n: skipped }) : ''}</p>
+    ${SEND.state === 'login' ? `<p class="muted small">${X.H('ex.statLogin')} <a href="#/class">${X.H('t.class')}</a></p>` : SEND.state === 'err' ? `<p class="err">${X.H('ex.statErr')}</p>` : SEND.state === 'load' ? '<div class="spinner"></div>' : ''}
+    <div class="row-btns left"><button class="btn btn-primary" data-act="exSendGo" ${SEND.state === 'ok' && SEND.cls && its.length && !SEND.busy ? '' : 'disabled'}>${I.live}${X.H('ex.sendGo')}</button></div>
+  </section>`;
+}
 
 /* ---------- saved tests ---------- */
 const SAVED = 'netw.exams';
@@ -74,8 +122,12 @@ function savedHTML() {
       <button class="btn btn-ghost btn-sm" data-act="exNew">${I.plus}${X.H('ex.new')}</button></div>
     ${list.length ? `<ul class="ex-slist">${list.map(x => `<li class="${x.id === E.id ? 'on' : ''}"><button class="ex-s" data-act="exOpen" data-id="${x.id}">
         <b>${esc(nameOf(x))}</b><span class="muted small">${x.sub ? esc(x.sub) + ' · ' : ''}${X.H('ex.count', { n: x.items.length, p: x.items.reduce((a, y) => a + (+y.p || 0), 0) })} · ${stamp(x.savedAt)}</span></button>
+        <button class="icon-btn sm" data-act="exSendFrom" data-src="s:${x.id}" title="${esc(X.T('ex.send'))}" aria-label="${esc(X.T('ex.send'))}">${I.users}</button>
         <button class="icon-btn sm" data-act="exSDel" data-id="${x.id}" title="${esc(X.T('ex.sDel'))}" aria-label="${esc(X.T('ex.sDel'))}">${I.trash}</button></li>`).join('')}</ul>`
       : `<p class="muted small">${X.H('ex.noSaved')}</p>`}
+    ${printList().length ? `<details class="ex-prints"><summary>${X.H('ex.printed')} (${printList().length})</summary><p class="muted small">${X.H('ex.printedNote')}</p>
+      <ul class="ex-slist">${printList().map(x => `<li><button class="ex-s" data-act="exOpenP" data-id="${x.id}"><b>${esc(nameOf(x))}</b><span class="muted small">${X.H('ex.count', { n: x.items.length, p: x.items.reduce((a, y) => a + (+y.p || 0), 0) })} · ${stamp(x.savedAt)}</span></button>
+        <button class="icon-btn sm" data-act="exSendFrom" data-src="p:${x.id}" title="${esc(X.T('ex.send'))}" aria-label="${esc(X.T('ex.send'))}">${I.users}</button></li>`).join('')}</ul></details>` : ''}
   </section>`;
 }
 
@@ -126,7 +178,7 @@ function loadStats() {
 /* which answers in the app are the same question: the check questions on the lesson pages; for a term, the quiz's
    "explanation → term" (and its tip / English forms) or "term → explanation"; situations; numbers and orders */
 function qidsOf(kind, ref) {
-  if (kind === 'check') return ref.split('.')[1][0] === 'e' ? [] : ['c:' + ref];
+  if (kind === 'check') return ['c:' + ref];
   if (kind === 'choice') return ['d2t:', 'tip2t:', 'e2t:'].map(p => p + ref);
   if (kind === 'desc') return ['t2d:' + ref];
   if (kind === 'scene') return ['s:' + ref];
@@ -324,8 +376,10 @@ export function examHTML() {
       <aside class="card panel form ex-panel">${savedHTML()}${settingsHTML()}${bankHTML()}</aside>
       <div class="ex-right">
         <div class="ex-bar card no-print"><b>${X.H('ex.count', { n: E.items.length, p: total() })}</b><span class="ex-lvs">${lvCounts()}</span>
-          <button class="btn btn-primary" data-act="print" ${E.items.length ? '' : 'disabled'}>${I.print}${X.H('t.print')}</button>
+          <button class="btn btn-ghost" data-act="exSendFrom" data-src="cur" ${E.items.length ? '' : 'disabled'}>${I.users}${X.H('ex.send')}</button>
+          <button class="btn btn-primary" data-act="exPrint" ${E.items.length ? '' : 'disabled'}>${I.print}${X.H('t.print')}</button>
           <button class="linkbtn danger" data-act="exClear" ${E.items.length ? '' : 'disabled'}>${I.trash}${X.H('ex.clear')}</button></div>
+        ${sendHTML()}
         <div class="paper" lang="${htmlLang(E.lang)}">${sheetsHTML()}</div>
       </div>
     </div></main>`;
@@ -333,6 +387,8 @@ export function examHTML() {
 
 export function installExam(ctx) {
   X = ctx;
+  /* every print of a test is kept (the print button or the browser's own print) */
+  window.addEventListener('beforeprint', () => { if (/^#\/test/.test(location.hash)) keepPrint(); });
   const add = (kind, r) => E.items.push({ t: kind, r, p: DEF_PTS[kind] });
   Object.assign(X.actions, {
     exKind(el) { E.kind = el.dataset.k; save(); X.render(); },
@@ -385,9 +441,35 @@ export function installExam(ctx) {
     exLvf(el) { E.lvf = +el.dataset.n; save(); X.render(); },
     /* the teacher's own judgement: 1 → 2 → 3 → 1 */
     exLv(el) { const x = E.items[+el.dataset.i], n = lvOfItem(x) % 3 + 1; if (n === levelOf(x.t, x.r) && x.t !== 'free') delete x.lv; else x.lv = n; save(); X.render(); },
+    exPrint() { window.print(); setTimeout(() => X.render(), 300); },
+    exSendFrom(el) { SEND.open = true; SEND.src = el.dataset.src; SEND.done = null; X.render(); setTimeout(() => { const p = document.querySelector('.ex-send'); if (p) p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30); },
+    exSendClose() { SEND.open = false; X.render(); },
+    exOpenP(el) {
+      if (dirty() && !confirm(X.T('ex.dropAsk'))) return;
+      const x = printList().find(y => y.id === el.dataset.id); if (!x) return;
+      CONTENT.forEach(k => { E[k] = JSON.parse(JSON.stringify(x[k])); }); E.id = null; editing = -1; save();
+      loadLang(E.lang).then(() => X.render());
+    },
+    async exSendGo() {
+      const src = srcOf(SEND.src), cls = (SEND.classes || []).find(c => c.id === SEND.cls); if (!src || !cls) return;
+      const items = sendItems(src); if (!items.length) return;
+      const running = cls.quick && !(cls.quick.end && Date.parse(cls.quick.end) < Date.now());
+      if (running && !confirm(X.T('ex.sendRunning'))) return;
+      SEND.busy = true; X.render();
+      try {
+        if (cls.quick) await X.BE.stopQuick(cls.id);
+        const row = await X.BE.startQuick(cls.id, { mode: 'exam', range: 'all', items, title: nameOf(src) }, +SEND.min || 0);
+        SEND.classes = SEND.classes.map(c => c.id === cls.id ? { ...c, ...(row || {}) } : c);
+        SEND.done = { id: cls.id, name: nameOf(src), cls: cls.name };
+        toast(X.T('ex.sendDone', { name: nameOf(src), cls: cls.name }));
+      } catch (e) { toast(String(e.message || e)); }
+      SEND.busy = false; X.render();
+    },
     exClear() { if (!confirm(X.T('ex.clearAsk'))) return; E.items = []; editing = -1; save(); X.render(); },
   });
   document.addEventListener('change', async e => {
+    const sk = e.target.dataset && e.target.dataset.exSend;
+    if (sk) { SEND[sk] = e.target.value; SEND.done = null; X.render(); return; }
     const el = e.target, k = el.dataset && el.dataset.ex;
     if (!k) return;
     E[k] = el.type === 'checkbox' ? el.checked : k === 'lesson' ? +el.value : el.value;

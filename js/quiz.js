@@ -115,7 +115,30 @@ export function makeQuiz(ids, n = 10, mode = 'mix', opts = {}) {
   return shuffle(out, rnd);
 }
 /** which question this is, for the class record: d2t:hub · s:hub3 · f:macbits */
-export const qidOf = q => q.scene ? 's:' + q.scene : q.fact ? 'f:' + q.fact : q.type + ':' + q.id;
+export const qidOf = q => q.ck ? 'c:' + q.ck : q.scene ? 's:' + q.scene : q.fact ? 'f:' + q.fact : q.type + ':' + q.id;
+
+/* ---------- a written test sent to the class (teacher #/test → quick test with items) ----------
+ * items = [{ t: kind, r: ref, q?: the teacher's own wording }] as in js/exam.js.
+ * A textbook question becomes type 'ck' (texts ls.<n>.c<i>* or ls.<n>.e<i>*, see ckKey); "write the term" is asked as
+ * "choose the term" (typing Japanese terms on a phone is not fair); the teacher's own written questions stay on paper. */
+export const ckKey = r => { const [n, i] = String(r).split('.'); return `ls.${n}.${i[0] === 'e' ? i : 'c' + i}`; };
+export const ckLesson = r => +String(r).split('.')[0];
+export function examQuestion(it, rnd = Math.random) {
+  let q = null;
+  if (it.t === 'check') q = { type: 'ck', id: 'ls' + ckLesson(it.r), ck: it.r, opts: shuffle(['a', 'b', 'c'], rnd), answer: 'a' };
+  else if ((it.t === 'write' || it.t === 'choice') && WORD_BY_ID[it.r]) q = makeQuestion(it.r, 'd2t', rnd);
+  else if (it.t === 'desc' && WORD_BY_ID[it.r]) q = makeQuestion(it.r, 't2d', rnd);
+  else if (it.t === 'scene' && SCENE_BY_ID[it.r]) q = sceneQuestion(it.r, rnd);
+  else if (it.t === 'fact' && FACT_BY_ID[it.r]) q = factQuestion(it.r, rnd);
+  if (q && it.q) q.qt = String(it.q);
+  return q;
+}
+export const examQuiz = (items, seed, seededRandom) => { const rnd = seededRandom('exam|' + seed); return (items || []).map(it => examQuestion(it, rnd)).filter(Boolean); };
+/** the questions of a class test: an assignment or quick test made from a range, or one made from a written test */
+export const quickQuiz = (q, seededRandom) => Array.isArray(q.items) && q.items.length ? examQuiz(q.items, q.id || q.seed, seededRandom)
+  : taskQuiz({ range: q.range, mode: q.mode, n: q.n, seed: q.id || q.seed, at: q.at }, seededRandom);
+/** the lessons whose texts a class test needs */
+export const quizLessons = list => [...new Set(list.filter(q => q.ck).map(q => ckLesson(q.ck)))];
 
 /* ---------- class assignment ----------
  * task = { range, mode, n, seed } (set by the teacher). Every student, and the teacher's live table,

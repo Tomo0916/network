@@ -7,10 +7,10 @@
  *          #/class     classes (login with the same account as SQL Practice):
  *                      #/class/<id>  join QR, assignment, class live, live table, students
  * ========================================================= */
-import { LANGS, loadLang, hasLang, detectLang, htmlLang, t, th, esc } from './i18n.js';
+import { LANGS, loadLang, loadText, textReady, hasLang, detectLang, htmlLang, t, th, esc } from './i18n.js';
 import { WORD_BY_ID } from './words.js';
 import { DEMOS } from './groups.js';
-import { RANGES, RANGE_SETS, isRange, wordsIn, taskQuiz, TASK_MODES, TASK_COUNTS, poolSize } from './quiz.js';
+import { RANGES, RANGE_SETS, isRange, wordsIn, taskQuiz, quickQuiz, ckKey, ckLesson, quizLessons, TASK_MODES, TASK_COUNTS, poolSize } from './quiz.js';
 import * as BE from './backend.js';
 import { FACT_BY_ID } from './facts.js';
 import { Store, loadSettings, saveSettings } from './store.js';
@@ -58,6 +58,12 @@ function parseRoute() {
   return ['present', 'share', 'test', 'class'].includes(h[0]) ? h[0] : 'present';
 }
 window.addEventListener('hashchange', () => { S.route = parseRoute(); openRoute(); });
+/* a quick test sent from the written test builder may ask the textbook's questions: load their texts, then draw again */
+function classTexts() {
+  const vd = C.cur && viewData(), ls = vd ? quizLessons(vd.qs) : [];
+  const langs = [...new Set([L(), 'en'])], miss = langs.flatMap(l => ls.filter(n => !textReady(l, String(n))).map(n => [l, n]));
+  if (miss.length) Promise.all(miss.map(([l, n]) => loadText(l, String(n)))).then(() => render());
+}
 function render() {
   applySettings(S.settings, htmlLang(L()));
   document.body.classList.toggle('teacher', true);
@@ -65,7 +71,7 @@ function render() {
   document.title = `${T('t.' + S.route)} · ${T('t.title')}`;
   keepScroll(() => { app.innerHTML = headerHTML() + body; });
   if (S.route === 'share') drawQR();
-  if (S.route === 'class' && C.cur) { drawQR('cqr', joinURL(C.cur)); afterBattleRender(); }
+  if (S.route === 'class' && C.cur) { drawQR('cqr', joinURL(C.cur)); afterBattleRender(); classTexts(); }
 }
 function headerHTML() {
   const a = (r, icon) => `<a href="#/${r}" class="${S.route === r ? 'on' : ''}" title="${esc(T('t.' + r))}">${icon}<span>${H('t.' + r)}</span></a>`;
@@ -198,7 +204,7 @@ function viewData(view = C.view) {
   const c = C.cur;
   if (view !== 'task') {
     const q = quickById(view);
-    if (q) return { kind: 'quick', q, qs: taskQuiz({ range: q.range, mode: q.mode, n: q.n, seed: q.id, at: q.at }, seededRandom), att: C.all.filter(a => a.kind === 'quick' && a.seed === q.id) };
+    if (q) return { kind: 'quick', q, qs: quickQuiz(q, seededRandom), att: C.all.filter(a => a.kind === 'quick' && a.seed === q.id) };
   }
   if (!c.task) return null;
   return { kind: 'task', qs: taskQuiz(c.task, seededRandom), att: C.all.filter(a => a.kind === 'task' && a.seed === c.task.seed) };
@@ -312,7 +318,7 @@ function viewSelect() {
   const c = C.cur, opts = [];
   if (c.task) opts.push(['task', T('cls.task')]);
   if (c.quick) opts.push([c.quick.id, T('tc.quickNow')]);
-  (c.quick_log || []).forEach(q => opts.push([q.id, T('tc.quickPast', { t: hhmm(q.at) + ' ' + (new Date(q.at).getMonth() + 1) + '/' + new Date(q.at).getDate(), n: q.n })]));
+  (c.quick_log || []).forEach(q => opts.push([q.id, T('tc.quickPast', { t: hhmm(q.at) + ' ' + (new Date(q.at).getMonth() + 1) + '/' + new Date(q.at).getDate(), n: q.n }) + (q.items ? ' · ' + (q.title || T('ex.defTitle')) : '')]));
   if (opts.length < 2) return '';
   return `<select class="view-sel" data-act="tcView">${opts.map(([v, l]) => `<option value="${esc(v)}" ${C.view === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
 }
@@ -323,7 +329,7 @@ function quickCardHTML() {
   if (q) {
     const wait = Date.parse(q.at) > Date.now(), over = q.end && Date.parse(q.end) < Date.now();
     return `<section class="card panel tc-quick on"><h2>${I.flag} ${H('cls.quick')}</h2>
-      <p><b>${esc(rangeLabel(q.range))} · ${esc(T('quiz.m.' + q.mode))} · ${q.n}</b></p>
+      <p><b>${q.items ? esc(q.title || T('ex.defTitle')) + ' · ' + esc(T('cls.examInfo', { n: q.n })) : `${esc(rangeLabel(q.range))} · ${esc(T('quiz.m.' + q.mode))} · ${q.n}`}</b></p>
       <div class="qt-state" id="tc-qstate">${quickStateText(q)}</div>
       ${q.end && !over ? `<div class="row-btns left qt-ext"><span class="muted small">${H('tc.quickExtend')}</span>${QUICK_EXT.map(m => `<button class="btn btn-ghost btn-sm" data-act="tcQuickExtend" data-min="${m}">+${m}${esc(T('tc.min'))}</button>`).join('')}</div>` : ''}
       <div class="row-btns left"><button class="btn ${over ? 'btn-primary' : 'btn-danger'}" data-act="tcQuickStop">${H(over ? 'tc.quickSave' : 'tc.quickStop')}</button></div>
@@ -358,7 +364,11 @@ function weakHTML() {
 const drawWeak = () => { const el = document.getElementById('weak'); if (el) el.innerHTML = weakHTML(); };
 
 /* ---------- the mistakes screen (for the projector): one question, how many chose each option, no names ---------- */
+const unlinkT = s => String(s).replace(/\[\[[a-z0-9-]+:([^\]]*)\]\]/g, '$1');
+const qLabel = q => q.type === 'ck' ? T('range.lesson', { n: ckLesson(q.ck) }) : WORD_BY_ID[q.id].term;
 function qPrompt(q) {
+  if (q.qt) return `<p class="muted">${H('quiz.' + q.type)}</p><div class="sl-q">${esc(q.qt)}</div>`;
+  if (q.type === 'ck') return `<p class="muted">${H('quiz.ck')}</p><div class="sl-q">${unlinkT(H(ckKey(q.ck) + 'q'))}</div>`;
   const w = WORD_BY_ID[q.id];
   const body = {
     s2t: () => H('s.' + q.scene), fact: () => H('f.' + q.fact), d2t: () => H(`w.${w.id}.desc`), tip2t: () => H(`w.${w.id}.tip`),
@@ -367,7 +377,7 @@ function qPrompt(q) {
   }[q.type]();
   return `<p class="muted">${H('quiz.' + q.type)}</p><div class="sl-q">${body}</div>`;
 }
-const qOptText = (q, v) => q.type === 'fact' ? choiceHTML(FACT_BY_ID[q.fact].opts[+v], (k, x) => T(k, x)) : q.type === 't2d' ? H(`w.${v}.desc`) : termHTML(WORD_BY_ID[v]) + (q.type === 'e2t' ? '' : enName(WORD_BY_ID[v]));
+const qOptText = (q, v) => q.type === 'ck' ? unlinkT(H(ckKey(q.ck) + v)) : q.type === 'fact' ? choiceHTML(FACT_BY_ID[q.fact].opts[+v], (k, x) => T(k, x)) : q.type === 't2d' ? H(`w.${v}.desc`) : termHTML(WORD_BY_ID[v]) + (q.type === 'e2t' ? '' : enName(WORD_BY_ID[v]));
 function slideOrder(vd) {
   const f1 = firstAnswers(vd.att);
   const stat = vd.qs.map((q, p) => { const v = Object.values(f1).map(u => u[p]).filter(Boolean); return { p, n: v.length, rate: v.length ? v.filter(a => a.ok).length / v.length : 2 }; });
@@ -461,7 +471,7 @@ function tableHTML() {
     `<tr class="${idle ? 'idle' : ''}"><th class="nm">${C.hide ? '#' + (i + 1) : esc(m.nickname)}${C.hide ? '' : `<small class="seen">${seenText(lastSeen(m))}</small>`}</th><td class="num">${done === qs.length ? I.check : `${done}/${qs.length}`}</td><td class="num">${ok}/${done}${pc(rate)}</td>${qs.map((q, p) => `<td class="${p in u ? (u[p] ? 'ok' : 'ng') : ''}">${p in u ? (u[p] ? '○' : '×') : ''}</td>`).join('')}</tr>`;
   const rows = g.a.map(row(false)).join('') + (g.b.length ? `<tr class="idle-sep"><td colspan="${cols}">${H('tc.idleHead', { n: C.idle, c: g.b.length })}</td></tr>` + g.b.map(row(true)).join('') : '');
   const rate = qs.map((q, p) => { const v = C.members.map(m => (first[m.user_id] || {})[p]).filter(x => x !== undefined); return v.length ? Math.round(v.filter(Boolean).length / v.length * 100) : null; });
-  const head = qs.map((q, p) => { const w = WORD_BY_ID[q.id]; return `<th title="${esc(w.term)} · ${esc(T('quiz.' + q.type))}"><button class="qhead-btn" data-act="tcSlide" data-p="${p}"><span class="qn">${p + 1}</span><span class="qt">${esc(w.term)}</span></button></th>`; }).join('');
+  const head = qs.map((q, p) => { const lb = qLabel(q); return `<th title="${esc(lb)} · ${esc(T('quiz.' + q.type))}"><button class="qhead-btn" data-act="tcSlide" data-p="${p}"><span class="qn">${p + 1}</span><span class="qt">${esc(lb)}</span></button></th>`; }).join('');
   const all = stats.reduce((a, x) => ({ ok: a.ok + x.ok, done: a.done + x.done }), { ok: 0, done: 0 });
   return `<div class="tbl-scroll"><table class="live-tbl"><thead><tr><th class="nm"></th><th>${H('tc.progress')}</th><th>${H('tc.right')}</th>${head}</tr></thead>
     <tbody>${rows}</tbody>
