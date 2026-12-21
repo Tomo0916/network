@@ -12,7 +12,7 @@
  *   the end of a swipe lesson: the lesson's terms lighting up); openMap(id) opens the map on one term's links;
  *   vsLinksOf(id) — the terms to learn by comparing (shown when a quiz answer is wrong).
  * ========================================================= */
-import { MAP_ROWS, MAP_COLS, TABLE, PLACE, LINKS, linksOf, JOURNEY } from './termmap.js';
+import { MAP_ROWS, MAP_COLS, TABLE, PLACE, LINKS, linksOf, JOURNEY, FACTS, FRAME } from './termmap.js';
 
 let X;
 const st = () => X.S.map || (X.S.map = { tab: X.Store.get('netw.mapTab', 'table') || 'table', sel: null, ch: 0, fill: null });
@@ -60,12 +60,32 @@ function focusHTML() {
     <div class="mp-f-head"><div><div class="mp-f-term">${X.termHTML(w)}</div><div>${X.enNameB(w)}${X.localName(w)}</div></div>
       <span class="mp-f-place">${rowName(p.row)} · ${colName(p.col)}</span></div>
     <p class="mp-f-desc">${X.bi(`w.${id}.desc`)}</p>
+    ${factsHTML(id)}
     ${graphSVG(id)}
     <h3 class="mp-f-h">${X.H('map.links')}</h3>
     <ul class="mp-sent">${linksOf(id).map(l => `<li>${sentence(l)}</li>`).join('')}</ul>
     <div class="row-btns left">${w.demo ? `<a class="btn btn-ghost btn-sm" href="#/demos/${w.demo}">${X.I.play}${X.H('nav.demos')}</a>` : ''}
       <a class="btn btn-ghost btn-sm" href="#/lesson/${w.lesson}">${X.I.book}${X.H('range.lesson', { n: w.lesson })}</a></div>
   </section>`;
+}
+
+/* ---------- key facts (sizes, numbers, examples) ---------- */
+function factVal(v) {
+  if (Array.isArray(v)) return v.map(factVal).join('<span class="fx-sep"> · </span>');
+  if (typeof v === 'string') return `<span class="fx-num">${X.esc(v)}</span>`;
+  if (v.u) return `<span class="fx-num">${X.th('map.u.' + v.u, X.L(), { n: v.n })}</span>`;
+  if (v.k) return X.H('map.v.' + v.k);
+  if (v.ids) return v.ids.map(id => `<button class="mp-chip in" style="--gc:var(--g-${X.WORD_BY_ID[id].group})" data-act="termPop" data-id="${id}"><span lang="ja">${X.esc(X.WORD_BY_ID[id].term)}</span></button>`).join(' → ');
+  return '';
+}
+function frameHTML(lit) {
+  return `<div class="fx-frame">${FRAME.map(([k, n]) => `<span class="fx-fr ${k === lit ? 'lit' : ''} ${k === 'data' ? 'wide' : ''}"><b>${X.H('map.fr.' + k)}</b><small>${X.th('map.u.byte', X.L(), { n })}</small></span>`).join('')}</div>`;
+}
+/** the key facts of a term (empty if it has none) */
+export function factsHTML(id) {
+  const f = FACTS[id]; if (!f) return '';
+  return `<dl class="fx">${f.map(([lab, v]) => lab === 'frame' ? `<div class="fx-row fx-wide"><dt>${X.H('map.f.frame')}</dt><dd>${frameHTML(v.frame)}</dd></div>`
+    : `<div class="fx-row"><dt>${X.H('map.f.' + lab)}</dt><dd>${factVal(v)}</dd></div>`).join('')}</dl>`;
 }
 
 /* ---------- データの旅 ---------- */

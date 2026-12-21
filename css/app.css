@@ -1817,3 +1817,18 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .mm-places { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .mm-places li { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .fb-vs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+/* key facts of a term (map focus panel, term popup) */
+.fx { margin: 8px 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fx-row { display: grid; grid-template-columns: minmax(84px, 32%) 1fr; background: var(--surface); }
+.fx-row dt { background: var(--surface-2); color: var(--ink-2); font-size: .78rem; font-weight: 700; padding: 6px 8px; }
+.fx-row dd { margin: 0; padding: 6px 8px; font-size: .88rem; min-width: 0; overflow-wrap: anywhere; }
+.fx-wide { grid-template-columns: 1fr; }
+.fx-num { font-family: var(--mono, ui-monospace, monospace); font-weight: 700; }
+.fx-sep { color: var(--ink-3); }
+.fx-frame { display: flex; gap: 2px; overflow-x: auto; }
+.fx-fr { flex: 1 1 0; min-width: 48px; display: flex; flex-direction: column; align-items: center; padding: 4px 2px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); text-align: center; }
+.fx-fr.wide { flex-grow: 2.4; }
+.fx-fr b { font-size: .66rem; line-height: 1.2; }
+.fx-fr small { font-size: .64rem; color: var(--ink-3); }
+.fx-fr.lit { background: var(--accent); border-color: var(--accent); color: #fff; }
+.fx-fr.lit small { color: #fff; opacity: .9; }

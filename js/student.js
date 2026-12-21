@@ -25,7 +25,7 @@ import { Store, loadSettings, saveSettings, loadProgress, saveProgress, recordAn
 import * as BE from './backend.js';
 import { I, applySettings, langSelect, langOptions, modal, closeModal, seededRandom, toast, shuffle } from './ui.js';
 import { termHTML, enName, rangeLabel as rangeLabelOf, rangeOptions, speakBtn as speakBtnOf, speak, canSpeak, choiceHTML } from './common.js';
-import { installMap, mapHTML, miniMapHTML, placesHTML, vsLinksOf } from './map.js';
+import { installMap, mapHTML, miniMapHTML, placesHTML, vsLinksOf, factsHTML } from './map.js';
 import { installSwipe, swipeHTML, afterSwipeRender, swipeKey, swipeDeck } from './swipe.js';
 import { installBattle, battleHTML, battleBanner, battleChanged, battleBoard, battleKey, battleOf } from './battle-st.js';
 
@@ -1188,7 +1188,7 @@ function termPop(id) {
   modal(`<div class="modal-head"><h2 class="term-row">${termHTML(w)}${speakBtn(w)}</h2><button class="icon-btn" data-act="closeModal" aria-label="${esc(T('btn.close'))}">${I.x}</button></div>
     <div class="modal-body">${w.full === w.en ? '' : enName(w)}${localName(w)} ${groupTag(GROUP_BY_ID[w.group])}
       ${fullHTML(w)}
-      <p class="desc">${autoLink(bi(`w.${w.id}.desc`), [w.id])}</p><p class="tip"><b>${H('words.tip')}</b>${autoLink(bi(`w.${w.id}.tip`), [w.id])}</p>
+      <p class="desc">${autoLink(bi(`w.${w.id}.desc`), [w.id])}</p>${factsHTML(w.id)}<p class="tip"><b>${H('words.tip')}</b>${autoLink(bi(`w.${w.id}.tip`), [w.id])}</p>
       ${w.lesson && hasPage(w.lesson) && !(S.route.view === 'lesson' && S.route.n === w.lesson) ? `<p><a href="#/lesson/${w.lesson}" data-act="goLesson" data-n="${w.lesson}">${I.book}${H('range.lesson', { n: w.lesson })} ${H('lesson.' + w.lesson)}</a></p>` : ''}
       <p><button class="btn btn-ghost btn-sm" data-act="mapGo" data-id="${w.id}">${I.list}${H('map.seeLinks')}</button></p>
     </div>`);
