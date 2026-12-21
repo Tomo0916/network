@@ -1583,4 +1583,10 @@ export default {
   "ex.dropAsk": "Unsaved changes will be lost. Continue?",
   "ex.sDel": "Delete this test",
   "ex.sDelAsk": "Delete the saved test “{name}”?",
+  "ex.chapters": "Chapters (pick any)",
+  "ex.allCh": "All",
+  "ex.lessonSel": "Only one lesson",
+  "ex.allLessons": "All lessons",
+  "ex.spread": "Random picks are spread over the chosen chapters",
+  "ex.chAuto": "{n} from this chapter",
 };

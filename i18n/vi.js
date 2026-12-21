@@ -1583,4 +1583,10 @@ export default {
   "ex.dropAsk": "Các thay đổi chưa lưu sẽ mất. Tiếp tục?",
   "ex.sDel": "Xóa bài này",
   "ex.sDelAsk": "Xóa bài đã lưu “{name}”?",
+  "ex.chapters": "Chương (chọn tùy ý)",
+  "ex.allCh": "Tất cả",
+  "ex.lessonSel": "Chỉ một bài",
+  "ex.allLessons": "Tất cả các bài",
+  "ex.spread": "Chọn ngẫu nhiên đều từ các chương đã chọn",
+  "ex.chAuto": "{n} câu từ chương này",
 };

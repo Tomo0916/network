@@ -1583,4 +1583,10 @@ export default {
   "ex.dropAsk": "Perubahan yang belum disimpan akan hilang. Lanjutkan?",
   "ex.sDel": "Hapus tes ini",
   "ex.sDelAsk": "Hapus tes “{name}”?",
+  "ex.chapters": "Bab (boleh lebih dari satu)",
+  "ex.allCh": "Semua",
+  "ex.lessonSel": "Satu pelajaran saja",
+  "ex.allLessons": "Semua pelajaran",
+  "ex.spread": "Acak dibagi rata dari bab yang dipilih",
+  "ex.chAuto": "{n} dari bab ini",
 };

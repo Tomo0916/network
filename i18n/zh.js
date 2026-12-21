@@ -1583,4 +1583,10 @@ export default {
   "ex.dropAsk": "未保存的修改将丢失，确定吗？",
   "ex.sDel": "删除此试卷",
   "ex.sDelAsk": "删除已保存的试卷“{name}”吗？",
+  "ex.chapters": "章（可多选）",
+  "ex.allCh": "全部",
+  "ex.lessonSel": "只看某一课",
+  "ex.allLessons": "所有课",
+  "ex.spread": "随机题目从所选各章平均抽取",
+  "ex.chAuto": "从本章抽 {n} 题",
 };

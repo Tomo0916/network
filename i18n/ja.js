@@ -1582,4 +1582,10 @@ export default {
   "ex.dropAsk": "保存していない変更は消えます。よいですか？",
   "ex.sDel": "このテストを消す",
   "ex.sDelAsk": "保存したテスト「{name}」を消しますか？",
+  "ex.chapters": "章（いくつでも選べます）",
+  "ex.allCh": "すべて",
+  "ex.lessonSel": "回で絞る",
+  "ex.allLessons": "すべての回",
+  "ex.spread": "おまかせは選んだ章から均等に",
+  "ex.chAuto": "この章から{n}問",
 };

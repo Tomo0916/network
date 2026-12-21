@@ -1582,4 +1582,10 @@ export default {
   "ex.dropAsk": "ほぞんしていない ところは きえます。いいですか？",
   "ex.sDel": "この テストを けす",
   "ex.sDelAsk": "ほぞんした テスト「{name}」を けしますか？",
+  "ex.chapters": "{章|しょう}（いくつでも えらべます）",
+  "ex.allCh": "ぜんぶ",
+  "ex.lessonSel": "{回|かい}で しぼる",
+  "ex.allLessons": "ぜんぶの {回|かい}",
+  "ex.spread": "おまかせは えらんだ {章|しょう}から おなじくらい",
+  "ex.chAuto": "この {章|しょう}から {n}{問|もん}",
 };

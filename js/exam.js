@@ -2,7 +2,8 @@
  * exam.js — the teacher builds a written (paper) test question by question (teacher.html #/test)
  *
  * Left: the test's settings (title, time, language, version, name fields) and the question bank:
- *   pick a range and a kind, then add questions one by one (＋), or let it add some at random.
+ *   pick chapters (one or several) and, if you like, one lesson, then a kind; the questions are listed by chapter.
+ *   Add them one by one (＋), or let it add some at random — spread over the chosen chapters, or from one chapter.
  *   Kinds: the textbook's check questions (js/lessons.js, ls.<n>.c<i>*) · write the term · choose the term (4 choices)
  *          · situations (js/scenes.js) · numbers and order (js/facts.js) · a question the teacher writes
  * Right: the A4 sheets as they will print — the test, then the answers. On the test each question can be
@@ -17,8 +18,8 @@ import { WORD_BY_ID } from './words.js';
 import { CHAPTERS } from './groups.js';
 import { FACT_BY_ID } from './facts.js';
 import { LESSON_PAGES, PAGE_LIST } from './lessons.js';
-import { RANGE_SETS, wordsIn, scenesIn, factsIn, sceneQuestion, factQuestion, distractors } from './quiz.js';
-import { termHTML, rangeOptions, rangeLabel as rangeLabelOf, choiceHTML } from './common.js';
+import { wordsIn, scenesIn, factsIn, sceneQuestion, factQuestion, distractors } from './quiz.js';
+import { termHTML, choiceHTML } from './common.js';
 import { I, shuffle, seededRandom, toast } from './ui.js';
 import { Store } from './store.js';
 
@@ -27,7 +28,7 @@ const KINDS = ['check', 'write', 'choice', 'scene', 'fact'];
 const DEF_PTS = { check: 4, write: 2, choice: 2, scene: 3, fact: 3, free: 10 };
 const LETTERS = ['A', 'B', 'C', 'D'];
 let X;  /* H, T, L, render from teacher.js */
-const E = Object.assign({ title: '', sub: '', minutes: 50, lang: 'ja', version: 'A', fid: true, fname: true, items: [], range: 'all', kind: 'check', autoN: 5 },
+const E = Object.assign({ title: '', sub: '', minutes: 50, lang: 'ja', version: 'A', fid: true, fname: true, items: [], chs: [], lesson: 0, kind: 'check', autoN: 5 },
   Store.get(KEY, {}));
 let editing = -1;          /* the question being edited on the sheet */
 const save = () => Store.set(KEY, E);
@@ -81,10 +82,25 @@ function bank(kind, r) {
   return ids;
 }
 const has = (kind, ref) => E.items.some(x => x.t === kind && x.r === ref);
+/* the chapters chosen (none = all), and the lists of questions by chapter */
+const chosenChs = () => (E.chs && E.chs.length ? CHAPTERS.filter(c => E.chs.includes(c.n)) : CHAPTERS);
+const chOfLesson = n => CHAPTERS.find(c => n >= c.from && n <= c.to);
+function bankByCh(kind) {
+  const ls = +E.lesson, lc = ls && chOfLesson(ls);
+  return chosenChs().filter(c => !lc || c.n === lc.n).map(c => ({ c, list: bank(kind, ls ? 'lesson-' + ls : 'ch-' + c.n) }));
+}
+const leftOf = list => list.filter(r => !has(E.kind, r));
+/* n questions at random, spread over the chapters in turn; check questions keep the textbook order */
+function pickSpread(groups, n) {
+  const pools = groups.map(g => shuffle(leftOf(g.list))), out = [];
+  for (let k = 0; out.length < n && pools.some(p => p.length); k++) { const p = pools[k % pools.length]; if (p.length) out.push(p.pop()); }
+  const order = groups.flatMap(g => g.list);
+  return E.kind === 'check' ? out.sort((a, b) => order.indexOf(a) - order.indexOf(b)) : out;
+}
 
 /* the lesson texts are loaded per language; the check questions need them */
 function textsReady() {
-  const ls = [...new Set([...E.items.filter(x => x.t === 'check').map(x => +x.r.split('.')[0]), ...(E.kind === 'check' ? lessonsIn(E.range) : [])])];
+  const ls = [...new Set([...E.items.filter(x => x.t === 'check').map(x => +x.r.split('.')[0]), ...(E.kind === 'check' ? bankByCh('check').flatMap(g => g.list.map(r => +r.split('.')[0])) : [])])];
   const langs = [...new Set([E.lang, X.L(), 'en'])];
   if (langs.every(l => ls.every(n => textReady(l, String(n))))) return true;
   Promise.all(langs.flatMap(l => [loadLang(l), ...ls.map(n => loadText(l, String(n)))])).then(() => X.render());
@@ -170,22 +186,28 @@ function sheetsHTML() {
 }
 
 function bankHTML() {
-  const list = bank(E.kind, E.range);
-  const left = list.filter(r => !has(E.kind, r)).length;
+  const groups = bankByCh(E.kind), left = groups.reduce((a, g) => a + leftOf(g.list).length, 0), all = !(E.chs && E.chs.length);
   const label = r => {
     if (E.kind === 'check') { const [n, i] = r.split('.'); return `<span class="ex-b-tag">${X.H('range.lesson', { n })}-Q${i}</span>${esc(rawTxt(`ls.${n}.c${i}q`, X.L()))}`; }
     if (E.kind === 'write' || E.kind === 'choice') { const w = WORD_BY_ID[r]; return `<b lang="ja">${esc(w.term)}</b> <span class="muted">${esc(rawTxt(`w.${r}.desc`, X.L()))}</span>`; }
     return esc(rawTxt((E.kind === 'scene' ? 's.' : 'f.') + r, X.L()));
   };
+  const lessonOpts = chosenChs().flatMap(c => Array.from({ length: c.to - c.from + 1 }, (_, k) => c.from + k));
   return `<section class="ex-bank">
     <h2 class="ex-h">${I.plus}${X.H('ex.pick')}</h2>
-    <label class="fld"><span>${X.H('range.label')}</span><select data-ex="range">${rangeOptions(RANGE_SETS, E.range, r => rangeLabelOf(r, X.T), X.T)}</select></label>
+    <div class="fld"><span>${X.H('ex.chapters')}</span><div class="ex-chs">
+      <button class="${all ? 'on' : ''}" data-act="exCh" data-c="0" aria-pressed="${all}">${X.H('ex.allCh')}</button>
+      ${CHAPTERS.map(c => { const on = !all && E.chs.includes(c.n); return `<button class="${on ? 'on' : ''}" data-act="exCh" data-c="${c.n}" aria-pressed="${on}" title="${esc(X.T('ch.' + c.n))}"><b>${c.n}</b> ${X.H('ch.' + c.n)}</button>`; }).join('')}</div></div>
+    <label class="fld"><span>${X.H('ex.lessonSel')}</span><select data-ex="lesson"><option value="0">${X.H('ex.allLessons')}</option>${lessonOpts.map(n => `<option value="${n}" ${+E.lesson === n ? 'selected' : ''}>${esc(X.T('range.lesson', { n }) + ' ' + X.T('lesson.' + n))}</option>`).join('')}</select></label>
     <div class="ex-kinds" role="radiogroup">${KINDS.map(k => `<button role="radio" aria-checked="${E.kind === k}" class="${E.kind === k ? 'on' : ''}" data-act="exKind" data-k="${k}">${X.H('ex.k.' + k)}</button>`).join('')}</div>
-    <div class="ex-auto"><span class="muted small">${X.H('ex.left', { n: left })}</span>
+    <div class="ex-auto"><span class="muted small">${X.H('ex.left', { n: left })}${groups.length > 1 ? ' · ' + X.H('ex.spread') : ''}</span>
       <select data-ex="autoN">${[3, 5, 10, 20].map(n => `<option ${+E.autoN === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
       <button class="btn btn-ghost btn-sm" data-act="exAuto" ${left ? '' : 'disabled'}>${I.shuffle}${X.H('ex.auto')}</button></div>
-    <ul class="ex-blist">${list.length ? list.map(r => { const on = has(E.kind, r);
-      return `<li><button class="ex-b ${on ? 'on' : ''}" data-act="exToggle" data-r="${r}" aria-pressed="${on}"><span class="ex-b-i">${on ? I.check : I.plus || '+'}</span><span class="ex-b-t">${label(r)}</span></button></li>`; }).join('')
+    <ul class="ex-blist">${groups.some(g => g.list.length) ? groups.filter(g => g.list.length).map(({ c, list }) => { const l = leftOf(list).length;
+      return `<li class="ex-ch-h"><span><b>${X.H('range.chapter', { n: c.n })}</b> ${X.H('ch.' + c.n)}</span><span class="muted small">${l} / ${list.length}</span>
+          ${groups.length > 1 ? `<button class="linkbtn small" data-act="exAutoCh" data-c="${c.n}" ${l ? '' : 'disabled'}>${X.H('ex.chAuto', { n: Math.min(+E.autoN || 5, l) })}</button>` : ''}</li>`
+        + list.map(r => { const on = has(E.kind, r);
+          return `<li><button class="ex-b ${on ? 'on' : ''}" data-act="exToggle" data-r="${r}" aria-pressed="${on}"><span class="ex-b-i">${on ? I.check : I.plus}</span><span class="ex-b-t">${label(r)}</span></button></li>`; }).join(''); }).join('')
       : `<li class="muted small">${X.H('ex.none')}</li>`}</ul>
     <button class="btn btn-ghost btn-sm" data-act="exFree">${I.edit}${X.H('ex.addFree')}</button>
   </section>`;
@@ -228,12 +250,15 @@ export function installExam(ctx) {
       if (i >= 0) E.items.splice(i, 1); else add(E.kind, r);
       editing = -1; save(); X.render();
     },
-    exAuto() {
-      const left = bank(E.kind, E.range).filter(r => !has(E.kind, r));
-      const pick = shuffle(left).slice(0, +E.autoN || 5);
-      /* keep the textbook order for check questions, so the test follows the lessons */
-      (E.kind === 'check' ? pick.sort((a, b) => left.indexOf(a) - left.indexOf(b)) : pick).forEach(r => add(E.kind, r));
-      save(); X.render(); toast(X.T('ex.added', { n: pick.length }));
+    exAuto() { const pick = pickSpread(bankByCh(E.kind), +E.autoN || 5); pick.forEach(r => add(E.kind, r)); save(); X.render(); toast(X.T('ex.added', { n: pick.length })); },
+    exAutoCh(el) { const pick = pickSpread(bankByCh(E.kind).filter(g => g.c.n === +el.dataset.c), +E.autoN || 5); pick.forEach(r => add(E.kind, r)); save(); X.render(); toast(X.T('ex.added', { n: pick.length })); },
+    /* chapters: "all", or any set of them (clicking toggles one) */
+    exCh(el) {
+      const n = +el.dataset.c, cur = new Set(E.chs || []);
+      if (!n) cur.clear(); else cur.has(n) ? cur.delete(n) : cur.add(n);
+      E.chs = cur.size === CHAPTERS.length ? [] : [...cur].sort((a, b) => a - b);
+      if (+E.lesson && !chosenChs().some(c => c.n === chOfLesson(+E.lesson).n)) E.lesson = 0;
+      save(); X.render();
     },
     exFree() { E.items.push({ t: 'free', r: 'f' + Date.now().toString(36), p: DEF_PTS.free, q: '', a: '', lines: 3 }); editing = E.items.length - 1; save(); X.render();
       setTimeout(() => { const ta = document.getElementById('ex-q-text'); if (ta) { ta.scrollIntoView({ block: 'center' }); ta.focus(); } }, 50); },
@@ -271,7 +296,7 @@ export function installExam(ctx) {
   document.addEventListener('change', async e => {
     const el = e.target, k = el.dataset && el.dataset.ex;
     if (!k) return;
-    E[k] = el.type === 'checkbox' ? el.checked : el.value;
+    E[k] = el.type === 'checkbox' ? el.checked : k === 'lesson' ? +el.value : el.value;
     if (k === 'lang') await loadLang(el.value);
     save(); X.render();
   });

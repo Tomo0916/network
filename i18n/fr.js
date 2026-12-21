@@ -1583,4 +1583,10 @@ export default {
   "ex.dropAsk": "Les modifications non enregistrées seront perdues. Continuer ?",
   "ex.sDel": "Supprimer ce test",
   "ex.sDelAsk": "Supprimer le test « {name} » ?",
+  "ex.chapters": "Chapitres (au choix)",
+  "ex.allCh": "Tous",
+  "ex.lessonSel": "Une seule leçon",
+  "ex.allLessons": "Toutes les leçons",
+  "ex.spread": "Le hasard répartit sur les chapitres choisis",
+  "ex.chAuto": "{n} de ce chapitre",
 };
