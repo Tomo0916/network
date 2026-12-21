@@ -1,0 +1,240 @@
+/* =========================================================
+ * exam.js — the teacher builds a written (paper) test question by question (teacher.html #/test)
+ *
+ * Left: the test's settings (title, time, language, version, name fields) and the question bank:
+ *   pick a range and a kind, then add questions one by one (＋), or let it add some at random.
+ *   Kinds: the textbook's check questions (js/lessons.js, ls.<n>.c<i>*) · write the term · choose the term (4 choices)
+ *          · situations (js/scenes.js) · numbers and order (js/facts.js) · a question the teacher writes
+ * Right: the A4 sheets as they will print — the test, then the answers. On the test each question can be
+ *   moved up/down, given its points, edited (its wording; the teacher's own wording is kept as typed), or removed.
+ *   Questions of the same kind next to each other form one part (第1問 …) with its instruction and points.
+ * The version (A–D) changes the order of the choices, so neighbours get different letters.
+ * Everything is kept in this browser (netw.exam).
+ * ========================================================= */
+import { t, th, esc, loadLang, loadText, textReady, htmlLang, LANGS } from './i18n.js';
+import { WORD_BY_ID } from './words.js';
+import { CHAPTERS } from './groups.js';
+import { FACT_BY_ID } from './facts.js';
+import { LESSON_PAGES, PAGE_LIST } from './lessons.js';
+import { RANGE_SETS, wordsIn, scenesIn, factsIn, sceneQuestion, factQuestion, distractors } from './quiz.js';
+import { termHTML, rangeOptions, rangeLabel as rangeLabelOf, choiceHTML } from './common.js';
+import { I, shuffle, seededRandom, toast } from './ui.js';
+import { Store } from './store.js';
+
+const KEY = 'netw.exam';
+const KINDS = ['check', 'write', 'choice', 'scene', 'fact'];
+const DEF_PTS = { check: 4, write: 2, choice: 2, scene: 3, fact: 3, free: 10 };
+const LETTERS = ['A', 'B', 'C', 'D'];
+let X;  /* H, T, L, render from teacher.js */
+const E = Object.assign({ title: '', sub: '', minutes: 50, lang: 'ja', version: 'A', fid: true, fname: true, items: [], range: 'all', kind: 'check', autoN: 5 },
+  Store.get(KEY, {}));
+let editing = -1;          /* the question being edited on the sheet */
+const save = () => Store.set(KEY, E);
+
+/* ---------- the bank ---------- */
+function lessonsIn(r) {
+  if (r === 'all') return PAGE_LIST;
+  if (r.startsWith('ch-')) { const c = CHAPTERS.find(x => x.n === +r.slice(3)); return PAGE_LIST.filter(n => n >= c.from && n <= c.to); }
+  if (r.startsWith('lesson-')) return PAGE_LIST.filter(n => n === +r.slice(7));
+  return [...new Set(wordsIn(r).map(w => w.lesson))].filter(n => PAGE_LIST.includes(n)).sort((a, b) => a - b);
+}
+const checksOf = n => { const b = (LESSON_PAGES[n] || []).find(x => x.check); return b ? Array.from({ length: b.check }, (_, i) => `${n}.${i + 1}`) : []; };
+function bank(kind, r) {
+  const ids = wordsIn(r).map(w => w.id);
+  if (kind === 'check') return lessonsIn(r).flatMap(checksOf);
+  if (kind === 'scene') return scenesIn(ids).map(s => s.id);
+  if (kind === 'fact') return factsIn(ids).map(f => f.id);
+  return ids;
+}
+const has = (kind, ref) => E.items.some(x => x.t === kind && x.r === ref);
+
+/* the lesson texts are loaded per language; the check questions need them */
+function textsReady() {
+  const ls = [...new Set([...E.items.filter(x => x.t === 'check').map(x => +x.r.split('.')[0]), ...(E.kind === 'check' ? lessonsIn(E.range) : [])])];
+  const langs = [...new Set([E.lang, X.L(), 'en'])];
+  if (langs.every(l => ls.every(n => textReady(l, String(n))))) return true;
+  Promise.all(langs.flatMap(l => [loadLang(l), ...ls.map(n => loadText(l, String(n)))])).then(() => X.render());
+  return false;
+}
+
+/* ---------- one question: its wording, its choices, its answer ---------- */
+const unlink = s => s.replace(/\[\[[a-z0-9-]+:([^\]]*)\]\]/g, '$1');
+const rawTxt = (key, lang) => unlink(t(key, lang));
+function promptKey(x) {
+  if (x.t === 'check') { const [n, i] = x.r.split('.'); return `ls.${n}.c${i}q`; }
+  if (x.t === 'scene') return 's.' + x.r;
+  if (x.t === 'fact') return 'f.' + x.r;
+  return `w.${x.r}.desc`;
+}
+/** the wording as plain text (the bank, the edit box) */
+const plain = (x, lang) => x.q != null ? x.q : x.t === 'free' ? '' : rawTxt(promptKey(x), lang);
+/** the wording on the sheet */
+const promptHTML = (x, lang) => x.q != null ? esc(x.q).replace(/\n/g, '<br>') : x.t === 'free' ? '' : unlink(th(promptKey(x), lang));
+function choicesOf(x, lang) {
+  const rnd = seededRandom(`${E.version}|${x.t}|${x.r}`), tr = (k, v) => t(k, lang, v);
+  if (x.t === 'check') {
+    const [n, i] = x.r.split('.'), order = shuffle(['a', 'b', 'c'], rnd);
+    return { opts: order.map(o => unlink(th(`ls.${n}.c${i}${o}`, lang))), answer: order.indexOf('a'), why: unlink(th(`ls.${n}.c${i}x`, lang)), long: true };
+  }
+  if (x.t === 'choice') { const opts = shuffle([x.r, ...distractors(WORD_BY_ID[x.r], 3, rnd)], rnd); return { opts: opts.map(id => esc(WORD_BY_ID[id].term)), answer: opts.indexOf(x.r) }; }
+  if (x.t === 'scene') { const q = sceneQuestion(x.r, rnd); return { opts: q.opts.map(id => esc(WORD_BY_ID[id].term)), answer: q.opts.indexOf(q.answer) }; }
+  if (x.t === 'fact') { const q = factQuestion(x.r, rnd); return { opts: q.opts.map(v => choiceHTML(FACT_BY_ID[x.r].opts[+v], tr)), answer: q.opts.indexOf(q.answer), long: true }; }
+  return null;
+}
+function answerHTML(x, lang) {
+  if (x.t === 'free') return x.a ? esc(x.a).replace(/\n/g, '<br>') : '<span class="muted">—</span>';
+  if (x.t === 'write') { const w = WORD_BY_ID[x.r]; return `${termHTML(w)} <span class="muted">${esc(w.en)}</span>`; }
+  const c = choicesOf(x, lang);
+  return `<b>${LETTERS[c.answer]}</b> ${c.opts[c.answer]}${c.why ? `<div class="ex-why">${c.why}</div>` : ''}`;
+}
+
+/* ---------- the sheets ---------- */
+const parts = () => E.items.reduce((a, x, i) => { const last = a[a.length - 1]; if (last && last.t === x.t) last.idx.push(i); else a.push({ t: x.t, idx: [i] }); return a; }, []);
+const total = () => E.items.reduce((a, x) => a + (+x.p || 0), 0);
+const INST = { check: 'ex.qCheck', write: 't.qWrite', choice: 't.qChoice', scene: 't.qScene', fact: 't.qFact', free: 'ex.qFree' };
+
+function itemHTML(x, i, lang) {
+  const TL = (k, v) => th(k, lang, v);
+  if (editing === i) {
+    return `<li class="ex-q ex-editing" data-i="${i}"><div class="ex-edit no-print">
+      <label class="fld"><span>${X.H('ex.wording')}</span><textarea id="ex-q-text" rows="3">${esc(plain(x, E.lang))}</textarea></label>
+      ${x.t === 'free' ? `<label class="fld"><span>${X.H('ex.answerEx')}</span><textarea id="ex-a-text" rows="2">${esc(x.a || '')}</textarea></label>
+        <label class="fld inline"><span>${X.H('ex.lines')}</span><select id="ex-lines">${[1, 2, 3, 4, 6, 8].map(n => `<option ${+x.lines === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : `<p class="muted small">${X.H('ex.editTip')}</p>`}
+      <div class="row-btns left"><button class="btn btn-primary btn-sm" data-act="exSaveEdit" data-i="${i}">${X.H('ex.done')}</button>
+        <button class="btn btn-ghost btn-sm" data-act="exEdit" data-i="-1">${X.H('bt.tc.cancel')}</button>
+        ${x.q != null && x.t !== 'free' ? `<button class="linkbtn" data-act="exRestore" data-i="${i}">${X.H('ex.restore')}</button>` : ''}</div></div></li>`;
+  }
+  const c = choicesOf(x, lang);
+  const body = c ? `<div class="ex-opts ${c.long ? 'long' : ''}">${c.opts.map((o, j) => `<span><b>${LETTERS[j]}</b> ${o}</span>`).join('')}</div>`
+    : x.t === 'write' ? '<div class="ex-line"></div>'
+    : `<div class="ex-lines">${'<i></i>'.repeat(+x.lines || 3)}</div>`;
+  return `<li class="ex-q" data-i="${i}">
+    <div class="ex-tools no-print"><button class="icon-btn sm" data-act="exMove" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="↑">${I.up}</button><button class="icon-btn sm" data-act="exMove" data-i="${i}" data-d="1" ${i < E.items.length - 1 ? '' : 'disabled'} aria-label="↓">${I.down}</button>
+      <label class="ex-pts-in" title="${esc(X.T('ex.pts'))}"><input type="number" min="0" max="100" value="${+x.p || 0}" data-ex-pts="${i}" aria-label="${esc(X.T('ex.pts'))}"></label>
+      <button class="icon-btn sm" data-act="exEdit" data-i="${i}" title="${esc(X.T('ex.edit'))}">${I.edit}</button><button class="icon-btn sm" data-act="exDel" data-i="${i}" title="${esc(X.T('ex.remove'))}">${I.x}</button></div>
+    <div class="ex-q-main"><div class="ex-prompt">${promptHTML(x, lang) || `<span class="muted no-print">${X.H('ex.freeEmpty')}</span>`}<span class="ex-pts">（${TL('ex.ptsN', { n: +x.p || 0 })}）</span>${x.q != null && x.t !== 'free' ? `<span class="ex-mark no-print">${X.H('ex.edited')}</span>` : ''}</div>
+      ${body}${c ? '<div class="ex-ans">(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>' : ''}</div></li>`;
+}
+
+function sheetsHTML() {
+  const lang = E.lang, TL = (k, v) => th(k, lang, v), title = E.title || t('ex.defTitle', lang), tot = total();
+  const head = ans => `<header class="sheet-head">
+      <div><h2>${esc(title)}${ans ? ` — ${TL('t.answers')}` : ''}</h2>${E.sub ? `<p>${esc(E.sub)}</p>` : ''}
+        <p>${TL('ex.time', { m: +E.minutes || 0 })} · ${TL('ex.full', { n: tot })} · ${TL('t.version')} ${esc(E.version)}</p></div>
+      ${ans ? '' : `<div class="sheet-fields">${E.fid ? `<span>${TL('ex.sid')}</span>` : ''}${E.fname ? `<span>${TL('t.name')}</span>` : ''}<span>${TL('t.score')} &nbsp; / ${tot}</span></div>`}
+    </header>`;
+  if (!E.items.length) return `<section class="sheet ex-empty">${head(false)}<p class="muted">${X.H('ex.empty')}</p></section>`;
+  let no = 0;
+  const ps = parts();
+  const test = ps.map((p, k) => { const sum = p.idx.reduce((a, i) => a + (+E.items[i].p || 0), 0);
+    return `<section class="ex-part"><h3>${TL('ex.part', { n: k + 1 })}<span class="ex-inst">${TL(INST[p.t])}</span><span class="ex-pts">（${TL('ex.ptsN', { n: sum })}）</span></h3>
+      <ol class="ex-qs" start="${no + 1}">${p.idx.map(i => { no++; return itemHTML(E.items[i], i, lang); }).join('')}</ol></section>`; }).join('');
+  no = 0;
+  const ans = ps.map((p, k) => `<section class="ex-part"><h3>${TL('ex.part', { n: k + 1 })}</h3><ol class="ex-as" start="${no + 1}">${p.idx.map(i => { no++; const x = E.items[i];
+    return `<li>${answerHTML(x, lang)} <span class="ex-pts">（${TL('ex.ptsN', { n: +x.p || 0 })}）</span></li>`; }).join('')}</ol></section>`).join('');
+  return `<section class="sheet ex-sheet">${head(false)}${test}</section><section class="sheet ex-sheet">${head(true)}${ans}</section>`;
+}
+
+function bankHTML() {
+  const list = bank(E.kind, E.range);
+  const left = list.filter(r => !has(E.kind, r)).length;
+  const label = r => {
+    if (E.kind === 'check') { const [n, i] = r.split('.'); return `<span class="ex-b-tag">${X.H('range.lesson', { n })}-Q${i}</span>${esc(rawTxt(`ls.${n}.c${i}q`, X.L()))}`; }
+    if (E.kind === 'write' || E.kind === 'choice') { const w = WORD_BY_ID[r]; return `<b lang="ja">${esc(w.term)}</b> <span class="muted">${esc(rawTxt(`w.${r}.desc`, X.L()))}</span>`; }
+    return esc(rawTxt((E.kind === 'scene' ? 's.' : 'f.') + r, X.L()));
+  };
+  return `<section class="ex-bank">
+    <h2 class="ex-h">${I.plus}${X.H('ex.pick')}</h2>
+    <label class="fld"><span>${X.H('range.label')}</span><select data-ex="range">${rangeOptions(RANGE_SETS, E.range, r => rangeLabelOf(r, X.T), X.T)}</select></label>
+    <div class="ex-kinds" role="radiogroup">${KINDS.map(k => `<button role="radio" aria-checked="${E.kind === k}" class="${E.kind === k ? 'on' : ''}" data-act="exKind" data-k="${k}">${X.H('ex.k.' + k)}</button>`).join('')}</div>
+    <div class="ex-auto"><span class="muted small">${X.H('ex.left', { n: left })}</span>
+      <select data-ex="autoN">${[3, 5, 10, 20].map(n => `<option ${+E.autoN === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <button class="btn btn-ghost btn-sm" data-act="exAuto" ${left ? '' : 'disabled'}>${I.shuffle}${X.H('ex.auto')}</button></div>
+    <ul class="ex-blist">${list.length ? list.map(r => { const on = has(E.kind, r);
+      return `<li><button class="ex-b ${on ? 'on' : ''}" data-act="exToggle" data-r="${r}" aria-pressed="${on}"><span class="ex-b-i">${on ? I.check : I.plus || '+'}</span><span class="ex-b-t">${label(r)}</span></button></li>`; }).join('')
+      : `<li class="muted small">${X.H('ex.none')}</li>`}</ul>
+    <button class="btn btn-ghost btn-sm" data-act="exFree">${I.edit}${X.H('ex.addFree')}</button>
+  </section>`;
+}
+
+function settingsHTML() {
+  return `<section class="ex-set">
+    <h2 class="ex-h">${I.print}${X.H('ex.settings')}</h2>
+    <label class="fld"><span>${X.H('ex.title')}</span><input data-ex-in="title" value="${esc(E.title)}" placeholder="${esc(t('ex.defTitle', E.lang))}" maxlength="80"></label>
+    <label class="fld"><span>${X.H('ex.sub')}</span><input data-ex-in="sub" value="${esc(E.sub)}" placeholder="${esc(X.T('ex.subPh'))}" maxlength="120"></label>
+    <div class="tc-row"><label class="fld"><span>${X.H('ex.minutes')}</span><input type="number" min="0" max="300" data-ex-in="minutes" value="${+E.minutes || 0}"></label>
+      <label class="fld"><span>${X.H('t.version')}</span><select data-ex="version">${LETTERS.map(v => `<option ${E.version === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>
+    <label class="fld"><span>${X.H('t.descLang')}</span><select data-ex="lang">${LANGS.map(l => `<option value="${l.code}" ${E.lang === l.code ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></label>
+    <label class="chk"><input type="checkbox" data-ex="fid" ${E.fid ? 'checked' : ''}><span>${X.H('ex.fid')}</span></label>
+    <label class="chk"><input type="checkbox" data-ex="fname" ${E.fname ? 'checked' : ''}><span>${X.H('ex.fname')}</span></label>
+  </section>`;
+}
+
+export function examHTML() {
+  if (!textsReady()) return `<main class="wrap"><div class="loading"><div class="spinner"></div></div></main>`;
+  return `<main class="wrap wide"><h1 class="page-title">${X.H('t.test')}</h1><p class="muted">${X.H('ex.sub1')}</p>
+    <div class="ex-layout">
+      <aside class="card panel form ex-panel">${settingsHTML()}${bankHTML()}</aside>
+      <div class="ex-right">
+        <div class="ex-bar card no-print"><b>${X.H('ex.count', { n: E.items.length, p: total() })}</b>
+          <button class="btn btn-primary" data-act="print" ${E.items.length ? '' : 'disabled'}>${I.print}${X.H('t.print')}</button>
+          <button class="linkbtn danger" data-act="exClear" ${E.items.length ? '' : 'disabled'}>${I.trash}${X.H('ex.clear')}</button></div>
+        <div class="paper" lang="${htmlLang(E.lang)}">${sheetsHTML()}</div>
+      </div>
+    </div></main>`;
+}
+
+export function installExam(ctx) {
+  X = ctx;
+  const add = (kind, r) => E.items.push({ t: kind, r, p: DEF_PTS[kind] });
+  Object.assign(X.actions, {
+    exKind(el) { E.kind = el.dataset.k; save(); X.render(); },
+    exToggle(el) {
+      const r = el.dataset.r, i = E.items.findIndex(x => x.t === E.kind && x.r === r);
+      if (i >= 0) E.items.splice(i, 1); else add(E.kind, r);
+      editing = -1; save(); X.render();
+    },
+    exAuto() {
+      const left = bank(E.kind, E.range).filter(r => !has(E.kind, r));
+      const pick = shuffle(left).slice(0, +E.autoN || 5);
+      /* keep the textbook order for check questions, so the test follows the lessons */
+      (E.kind === 'check' ? pick.sort((a, b) => left.indexOf(a) - left.indexOf(b)) : pick).forEach(r => add(E.kind, r));
+      save(); X.render(); toast(X.T('ex.added', { n: pick.length }));
+    },
+    exFree() { E.items.push({ t: 'free', r: 'f' + Date.now().toString(36), p: DEF_PTS.free, q: '', a: '', lines: 3 }); editing = E.items.length - 1; save(); X.render();
+      setTimeout(() => { const ta = document.getElementById('ex-q-text'); if (ta) { ta.scrollIntoView({ block: 'center' }); ta.focus(); } }, 50); },
+    exMove(el) { const i = +el.dataset.i, j = i + +el.dataset.d; if (j < 0 || j >= E.items.length) return; [E.items[i], E.items[j]] = [E.items[j], E.items[i]]; editing = -1; save(); X.render(); },
+    exDel(el) { E.items.splice(+el.dataset.i, 1); editing = -1; save(); X.render(); },
+    exEdit(el) { editing = +el.dataset.i; X.render(); setTimeout(() => { const ta = document.getElementById('ex-q-text'); if (ta) ta.focus(); }, 50); },
+    exSaveEdit(el) {
+      const x = E.items[+el.dataset.i], q = document.getElementById('ex-q-text').value.trim();
+      if (x.t === 'free') { x.q = q; x.a = document.getElementById('ex-a-text').value.trim(); x.lines = +document.getElementById('ex-lines').value; }
+      else x.q = q && q !== rawTxt(promptKey(x), E.lang) ? q : undefined;
+      editing = -1; save(); X.render();
+    },
+    exRestore(el) { delete E.items[+el.dataset.i].q; editing = -1; save(); X.render(); },
+    exClear() { if (!confirm(X.T('ex.clearAsk'))) return; E.items = []; editing = -1; save(); X.render(); },
+  });
+  document.addEventListener('change', async e => {
+    const el = e.target, k = el.dataset && el.dataset.ex;
+    if (!k) return;
+    E[k] = el.type === 'checkbox' ? el.checked : el.value;
+    if (k === 'lang') await loadLang(el.value);
+    save(); X.render();
+  });
+  /* typing: kept as you type, the sheet follows without redrawing the form */
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (el.dataset && el.dataset.exIn) { E[el.dataset.exIn] = el.dataset.exIn === 'minutes' ? +el.value || 0 : el.value; save(); redrawSheets(); }
+    if (el.dataset && el.dataset.exPts !== undefined) { E.items[+el.dataset.exPts].p = Math.max(0, Math.min(100, +el.value || 0)); save(); redrawSheets(true); }
+  });
+}
+/* redraw the sheets only (the focus stays in the box being typed in) */
+function redrawSheets(keepPts) {
+  const paper = document.querySelector('.ex-right .paper'), bar = document.querySelector('.ex-bar b');
+  if (bar) bar.innerHTML = X.H('ex.count', { n: E.items.length, p: total() });
+  if (!paper) return;
+  const a = document.activeElement, at = a && a.dataset && a.dataset.exPts;
+  paper.innerHTML = sheetsHTML();
+  if (keepPts && at !== undefined) { const b = paper.querySelector(`[data-ex-pts="${at}"]`); if (b) { b.focus(); const v = b.value; b.value = ''; b.value = v; } }
+}
