@@ -1589,4 +1589,9 @@ export default {
   "ex.allLessons": "All lessons",
   "ex.spread": "Random picks are spread over the chosen chapters",
   "ex.chAuto": "{n} from this chapter",
+  "ex.k.desc": "Choose the meaning (4 choices)",
+  "ex.descQ": "Which is the correct meaning of “{term}”?",
+  "ex.qDesc": "Choose the correct meaning of each term and write its letter.",
+  "ex.lang2": "Second language",
+  "ex.noLang2": "None",
 };

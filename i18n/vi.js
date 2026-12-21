@@ -1589,4 +1589,9 @@ export default {
   "ex.allLessons": "Tất cả các bài",
   "ex.spread": "Chọn ngẫu nhiên đều từ các chương đã chọn",
   "ex.chAuto": "{n} câu từ chương này",
+  "ex.k.desc": "Chọn nghĩa (4 lựa chọn)",
+  "ex.descQ": "Nghĩa đúng của “{term}” là gì?",
+  "ex.qDesc": "Chọn nghĩa đúng của mỗi thuật ngữ và ghi chữ cái.",
+  "ex.lang2": "Ngôn ngữ thứ hai",
+  "ex.noLang2": "Không",
 };

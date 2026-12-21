@@ -1692,3 +1692,9 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .ex-ch-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 10px; background: var(--surface-2); position: sticky; top: 0; z-index: 1; font-size: .85rem; }
 .ex-ch-h > span:first-child { flex: 1; min-width: 0; }
 .ex-ch-h .linkbtn { font-size: .8rem; }
+/* written test: the second language under the first */
+.ex-bi { display: block; font-size: .88em; color: #5b6170; line-height: 1.45; margin-top: .3mm; }
+.ex-bi.in { display: inline; margin-left: 1.5mm; font-size: .85em; }
+.ex-opts > span { display: inline-flex; gap: 1mm; align-items: baseline; }
+.ex-opts.long > span > span { display: flex; flex-direction: column; }
+.ex-inst .ex-bi { font-weight: 400; }

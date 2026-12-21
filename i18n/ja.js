@@ -1588,4 +1588,9 @@ export default {
   "ex.allLessons": "すべての回",
   "ex.spread": "おまかせは選んだ章から均等に",
   "ex.chAuto": "この章から{n}問",
+  "ex.k.desc": "説明を選ぶ（4択）",
+  "ex.descQ": "「{term}」の説明として正しいものは？",
+  "ex.qDesc": "用語の説明として正しいものを選び、記号で答えなさい。",
+  "ex.lang2": "併記する言語",
+  "ex.noLang2": "なし",
 };

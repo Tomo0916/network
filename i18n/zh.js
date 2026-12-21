@@ -1589,4 +1589,9 @@ export default {
   "ex.allLessons": "所有课",
   "ex.spread": "随机题目从所选各章平均抽取",
   "ex.chAuto": "从本章抽 {n} 题",
+  "ex.k.desc": "选择释义（四选一）",
+  "ex.descQ": "“{term}”的正确释义是哪一项？",
+  "ex.qDesc": "选出每个术语的正确释义，写出其字母。",
+  "ex.lang2": "并列语言",
+  "ex.noLang2": "无",
 };

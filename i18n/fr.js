@@ -1589,4 +1589,9 @@ export default {
   "ex.allLessons": "Toutes les leçons",
   "ex.spread": "Le hasard répartit sur les chapitres choisis",
   "ex.chAuto": "{n} de ce chapitre",
+  "ex.k.desc": "Choisir le sens (4 choix)",
+  "ex.descQ": "Quel est le bon sens de « {term} » ?",
+  "ex.qDesc": "Choisissez le bon sens de chaque terme et écrivez sa lettre.",
+  "ex.lang2": "Deuxième langue",
+  "ex.noLang2": "Aucune",
 };

@@ -1589,4 +1589,9 @@ export default {
   "ex.allLessons": "Semua pelajaran",
   "ex.spread": "Acak dibagi rata dari bab yang dipilih",
   "ex.chAuto": "{n} dari bab ini",
+  "ex.k.desc": "Pilih arti (4 pilihan)",
+  "ex.descQ": "Manakah arti yang benar dari “{term}”?",
+  "ex.qDesc": "Pilih arti yang benar dari setiap istilah dan tulis hurufnya.",
+  "ex.lang2": "Bahasa kedua",
+  "ex.noLang2": "Tidak ada",
 };
