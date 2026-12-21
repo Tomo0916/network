@@ -25,6 +25,7 @@ import { Store, loadSettings, saveSettings, loadProgress, saveProgress, recordAn
 import * as BE from './backend.js';
 import { I, applySettings, langSelect, langOptions, modal, closeModal, seededRandom, toast, shuffle } from './ui.js';
 import { termHTML, enName, rangeLabel as rangeLabelOf, rangeOptions, speakBtn as speakBtnOf, speak, canSpeak, choiceHTML } from './common.js';
+import { installMap, mapHTML } from './map.js';
 import { installSwipe, swipeHTML, afterSwipeRender, swipeKey, swipeDeck } from './swipe.js';
 import { installBattle, battleHTML, battleBanner, battleChanged, battleBoard, battleKey, battleOf } from './battle-st.js';
 
@@ -82,7 +83,7 @@ function rangeSelect() {
 /* ---------- routing ---------- */
 function parseRoute() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
-  if (['words', 'cards', 'quiz', 'sort', 'review', 'class', 'task', 'quick', 'practice', 'battle', 'me'].includes(h[0])) return { view: h[0] };
+  if (['words', 'cards', 'quiz', 'sort', 'review', 'class', 'task', 'quick', 'practice', 'battle', 'me', 'map'].includes(h[0])) return { view: h[0] };
   if (h[0] === 'demos') return { view: 'demos', id: DEMOS.includes(h[1]) ? h[1] : DEMOS[0] };
   if (h[0] === 'text') return { view: 'text' };
   if (h[0] === 'roadmap') { const i = STAGES.findIndex(st => st.id === h[1]); return { view: 'roadmap', stage: i < 0 ? null : i }; }
@@ -108,8 +109,8 @@ window.addEventListener('hashchange', () => {
 function render() {
   applySettings(S.settings, htmlLang(L()));
   const v = S.route.view;
-  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, battle: battleHTML, text: textHTML, lesson: lessonView, swipe: swipeHTML, me: meHTML, practice: practiceHTML, roadmap: roadmapView }[v]();
-  document.title = (v === 'home' ? '' : (v === 'lesson' || v === 'swipe' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'battle' ? 'bt.title' : v === 'roadmap' ? 'rd.title' : v === 'practice' ? 'nav.drill' : 'nav.' + v)) + ' · ') + T('app.name');
+  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, battle: battleHTML, text: textHTML, lesson: lessonView, swipe: swipeHTML, me: meHTML, map: mapHTML, practice: practiceHTML, roadmap: roadmapView }[v]();
+  document.title = (v === 'home' ? '' : (v === 'lesson' || v === 'swipe' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'battle' ? 'bt.title' : v === 'roadmap' ? 'rd.title' : v === 'practice' ? 'nav.drill' : v === 'map' ? 'map.title' : 'nav.' + v)) + ' · ') + T('app.name');
   /* an animation keeps running (and keeps its state, e.g. a switch's MAC table) when the page is drawn again
      for the same page and language, e.g. after a class update */
   const keep = new Map();
@@ -220,7 +221,7 @@ function navItems() {
   const items = [['', I.book, 'learn'], ['practice', I.repeat, 'drill', due ? `<b class="badge">${due}</b>` : ''],
     ['class', I.users, 'class', clsDot ? '<b class="badge dot"></b>' : ''], ['me', I.eye, 'me']];
   const rv = S.route.view;
-  const tab = ['home', 'text', 'lesson', 'swipe', 'demos', 'roadmap'].includes(rv) ? '' : ['practice', 'cards', 'quiz', 'sort', 'review', 'words'].includes(rv) ? 'practice'
+  const tab = ['home', 'text', 'lesson', 'swipe', 'demos', 'roadmap'].includes(rv) ? '' : ['practice', 'cards', 'quiz', 'sort', 'review', 'words', 'map'].includes(rv) ? 'practice'
     : ['class', 'task', 'quick', 'battle'].includes(rv) ? 'class' : 'me';
   return items.map(([r, icon, k, extra = '']) => ({ r, icon, extra, only: '', on: tab === r, full: 'nav.' + k, short: 'nav.s.' + k }));
 }
@@ -287,7 +288,7 @@ function homeHTML() {
       ${classCardHTML()}
     </section>
     ${path}
-    <nav class="lp-more"><a href="#/text">${I.list}${H('learn.toc')}</a><a href="#/demos/${DEMOS[0]}">${I.play}${H('nav.demos')}</a><a href="#/roadmap">${I.flag}${H('nav.roadmap')}</a></nav>
+    <nav class="lp-more"><a href="#/text">${I.list}${H('learn.toc')}</a><a href="#/map">${I.list}${H('map.title')}</a><a href="#/demos/${DEMOS[0]}">${I.play}${H('nav.demos')}</a><a href="#/roadmap">${I.flag}${H('nav.roadmap')}</a></nav>
   </main>`;
 }
 /* 「グループ別の進み具合」: open on wide screens, folded on phones, until the student opens or closes it */
@@ -1048,6 +1049,7 @@ function practiceHTML() {
     <div class="dr-modes">${[['cards', I.cards, 'nav.cards'], ['quiz', I.quiz, 'nav.quiz'], ['sort', I.sort, 'nav.sort'], ['words', I.list, 'drill.list']].map(([to, icon, key]) => `<button class="btn btn-ghost btn-sm" data-act="setGo" data-r="${r}" data-to="${to}">${icon}${H(key)}</button>`).join('')}</div></section>`;
   return `<main class="wrap narrow drill"><div class="page-head"><div><h1 class="page-title">${H('nav.drill')}</h1><p class="muted">${bi('drill.sub')}</p></div></div>
     <a class="lp-rev big card ${due ? '' : 'none'}" href="#/review"><span class="mode-icon">${I.repeat}</span><span><b>${H(due ? 'learn.reviewN' : 'learn.reviewNone', { n: due })}</b><span class="muted small">${due ? H('learn.reviewMin', { m: Math.max(1, Math.ceil(due / 5)) }) + ' · ' : ''}${bi('review.sub')}</span></span>${I.next}</a>
+    <a class="card mode mp-entry" href="#/map"><span class="mode-icon">${I.list}</span><span><b>${H('map.title')}</b><span class="muted">${bi('map.openSub')}</span></span>${I.next}</a>
     <h2 class="sec-title">${H('drill.sets')}</h2>
     ${CHAPTERS.map(c => { const ws = wordsIn('ch-' + c.n); return ws.length ? set('ch-' + c.n, `<span class="ch-no">${c.n}</span>${H('ch.' + c.n)}`, ws) : ''; }).join('')}
     ${set('all', H('drill.all'), wordsIn('all'))}
@@ -1068,6 +1070,7 @@ function meHTML() {
     <h2 class="sec-title">${H('me.more')}</h2>
     <section class="modes modes-2">
       <button class="card mode" data-act="settings"><span class="mode-icon">${I.gear}</span><span><b>${H('set.title')}</b><span class="muted">${H('me.setSub')}</span></span>${I.next}</button>
+      <a class="card mode" href="#/map"><span class="mode-icon">${I.list}</span><span><b>${H('map.title')}</b><span class="muted">${bi('map.openSub')}</span></span>${I.next}</a>
       <a class="card mode" href="#/words"><span class="mode-icon">${I.list}</span><span><b>${H('nav.words')}</b><span class="muted">${bi('mode.words')}</span></span>${I.next}</a>
       <a class="card mode" href="#/demos/${DEMOS[0]}"><span class="mode-icon">${I.play}</span><span><b>${H('nav.demos')}</b><span class="muted">${bi('mode.demos')}</span></span>${I.next}</a>
       <a class="card mode" href="#/roadmap"><span class="mode-icon">${I.flag}</span><span><b>${H('nav.roadmap')}</b><span class="muted">${bi('rd.homeSub')}</span></span>${I.next}</a>
@@ -1284,6 +1287,7 @@ const actions = {
     S.progress = { known: {}, review: {}, stats: {} }; save(); closeModal(); render();
   }
 };
+installMap({ S, H, T, L, th, bi, esc, I, Store, WORD_BY_ID, CHAPTERS, termHTML, enNameB, localName, shuffle, render, actions });
 installSwipe({ logCheck, S, H, T, bi, esc, I, Store, LESSON_PAGES, FIGURES, CHAPTERS, WORD_BY_ID, figLabels, autoLink, linkTerms, lessonWords, termHTML, enNameB, localName, boldInitials, speakBtn, recordAnswer, save, pushSoon: () => pushSoon(), markRead, navNext, hasPage, lessonTextReady, checkMap, actions });
 installBattle({ S, H, T, bi, esc, I, qBox, qOpt, now, BE, Store, render, toast, actions, rangeLabel, record: (id, ok) => { recordAnswer(S.progress, id, ok, false); save(); } });
 document.addEventListener('click', e => {
