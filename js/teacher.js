@@ -633,7 +633,7 @@ const actions = {
   closeQR() { const d = document.getElementById('qrfull'); if (d) d.remove(); },
   print() { window.print(); }
 };
-installExam({ H, T, L, render, actions });
+installExam({ H, T, L, render, actions, BE });
 installBattleTc({ C, H, T, HL: (k, lang, v) => th(k, lang, escVars(v)), esc, I, BE, act, keepRow, render, toast, actions, rangeLabel,
   drawQR, joinURL, qPrompt, qOptText, LANGS, loadLang, hasLang, lang: () => L(),
   rangeSelect: (v, attr) => `<select ${attr}>${rangeOptions(RANGE_SETS, v, rangeWithCount, T)}</select>` });

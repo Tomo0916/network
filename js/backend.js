@@ -190,6 +190,8 @@ export async function accessLog(classId, fromDay) {
 export async function removeMember(classId, userId) { const sb = await client(); check(await sb.from('net_members').delete().eq('class_id', classId).eq('user_id', userId)); }
 export async function pinStatus(classId) { const sb = await client(); return check(await sb.rpc('net_pin_status', { p_class: classId })); }
 export async function teacherSetPin(classId, userId, pin) { const sb = await client(); try { return check(await sb.rpc('net_teacher_set_pin', { p_class: classId, p_user: userId, p_pin: pin })); } catch (e) { throw known(e); } }
+/** per question, answers and right answers in the teacher's classes: [{qid, n, ok}] (net_qstats, network-qstats.sql) */
+export async function qStats() { const sb = await client(); return check(await sb.rpc('net_qstats')); }
 /** answers of a class (optionally only one assignment: its seed) */
 export async function attempts(classId, seed) {
   const sb = await client();

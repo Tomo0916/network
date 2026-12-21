@@ -10,9 +10,13 @@
  * Right: the A4 sheets as they will print — the test, then the answers. On the test each question can be
  *   moved up/down, given its points, edited (its wording; the teacher's own wording is kept as typed), or removed.
  *   Questions of the same kind next to each other form one part (第1問 …) with its instruction and points.
- * Every question has a difficulty, 1 やさしい · 2 ふつう · 3 むずかしい (levelOf): the textbook questions one by one (LV_TEXT),
- *   the others by their kind and the chapter of their term. The bank can be filtered by it, the teacher can change it
- *   on the sheet (it is kept with the question), and the counts per level are shown; it is printed only on the answers.
+ * Every question has a level by what it asks the student to do (Bloom): 1 覚える (recall a name or a number) ·
+ *   2 わかる (explain why, compare, follow a process) · 3 使う (calculate, apply to a situation, find a cause).
+ *   The textbook questions are rated one by one (LV_TEXT); the others by kind (terms: 覚える, situations: 使う,
+ *   numbers: 覚える, orders: わかる). The teacher can change it on the sheet (kept with the question).
+ *   Next to it, the real rate of right answers in the teacher's classes (net_qstats, network-qstats.sql), shown from
+ *   5 answers on; when it does not fit the level (70 %+ → 覚える-like, under 40 % → 使う-like) the question is marked,
+ *   and the bank can show only those. The level is printed only on the answers.
  * The version (A–D) changes the order of the choices, so neighbours get different letters.
  * A second language (e.g. English) can be printed under the questions, the translated choices and the instructions.
  * The test being made is kept in this browser (netw.exam). Tests can be saved under their title and opened
@@ -91,20 +95,63 @@ const ckKey = r => { const [n, i] = r.split('.'); return `ls.${n}.${i[0] === 'e'
 const ckNo = r => { const [n, i] = r.split('.'); if (i[0] !== 'e') return +i; const b = (LESSON_PAGES[n] || []).find(x => x.check); return (b ? b.check : 0) + +i.slice(1); };
 /* ---------- difficulty ---------- */
 /* the textbook questions of lessons 1–44, in the order check 1, check 2, extra 1, extra 2 */
-const LV_TEXT = ['1111', '1111', '1312', '1221', '1223', '1112', '1212', '1212', '1232', '1222', '2111', '1122', '1221', '2322', '1122',
-  '2233', '2222', '3212', '1221', '2222', '1111', '2222', '2332', '2332', '2231', '1223', '1212', '2121', '2121', '2213', '2121',
-  '2323', '1222', '2313', '1312', '1211', '2222', '2131', '1322', '2133', '2212', '2223', '2221', '1112'];
+const LV_TEXT = ['1112', '2221', '1311', '1222', '1211', '2222', '1211', '1212', '1211', '1211', '2112', '2122', '2321', '1112', '1111',
+  '2211', '2312', '2112', '1211', '1212', '1211', '1111', '3123', '1232', '1121', '1113', '1312', '2322', '2112', '2322', '1112',
+  '1111', '1112', '1121', '2213', '1221', '1211', '2121', '1211', '1122', '3212', '1112', '1112', '1312'];
 const chOfWord = id => { const w = WORD_BY_ID[id]; const c = w && CHAPTERS.find(x => w.lesson >= x.from && w.lesson <= x.to); return c ? c.n : 1; };
 /** 1 easy · 2 normal · 3 hard */
 function levelOf(kind, ref) {
   if (kind === 'check') { const [n, i] = ref.split('.'), k = i[0] === 'e' ? 1 + +i.slice(1) : +i - 1; return +((LV_TEXT[n - 1] || '')[k] || 2); }
-  if (kind === 'choice' || kind === 'desc') return chOfWord(ref) <= 2 ? 1 : 2;
-  if (kind === 'write') return chOfWord(ref) <= 2 ? 2 : 3;
-  if (kind === 'scene') { const c = chOfWord((SCENE_BY_ID[ref] || {}).word); return c <= 1 ? 1 : c <= 3 ? 2 : 3; }
-  if (kind === 'fact') return chOfWord((FACT_BY_ID[ref] || {}).word) <= 2 ? 2 : 3;
+  if (kind === 'choice' || kind === 'desc' || kind === 'write') return 1;
+  if (kind === 'scene') return 3;
+  if (kind === 'fact') return (FACT_BY_ID[ref] || { opts: [] }).opts.some(o => o && o.seq) ? 2 : 1;
   return 2;
 }
 const lvOfItem = x => +x.lv || levelOf(x.t, x.r);
+
+/* ---------- the real rate of right answers (teacher's classes) ---------- */
+let STATS = null, statsState = '';          /* '' not asked yet · 'load' · 'ok' · 'login' (not signed in) · 'err' */
+function loadStats() {
+  if (statsState || !X.BE || !X.BE.enabled) { if (!X.BE || !X.BE.enabled) statsState = 'off'; return; }
+  statsState = 'load';
+  (async () => {
+    try {
+      if (!(await X.BE.teacherSession())) { statsState = 'login'; X.render(); return; }
+      STATS = Object.fromEntries((await X.BE.qStats()).map(r => [r.qid, { n: +r.n, ok: +r.ok }]));
+      statsState = 'ok';
+    } catch (e) { statsState = 'err'; }
+    X.render();
+  })();
+}
+/* which answers in the app are the same question: the check questions on the lesson pages; for a term, the quiz's
+   "explanation → term" (and its tip / English forms) or "term → explanation"; situations; numbers and orders */
+function qidsOf(kind, ref) {
+  if (kind === 'check') return ref.split('.')[1][0] === 'e' ? [] : ['c:' + ref];
+  if (kind === 'choice') return ['d2t:', 'tip2t:', 'e2t:'].map(p => p + ref);
+  if (kind === 'desc') return ['t2d:' + ref];
+  if (kind === 'scene') return ['s:' + ref];
+  if (kind === 'fact') return ['f:' + ref];
+  return [];
+}
+const MIN_N = 5;
+function rateOf(kind, ref) {
+  if (!STATS) return null;
+  const r = qidsOf(kind, ref).reduce((a, q) => { const v = STATS[q]; return v ? { n: a.n + v.n, ok: a.ok + v.ok } : a; }, { n: 0, ok: 0 });
+  return r.n >= MIN_N ? { n: r.n, pct: Math.round(r.ok / r.n * 100) } : null;
+}
+/** -1: easier than its level says · 1: harder · 0: fits (or no data) */
+function gapOf(kind, ref, lv) {
+  const r = rateOf(kind, ref); if (!r) return 0;
+  if (r.pct < 40 && lv === 1) return 1;
+  if (r.pct >= 70 && lv === 3) return -1;
+  if (r.pct < 40 && lv === 2) return 1;
+  return 0;
+}
+function rateHTML(kind, ref, lv, short) {
+  const r = rateOf(kind, ref); if (!r) return '';
+  const g = gapOf(kind, ref, lv);
+  return `<span class="ex-rate ${g > 0 ? 'hard' : g < 0 ? 'easy' : ''}" title="${esc(X.T('ex.rateTip', { n: r.n }))}">${short ? '' : esc(X.T('ex.rate')) + ' '}${r.pct}%${g ? ` ${g > 0 ? '⚠' + (short ? '' : X.T('ex.gapHard')) : '⚠' + (short ? '' : X.T('ex.gapEasy'))}` : ''}</span>`;
+}
 const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const lvBadge = (n, extra = '') => `<span class="ex-lv lv${n} ${extra}" title="${esc(X.T('ex.level'))}: ${esc(X.T('ex.lv.' + n))}">${stars(n)}</span>`;
 function lvCounts() {
@@ -124,7 +171,7 @@ const chosenChs = () => (E.chs && E.chs.length ? CHAPTERS.filter(c => E.chs.incl
 const chOfLesson = n => CHAPTERS.find(c => n >= c.from && n <= c.to);
 function bankByCh(kind) {
   const ls = +E.lesson, lc = ls && chOfLesson(ls);
-  return chosenChs().filter(c => !lc || c.n === lc.n).map(c => ({ c, list: bank(kind, ls ? 'lesson-' + ls : 'ch-' + c.n).filter(r => !+E.lvf || levelOf(kind, r) === +E.lvf) }));
+  return chosenChs().filter(c => !lc || c.n === lc.n).map(c => ({ c, list: bank(kind, ls ? 'lesson-' + ls : 'ch-' + c.n).filter(r => !+E.lvf || (+E.lvf === 4 ? gapOf(kind, r, levelOf(kind, r)) !== 0 : levelOf(kind, r) === +E.lvf)) }));
 }
 const leftOf = list => list.filter(r => !has(E.kind, r));
 /* n questions at random, spread over the chapters in turn; check questions keep the textbook order */
@@ -200,7 +247,7 @@ function itemHTML(x, i, lang) {
   return `<li class="ex-q" data-i="${i}">
     <div class="ex-tools no-print"><button class="icon-btn sm" data-act="exMove" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="↑">${I.up}</button><button class="icon-btn sm" data-act="exMove" data-i="${i}" data-d="1" ${i < E.items.length - 1 ? '' : 'disabled'} aria-label="↓">${I.down}</button>
       <label class="ex-pts-in" title="${esc(X.T('ex.pts'))}"><input type="number" min="0" max="100" value="${+x.p || 0}" data-ex-pts="${i}" aria-label="${esc(X.T('ex.pts'))}"></label>
-      <button class="ex-lv-btn" data-act="exLv" data-i="${i}" title="${esc(X.T('ex.lvTip'))}">${lvBadge(lvOfItem(x))}</button>
+      <button class="ex-lv-btn" data-act="exLv" data-i="${i}" title="${esc(X.T('ex.lvTip'))}">${lvBadge(lvOfItem(x))}<span class="ex-lv-name">${X.H('ex.lv.' + lvOfItem(x))}</span></button>${rateHTML(x.t, x.r, lvOfItem(x), true)}
       <button class="icon-btn sm" data-act="exEdit" data-i="${i}" title="${esc(X.T('ex.edit'))}">${I.edit}</button><button class="icon-btn sm" data-act="exDel" data-i="${i}" title="${esc(X.T('ex.remove'))}">${I.x}</button></div>
     <div class="ex-q-main"><div class="ex-prompt">${promptHTML(x, lang) || `<span class="muted no-print">${X.H('ex.freeEmpty')}</span>`}<span class="ex-pts">（${TL('ex.ptsN', { n: +x.p || 0 })}）</span>${x.q != null && x.t !== 'free' ? `<span class="ex-mark no-print">${X.H('ex.edited')}</span>` : ''}${x.q == null && L2() ? bi2(promptHTML(x, L2())) : ''}</div>
       ${body}${c ? '<div class="ex-ans">(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>' : ''}</div></li>`;
@@ -240,7 +287,8 @@ function bankHTML() {
       ${CHAPTERS.map(c => { const on = !all && E.chs.includes(c.n); return `<button class="${on ? 'on' : ''}" data-act="exCh" data-c="${c.n}" aria-pressed="${on}" title="${esc(X.T('ch.' + c.n))}"><b>${c.n}</b> ${X.H('ch.' + c.n)}</button>`; }).join('')}</div></div>
     <label class="fld"><span>${X.H('ex.lessonSel')}</span><select data-ex="lesson"><option value="0">${X.H('ex.allLessons')}</option>${lessonOpts.map(n => `<option value="${n}" ${+E.lesson === n ? 'selected' : ''}>${esc(X.T('range.lesson', { n }) + ' ' + X.T('lesson.' + n))}</option>`).join('')}</select></label>
     <div class="ex-kinds" role="radiogroup">${KINDS.map(k => `<button role="radio" aria-checked="${E.kind === k}" class="${E.kind === k ? 'on' : ''}" data-act="exKind" data-k="${k}">${X.H('ex.k.' + k)}</button>`).join('')}</div>
-    <div class="ex-lvf" role="radiogroup" aria-label="${esc(X.T('ex.level'))}">${[0, 1, 2, 3].map(n => `<button role="radio" aria-checked="${+E.lvf === n || (!E.lvf && !n)}" class="${(+E.lvf || 0) === n ? 'on' : ''}" data-act="exLvf" data-n="${n}">${n ? lvBadge(n) + X.H('ex.lv.' + n) : X.H('ex.lvAll')}</button>`).join('')}</div>
+    <div class="ex-lvf" role="radiogroup" aria-label="${esc(X.T('ex.level'))}">${[0, 1, 2, 3, ...(STATS ? [4] : [])].map(n => `<button role="radio" aria-checked="${(+E.lvf || 0) === n}" class="${(+E.lvf || 0) === n ? 'on' : ''}" data-act="exLvf" data-n="${n}">${n === 4 ? '⚠' + X.H('ex.gapOnly') : n ? lvBadge(n) + X.H('ex.lv.' + n) : X.H('ex.lvAll')}</button>`).join('')}</div>
+    <p class="muted small ex-stat">${statsState === 'ok' ? X.H('ex.statOk', { n: MIN_N }) : statsState === 'login' ? `${X.H('ex.statLogin')} <a href="#/class">${X.H('t.class')}</a>` : statsState === 'load' ? X.H('ex.statLoad') : statsState === 'err' ? X.H('ex.statErr') : ''}</p>
     <div class="ex-auto"><span class="muted small">${X.H('ex.left', { n: left })}${groups.length > 1 ? ' · ' + X.H('ex.spread') : ''}</span>
       <select data-ex="autoN">${[3, 5, 10, 20].map(n => `<option ${+E.autoN === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
       <button class="btn btn-ghost btn-sm" data-act="exAuto" ${left ? '' : 'disabled'}>${I.shuffle}${X.H('ex.auto')}</button></div>
@@ -248,7 +296,7 @@ function bankHTML() {
       return `<li class="ex-ch-h"><span><b>${X.H('range.chapter', { n: c.n })}</b> ${X.H('ch.' + c.n)}</span><span class="muted small">${l} / ${list.length}</span>
           ${groups.length > 1 ? `<button class="linkbtn small" data-act="exAutoCh" data-c="${c.n}" ${l ? '' : 'disabled'}>${X.H('ex.chAuto', { n: Math.min(+E.autoN || 5, l) })}</button>` : ''}</li>`
         + list.map(r => { const on = has(E.kind, r);
-          return `<li><button class="ex-b ${on ? 'on' : ''}" data-act="exToggle" data-r="${r}" aria-pressed="${on}"><span class="ex-b-i">${on ? I.check : I.plus}</span><span class="ex-b-t">${lvBadge(levelOf(E.kind, r))}${label(r)}</span></button></li>`; }).join(''); }).join('')
+          return `<li><button class="ex-b ${on ? 'on' : ''}" data-act="exToggle" data-r="${r}" aria-pressed="${on}"><span class="ex-b-i">${on ? I.check : I.plus}</span><span class="ex-b-t">${lvBadge(levelOf(E.kind, r))}${rateHTML(E.kind, r, levelOf(E.kind, r))}${label(r)}</span></button></li>`; }).join(''); }).join('')
       : `<li class="muted small">${X.H('ex.none')}</li>`}</ul>
     <button class="btn btn-ghost btn-sm" data-act="exFree">${I.edit}${X.H('ex.addFree')}</button>
   </section>`;
@@ -269,6 +317,7 @@ function settingsHTML() {
 }
 
 export function examHTML() {
+  loadStats();
   if (!textsReady()) return `<main class="wrap"><div class="loading"><div class="spinner"></div></div></main>`;
   return `<main class="wrap wide"><h1 class="page-title">${X.H('t.test')}</h1><p class="muted">${X.H('ex.sub1')}</p>
     <div class="ex-layout">

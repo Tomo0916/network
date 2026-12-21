@@ -989,6 +989,8 @@ function lessonTextReady(n) {
   return false;
 }
 /* lessons that can be opened: an explanation is written, or the lesson has words */
+/* a check question answered in class is sent, so the teacher sees how often it is answered right (written test builder) */
+function logCheck(id, o) { if (S.cls && BE.enabled) BE.logAttempt({ class_id: S.cls.id, word: 'ls' + id.split('.')[0], qid: 'c:' + id, kind: 'check', choice: o, ok: o === 'a' }); }
 const LESSON_NAV = LESSONS.filter(n => hasPage(n) || wordsIn('lesson-' + n).length);
 const navPrev = n => LESSON_NAV.filter(x => x < n).pop(), navNext = n => LESSON_NAV.find(x => x > n);
 /* the top of every lesson tab: where we are, the lesson's title, the tabs, the way to the lesson before / after */
@@ -1218,7 +1220,7 @@ const actions = {
   },
   cardsReset() { words().forEach(w => delete S.progress.known[w.id]); save(); S.cards.i = 0; render(); },
   termPop(el) { termPop(el.dataset.id); },
-  checkPick(el) { const m = checkMap(); m[el.dataset.id] = el.dataset.o; Store.set('netw.checks', m); pushSoon(); const y = window.scrollY; render(); window.scrollTo(0, y); },
+  checkPick(el) { const m = checkMap(); m[el.dataset.id] = el.dataset.o; Store.set('netw.checks', m); pushSoon(); logCheck(el.dataset.id, el.dataset.o); const y = window.scrollY; render(); window.scrollTo(0, y); },
   checkReset(el) { const m = checkMap(), n = el.dataset.n; Object.keys(m).forEach(k => { if (k.split('.')[0] === n) delete m[k]; }); Store.set('netw.checks', m); const y = window.scrollY; render(); window.scrollTo(0, y); },
   figZoom(el) { figZoom(el.closest('figure')); },
   copyCmd(el) { const c = el.dataset.cmd; const ok = () => toast(T('rd.copied')); if (navigator.clipboard) navigator.clipboard.writeText(c).then(ok, () => {}); },
@@ -1267,7 +1269,7 @@ const actions = {
     S.progress = { known: {}, review: {}, stats: {} }; save(); closeModal(); render();
   }
 };
-installSwipe({ S, H, T, bi, esc, I, Store, LESSON_PAGES, FIGURES, CHAPTERS, WORD_BY_ID, figLabels, autoLink, linkTerms, lessonWords, termHTML, enNameB, localName, boldInitials, speakBtn, recordAnswer, save, pushSoon: () => pushSoon(), markRead, navNext, hasPage, lessonTextReady, checkMap, actions });
+installSwipe({ logCheck, S, H, T, bi, esc, I, Store, LESSON_PAGES, FIGURES, CHAPTERS, WORD_BY_ID, figLabels, autoLink, linkTerms, lessonWords, termHTML, enNameB, localName, boldInitials, speakBtn, recordAnswer, save, pushSoon: () => pushSoon(), markRead, navNext, hasPage, lessonTextReady, checkMap, actions });
 installBattle({ S, H, T, bi, esc, I, qBox, qOpt, now, BE, Store, render, toast, actions, rangeLabel, record: (id, ok) => { recordAnswer(S.progress, id, ok, false); save(); } });
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');

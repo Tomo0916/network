@@ -239,7 +239,7 @@ export function installSwipe(ctx) {
       redraw(no); setTimeout(() => goTo(no + 1), 250);
     },
     swCheck(el) {
-      const m = X.checkMap(); m[el.dataset.id] = el.dataset.o; X.Store.set('netw.checks', m); X.pushSoon();
+      const m = X.checkMap(); m[el.dataset.id] = el.dataset.o; X.Store.set('netw.checks', m); X.pushSoon(); X.logCheck(el.dataset.id, el.dataset.o);
       redraw(+el.closest('.sw-card').dataset.no);
     },
     swGo(el) { goTo(+el.dataset.no); },

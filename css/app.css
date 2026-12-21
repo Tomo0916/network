@@ -1709,3 +1709,9 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .ex-lv-btn { grid-column: 1 / -1; border: 0; background: none; cursor: pointer; padding: 0; }
 .ex-lv-btn .ex-lv { margin: 0; font-size: 11px; }
 .ex-as .ex-lv { margin-left: 2mm; font-size: 8pt; }
+.ex-rate { font-size: .74rem; color: var(--ink-2); background: var(--surface-2); border-radius: 999px; padding: 0 6px; margin-right: 6px; white-space: nowrap; }
+.ex-rate.hard { background: #fde8ee; color: #c2255c; font-weight: 700; }
+.ex-rate.easy { background: #e6f6ea; color: #2b8a3e; font-weight: 700; }
+.ex-tools .ex-rate { grid-column: 1 / -1; margin: 0; font-size: 10px; padding: 0 4px; }
+.ex-lv-name { display: block; font-size: 9px; color: #5b6170; line-height: 1.1; }
+.ex-stat { margin: 0; }
