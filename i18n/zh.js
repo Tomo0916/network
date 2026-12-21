@@ -1594,4 +1594,10 @@ export default {
   "ex.qDesc": "选出每个术语的正确释义，写出其字母。",
   "ex.lang2": "并列语言",
   "ex.noLang2": "无",
+  "ex.level": "难度",
+  "ex.lv.1": "简单",
+  "ex.lv.2": "普通",
+  "ex.lv.3": "难",
+  "ex.lvAll": "全部难度",
+  "ex.lvTip": "点击更改难度（简单→普通→难）",
 };

@@ -1594,4 +1594,10 @@ export default {
   "ex.qDesc": "Pilih arti yang benar dari setiap istilah dan tulis hurufnya.",
   "ex.lang2": "Bahasa kedua",
   "ex.noLang2": "Tidak ada",
+  "ex.level": "Tingkat kesulitan",
+  "ex.lv.1": "Mudah",
+  "ex.lv.2": "Sedang",
+  "ex.lv.3": "Sulit",
+  "ex.lvAll": "Semua tingkat",
+  "ex.lvTip": "Klik untuk mengubah tingkat (mudah → sedang → sulit)",
 };

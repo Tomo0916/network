@@ -1594,4 +1594,10 @@ export default {
   "ex.qDesc": "Choose the correct meaning of each term and write its letter.",
   "ex.lang2": "Second language",
   "ex.noLang2": "None",
+  "ex.level": "Difficulty",
+  "ex.lv.1": "Easy",
+  "ex.lv.2": "Normal",
+  "ex.lv.3": "Hard",
+  "ex.lvAll": "All levels",
+  "ex.lvTip": "Click to change the difficulty (easy → normal → hard)",
 };

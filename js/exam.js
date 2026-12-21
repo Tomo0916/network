@@ -10,6 +10,9 @@
  * Right: the A4 sheets as they will print — the test, then the answers. On the test each question can be
  *   moved up/down, given its points, edited (its wording; the teacher's own wording is kept as typed), or removed.
  *   Questions of the same kind next to each other form one part (第1問 …) with its instruction and points.
+ * Every question has a difficulty, 1 やさしい · 2 ふつう · 3 むずかしい (levelOf): the textbook questions one by one (LV_TEXT),
+ *   the others by their kind and the chapter of their term. The bank can be filtered by it, the teacher can change it
+ *   on the sheet (it is kept with the question), and the counts per level are shown; it is printed only on the answers.
  * The version (A–D) changes the order of the choices, so neighbours get different letters.
  * A second language (e.g. English) can be printed under the questions, the translated choices and the instructions.
  * The test being made is kept in this browser (netw.exam). Tests can be saved under their title and opened
@@ -19,6 +22,7 @@ import { t, th, esc, loadLang, loadText, textReady, htmlLang, LANGS } from './i1
 import { WORD_BY_ID } from './words.js';
 import { CHAPTERS } from './groups.js';
 import { FACT_BY_ID } from './facts.js';
+import { SCENE_BY_ID } from './scenes.js';
 import { LESSON_PAGES, PAGE_LIST } from './lessons.js';
 import { wordsIn, scenesIn, factsIn, sceneQuestion, factQuestion, distractors } from './quiz.js';
 import { termHTML, choiceHTML } from './common.js';
@@ -85,6 +89,28 @@ const checksOf = n => { const b = (LESSON_PAGES[n] || []).find(x => x.check), c 
 const ckKey = r => { const [n, i] = r.split('.'); return `ls.${n}.${i[0] === 'e' ? i : 'c' + i}`; };
 /* the number shown in the bank: the check questions first, then the extra ones (Q3, Q4 …) */
 const ckNo = r => { const [n, i] = r.split('.'); if (i[0] !== 'e') return +i; const b = (LESSON_PAGES[n] || []).find(x => x.check); return (b ? b.check : 0) + +i.slice(1); };
+/* ---------- difficulty ---------- */
+/* the textbook questions of lessons 1–44, in the order check 1, check 2, extra 1, extra 2 */
+const LV_TEXT = ['1111', '1111', '1312', '1221', '1223', '1112', '1212', '1212', '1232', '1222', '2111', '1122', '1221', '2322', '1122',
+  '2233', '2222', '3212', '1221', '2222', '1111', '2222', '2332', '2332', '2231', '1223', '1212', '2121', '2121', '2213', '2121',
+  '2323', '1222', '2313', '1312', '1211', '2222', '2131', '1322', '2133', '2212', '2223', '2221', '1112'];
+const chOfWord = id => { const w = WORD_BY_ID[id]; const c = w && CHAPTERS.find(x => w.lesson >= x.from && w.lesson <= x.to); return c ? c.n : 1; };
+/** 1 easy · 2 normal · 3 hard */
+function levelOf(kind, ref) {
+  if (kind === 'check') { const [n, i] = ref.split('.'), k = i[0] === 'e' ? 1 + +i.slice(1) : +i - 1; return +((LV_TEXT[n - 1] || '')[k] || 2); }
+  if (kind === 'choice' || kind === 'desc') return chOfWord(ref) <= 2 ? 1 : 2;
+  if (kind === 'write') return chOfWord(ref) <= 2 ? 2 : 3;
+  if (kind === 'scene') { const c = chOfWord((SCENE_BY_ID[ref] || {}).word); return c <= 1 ? 1 : c <= 3 ? 2 : 3; }
+  if (kind === 'fact') return chOfWord((FACT_BY_ID[ref] || {}).word) <= 2 ? 2 : 3;
+  return 2;
+}
+const lvOfItem = x => +x.lv || levelOf(x.t, x.r);
+const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const lvBadge = (n, extra = '') => `<span class="ex-lv lv${n} ${extra}" title="${esc(X.T('ex.level'))}: ${esc(X.T('ex.lv.' + n))}">${stars(n)}</span>`;
+function lvCounts() {
+  const c = [0, 0, 0]; E.items.forEach(x => { c[lvOfItem(x) - 1]++; });
+  return c.map((v, i) => v ? `<span class="ex-lvc">${lvBadge(i + 1)}${v}</span>` : '').join('');
+}
 function bank(kind, r) {
   const ids = wordsIn(r).map(w => w.id);
   if (kind === 'check') return lessonsIn(r).flatMap(checksOf);
@@ -98,7 +124,7 @@ const chosenChs = () => (E.chs && E.chs.length ? CHAPTERS.filter(c => E.chs.incl
 const chOfLesson = n => CHAPTERS.find(c => n >= c.from && n <= c.to);
 function bankByCh(kind) {
   const ls = +E.lesson, lc = ls && chOfLesson(ls);
-  return chosenChs().filter(c => !lc || c.n === lc.n).map(c => ({ c, list: bank(kind, ls ? 'lesson-' + ls : 'ch-' + c.n) }));
+  return chosenChs().filter(c => !lc || c.n === lc.n).map(c => ({ c, list: bank(kind, ls ? 'lesson-' + ls : 'ch-' + c.n).filter(r => !+E.lvf || levelOf(kind, r) === +E.lvf) }));
 }
 const leftOf = list => list.filter(r => !has(E.kind, r));
 /* n questions at random, spread over the chapters in turn; check questions keep the textbook order */
@@ -174,6 +200,7 @@ function itemHTML(x, i, lang) {
   return `<li class="ex-q" data-i="${i}">
     <div class="ex-tools no-print"><button class="icon-btn sm" data-act="exMove" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="↑">${I.up}</button><button class="icon-btn sm" data-act="exMove" data-i="${i}" data-d="1" ${i < E.items.length - 1 ? '' : 'disabled'} aria-label="↓">${I.down}</button>
       <label class="ex-pts-in" title="${esc(X.T('ex.pts'))}"><input type="number" min="0" max="100" value="${+x.p || 0}" data-ex-pts="${i}" aria-label="${esc(X.T('ex.pts'))}"></label>
+      <button class="ex-lv-btn" data-act="exLv" data-i="${i}" title="${esc(X.T('ex.lvTip'))}">${lvBadge(lvOfItem(x))}</button>
       <button class="icon-btn sm" data-act="exEdit" data-i="${i}" title="${esc(X.T('ex.edit'))}">${I.edit}</button><button class="icon-btn sm" data-act="exDel" data-i="${i}" title="${esc(X.T('ex.remove'))}">${I.x}</button></div>
     <div class="ex-q-main"><div class="ex-prompt">${promptHTML(x, lang) || `<span class="muted no-print">${X.H('ex.freeEmpty')}</span>`}<span class="ex-pts">（${TL('ex.ptsN', { n: +x.p || 0 })}）</span>${x.q != null && x.t !== 'free' ? `<span class="ex-mark no-print">${X.H('ex.edited')}</span>` : ''}${x.q == null && L2() ? bi2(promptHTML(x, L2())) : ''}</div>
       ${body}${c ? '<div class="ex-ans">(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>' : ''}</div></li>`;
@@ -194,7 +221,7 @@ function sheetsHTML() {
       <ol class="ex-qs" start="${no + 1}">${p.idx.map(i => { no++; return itemHTML(E.items[i], i, lang); }).join('')}</ol></section>`; }).join('');
   no = 0;
   const ans = ps.map((p, k) => `<section class="ex-part"><h3>${TL('ex.part', { n: k + 1 })}</h3><ol class="ex-as" start="${no + 1}">${p.idx.map(i => { no++; const x = E.items[i];
-    return `<li>${answerHTML(x, lang)} <span class="ex-pts">（${TL('ex.ptsN', { n: +x.p || 0 })}）</span></li>`; }).join('')}</ol></section>`).join('');
+    return `<li>${answerHTML(x, lang)} <span class="ex-pts">（${TL('ex.ptsN', { n: +x.p || 0 })}）</span>${lvBadge(lvOfItem(x))}</li>`; }).join('')}</ol></section>`).join('');
   return `<section class="sheet ex-sheet">${head(false)}${test}</section><section class="sheet ex-sheet">${head(true)}${ans}</section>`;
 }
 
@@ -213,6 +240,7 @@ function bankHTML() {
       ${CHAPTERS.map(c => { const on = !all && E.chs.includes(c.n); return `<button class="${on ? 'on' : ''}" data-act="exCh" data-c="${c.n}" aria-pressed="${on}" title="${esc(X.T('ch.' + c.n))}"><b>${c.n}</b> ${X.H('ch.' + c.n)}</button>`; }).join('')}</div></div>
     <label class="fld"><span>${X.H('ex.lessonSel')}</span><select data-ex="lesson"><option value="0">${X.H('ex.allLessons')}</option>${lessonOpts.map(n => `<option value="${n}" ${+E.lesson === n ? 'selected' : ''}>${esc(X.T('range.lesson', { n }) + ' ' + X.T('lesson.' + n))}</option>`).join('')}</select></label>
     <div class="ex-kinds" role="radiogroup">${KINDS.map(k => `<button role="radio" aria-checked="${E.kind === k}" class="${E.kind === k ? 'on' : ''}" data-act="exKind" data-k="${k}">${X.H('ex.k.' + k)}</button>`).join('')}</div>
+    <div class="ex-lvf" role="radiogroup" aria-label="${esc(X.T('ex.level'))}">${[0, 1, 2, 3].map(n => `<button role="radio" aria-checked="${+E.lvf === n || (!E.lvf && !n)}" class="${(+E.lvf || 0) === n ? 'on' : ''}" data-act="exLvf" data-n="${n}">${n ? lvBadge(n) + X.H('ex.lv.' + n) : X.H('ex.lvAll')}</button>`).join('')}</div>
     <div class="ex-auto"><span class="muted small">${X.H('ex.left', { n: left })}${groups.length > 1 ? ' · ' + X.H('ex.spread') : ''}</span>
       <select data-ex="autoN">${[3, 5, 10, 20].map(n => `<option ${+E.autoN === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
       <button class="btn btn-ghost btn-sm" data-act="exAuto" ${left ? '' : 'disabled'}>${I.shuffle}${X.H('ex.auto')}</button></div>
@@ -220,7 +248,7 @@ function bankHTML() {
       return `<li class="ex-ch-h"><span><b>${X.H('range.chapter', { n: c.n })}</b> ${X.H('ch.' + c.n)}</span><span class="muted small">${l} / ${list.length}</span>
           ${groups.length > 1 ? `<button class="linkbtn small" data-act="exAutoCh" data-c="${c.n}" ${l ? '' : 'disabled'}>${X.H('ex.chAuto', { n: Math.min(+E.autoN || 5, l) })}</button>` : ''}</li>`
         + list.map(r => { const on = has(E.kind, r);
-          return `<li><button class="ex-b ${on ? 'on' : ''}" data-act="exToggle" data-r="${r}" aria-pressed="${on}"><span class="ex-b-i">${on ? I.check : I.plus}</span><span class="ex-b-t">${label(r)}</span></button></li>`; }).join(''); }).join('')
+          return `<li><button class="ex-b ${on ? 'on' : ''}" data-act="exToggle" data-r="${r}" aria-pressed="${on}"><span class="ex-b-i">${on ? I.check : I.plus}</span><span class="ex-b-t">${lvBadge(levelOf(E.kind, r))}${label(r)}</span></button></li>`; }).join(''); }).join('')
       : `<li class="muted small">${X.H('ex.none')}</li>`}</ul>
     <button class="btn btn-ghost btn-sm" data-act="exFree">${I.edit}${X.H('ex.addFree')}</button>
   </section>`;
@@ -246,7 +274,7 @@ export function examHTML() {
     <div class="ex-layout">
       <aside class="card panel form ex-panel">${savedHTML()}${settingsHTML()}${bankHTML()}</aside>
       <div class="ex-right">
-        <div class="ex-bar card no-print"><b>${X.H('ex.count', { n: E.items.length, p: total() })}</b>
+        <div class="ex-bar card no-print"><b>${X.H('ex.count', { n: E.items.length, p: total() })}</b><span class="ex-lvs">${lvCounts()}</span>
           <button class="btn btn-primary" data-act="print" ${E.items.length ? '' : 'disabled'}>${I.print}${X.H('t.print')}</button>
           <button class="linkbtn danger" data-act="exClear" ${E.items.length ? '' : 'disabled'}>${I.trash}${X.H('ex.clear')}</button></div>
         <div class="paper" lang="${htmlLang(E.lang)}">${sheetsHTML()}</div>
@@ -305,6 +333,9 @@ export function installExam(ctx) {
       if (E.id === x.id) E.id = null;
       save(); X.render();
     },
+    exLvf(el) { E.lvf = +el.dataset.n; save(); X.render(); },
+    /* the teacher's own judgement: 1 → 2 → 3 → 1 */
+    exLv(el) { const x = E.items[+el.dataset.i], n = lvOfItem(x) % 3 + 1; if (n === levelOf(x.t, x.r) && x.t !== 'free') delete x.lv; else x.lv = n; save(); X.render(); },
     exClear() { if (!confirm(X.T('ex.clearAsk'))) return; E.items = []; editing = -1; save(); X.render(); },
   });
   document.addEventListener('change', async e => {
@@ -325,6 +356,7 @@ export function installExam(ctx) {
 function redrawSheets(keepPts) {
   const paper = document.querySelector('.ex-right .paper'), bar = document.querySelector('.ex-bar b');
   if (bar) bar.innerHTML = X.H('ex.count', { n: E.items.length, p: total() });
+  const lvs = document.querySelector('.ex-lvs'); if (lvs) lvs.innerHTML = lvCounts();
   const sv = document.querySelector('.ex-saved');
   if (sv) sv.outerHTML = savedHTML();
   if (!paper) return;

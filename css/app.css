@@ -1698,3 +1698,14 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .ex-opts > span { display: inline-flex; gap: 1mm; align-items: baseline; }
 .ex-opts.long > span > span { display: flex; flex-direction: column; }
 .ex-inst .ex-bi { font-weight: 400; }
+/* written test: difficulty */
+.ex-lv { font-size: .78em; letter-spacing: -.05em; white-space: nowrap; margin-right: 6px; }
+.ex-lv.lv1 { color: #2f9e44; } .ex-lv.lv2 { color: #d08700; } .ex-lv.lv3 { color: #d6336c; }
+.ex-lvf { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-lvf button { display: inline-flex; align-items: center; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 4px 10px; font-size: .8rem; cursor: pointer; }
+.ex-lvf button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.ex-lvs { display: inline-flex; gap: 10px; flex-wrap: wrap; font-size: .9rem; }
+.ex-lvc { display: inline-flex; align-items: center; }
+.ex-lv-btn { grid-column: 1 / -1; border: 0; background: none; cursor: pointer; padding: 0; }
+.ex-lv-btn .ex-lv { margin: 0; font-size: 11px; }
+.ex-as .ex-lv { margin-left: 2mm; font-size: 8pt; }

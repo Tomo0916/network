@@ -1594,4 +1594,10 @@ export default {
   "ex.qDesc": "Chọn nghĩa đúng của mỗi thuật ngữ và ghi chữ cái.",
   "ex.lang2": "Ngôn ngữ thứ hai",
   "ex.noLang2": "Không",
+  "ex.level": "Độ khó",
+  "ex.lv.1": "Dễ",
+  "ex.lv.2": "Trung bình",
+  "ex.lv.3": "Khó",
+  "ex.lvAll": "Mọi mức",
+  "ex.lvTip": "Bấm để đổi độ khó (dễ → trung bình → khó)",
 };
