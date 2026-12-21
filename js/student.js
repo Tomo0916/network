@@ -25,7 +25,7 @@ import { Store, loadSettings, saveSettings, loadProgress, saveProgress, recordAn
 import * as BE from './backend.js';
 import { I, applySettings, langSelect, langOptions, modal, closeModal, seededRandom, toast, shuffle } from './ui.js';
 import { termHTML, enName, rangeLabel as rangeLabelOf, rangeOptions, speakBtn as speakBtnOf, speak, canSpeak, choiceHTML } from './common.js';
-import { installMap, mapHTML } from './map.js';
+import { installMap, mapHTML, miniMapHTML, placesHTML, vsLinksOf } from './map.js';
 import { installSwipe, swipeHTML, afterSwipeRender, swipeKey, swipeDeck } from './swipe.js';
 import { installBattle, battleHTML, battleBanner, battleChanged, battleBoard, battleKey, battleOf } from './battle-st.js';
 
@@ -286,6 +286,7 @@ function homeHTML() {
         <div class="lp-cont-btns"><a class="btn btn-primary" href="#/swipe/${cont}">${I.cards}${H(pos ? 'learn.swipeGo' : 'learn.swipeStart')}${I.next}</a><a class="btn btn-ghost" href="#/lesson/${cont}">${I.book}${H('sw.readPage')}</a></div></div>
       <a class="lp-rev card ${due ? '' : 'none'}" href="#/review"><span class="mode-icon">${I.repeat}</span><span><b>${H(due ? 'learn.reviewN' : 'learn.reviewNone', { n: due })}</b><span class="muted small">${due ? H('learn.reviewMin', { m: Math.max(1, Math.ceil(due / 5)) }) : bi('review.sub')}</span></span>${I.next}</a>
       ${classCardHTML()}
+      <a class="card lp-map" href="#/map"><div class="lp-map-t"><b>${H('map.collect')}</b><span class="muted small">${bi('map.collectSub')}</span></div>${miniMapHTML()}</a>
     </section>
     ${path}
     <nav class="lp-more"><a href="#/text">${I.list}${H('learn.toc')}</a><a href="#/map">${I.list}${H('map.title')}</a><a href="#/demos/${DEMOS[0]}">${I.play}${H('nav.demos')}</a><a href="#/roadmap">${I.flag}${H('nav.roadmap')}</a></nav>
@@ -847,6 +848,7 @@ function quizHTML() {
       ${q.type === 't2d' || q.type === 'd2t' && ok ? '' : `<p>${bi(`w.${w.id}.desc`)}</p>`}
       ${q.type === 'tip2t' ? '' : `<p class="tip"><b>${H('words.tip')}</b>${bi(`w.${w.id}.tip`)}</p>`}
       ${w.demo ? `<a class="linkbtn" href="#/demos/${w.demo}">${I.play} ${H('words.seeDemo')}</a>` : ''}
+      ${!ok && vsLinksOf(w.id).length ? `<p class="fb-vs"><b>${H('map.compare')}</b>${vsLinksOf(w.id).map(id => `<button class="mp-chip" style="--gc:var(--g-${WORD_BY_ID[id].group})" data-act="termPop" data-id="${id}"><span lang="ja">${esc(WORD_BY_ID[id].term)}</span></button>`).join('')}<button class="linkbtn" data-act="mapGo" data-id="${w.id}">${I.list}${H('map.seeLinks')}</button></p>` : ''}
       <button class="btn btn-primary" data-act="quizNext" id="next-btn">${H(Q.i < Q.list.length - 1 ? 'btn.next' : 'btn.results')}${I.next}</button></div>` : ''}
   </main>`;
 }
@@ -1188,6 +1190,7 @@ function termPop(id) {
       ${fullHTML(w)}
       <p class="desc">${autoLink(bi(`w.${w.id}.desc`), [w.id])}</p><p class="tip"><b>${H('words.tip')}</b>${autoLink(bi(`w.${w.id}.tip`), [w.id])}</p>
       ${w.lesson && hasPage(w.lesson) && !(S.route.view === 'lesson' && S.route.n === w.lesson) ? `<p><a href="#/lesson/${w.lesson}" data-act="goLesson" data-n="${w.lesson}">${I.book}${H('range.lesson', { n: w.lesson })} ${H('lesson.' + w.lesson)}</a></p>` : ''}
+      <p><button class="btn btn-ghost btn-sm" data-act="mapGo" data-id="${w.id}">${I.list}${H('map.seeLinks')}</button></p>
     </div>`);
 }
 
@@ -1287,8 +1290,8 @@ const actions = {
     S.progress = { known: {}, review: {}, stats: {} }; save(); closeModal(); render();
   }
 };
-installMap({ S, H, T, L, th, bi, esc, I, Store, WORD_BY_ID, CHAPTERS, termHTML, enNameB, localName, shuffle, render, actions });
-installSwipe({ logCheck, S, H, T, bi, esc, I, Store, LESSON_PAGES, FIGURES, CHAPTERS, WORD_BY_ID, figLabels, autoLink, linkTerms, lessonWords, termHTML, enNameB, localName, boldInitials, speakBtn, recordAnswer, save, pushSoon: () => pushSoon(), markRead, navNext, hasPage, lessonTextReady, checkMap, actions });
+installMap({ S, H, T, L, th, bi, esc, I, Store, WORD_BY_ID, CHAPTERS, termHTML, enNameB, localName, shuffle, render, actions, closeModal });
+installSwipe({ miniMapHTML, placesHTML, logCheck, S, H, T, bi, esc, I, Store, LESSON_PAGES, FIGURES, CHAPTERS, WORD_BY_ID, figLabels, autoLink, linkTerms, lessonWords, termHTML, enNameB, localName, boldInitials, speakBtn, recordAnswer, save, pushSoon: () => pushSoon(), markRead, navNext, hasPage, lessonTextReady, checkMap, actions });
 installBattle({ S, H, T, bi, esc, I, qBox, qOpt, now, BE, Store, render, toast, actions, rangeLabel, record: (id, ok) => { recordAnswer(S.progress, id, ok, false); save(); } });
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');

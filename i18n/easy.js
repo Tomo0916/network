@@ -1685,4 +1685,9 @@ export default {
   "map.fill.pick": "したの ことばを おしてから、ひょうの「？」を おします。",
   "map.fill.done": "ぜんぶ もどせました！ まちがえた かず：{n}",
   "map.fill.again": "べつの ことばで もう いちど",
+  "map.collect": "ことばの ずかん",
+  "map.collectSub": "せいかいした ことばに いろが つきます。おすと ことばの マップへ。",
+  "map.seeLinks": "つながりを みる",
+  "map.compare": "くらべて おぼえよう：",
+  "map.newCells": "ひょうに はいった ことば",
 };

@@ -8,6 +8,9 @@
  *   データの旅 opening a web page, step by step, with the terms each step uses and its animation.
  *   穴埋め   some terms are taken out of the table; put them back (tap a term, then a ?).
  * The data is in js/termmap.js.
+ * Elsewhere: miniMapHTML() — a small table of dots, one per term (the home page: the terms collected so far;
+ *   the end of a swipe lesson: the lesson's terms lighting up); openMap(id) opens the map on one term's links;
+ *   vsLinksOf(id) — the terms to learn by comparing (shown when a quiz answer is wrong).
  * ========================================================= */
 import { MAP_ROWS, MAP_COLS, TABLE, PLACE, LINKS, linksOf, JOURNEY } from './termmap.js';
 
@@ -104,6 +107,33 @@ export function mapHTML() {
   </main>`;
 }
 
+/* ---------- the small table (home, end of a lesson) ---------- */
+/** collected: answered right at least once, or marked as known */
+export const collected = id => !!(X.S.progress.known[id] || ((X.S.progress.stats[id] || {}).ok > 0));
+export function miniMapHTML({ lit = [], showCount = true, act = '' } = {}) {
+  const ids = Object.keys(PLACE), n = ids.filter(collected).length, litS = new Set(lit);
+  const dot = id => `<i class="${X.S.progress.known[id] ? 'k' : collected(id) ? 'c' : ''} ${litS.has(id) ? 'lit' : ''}" style="--gc:var(--g-${X.WORD_BY_ID[id].group})" title="${X.esc(X.WORD_BY_ID[id].term)}"></i>`;
+  return `<div class="mm" ${act}>
+    <div class="mm-grid">${MAP_ROWS.map(r => `<span class="mm-rh">${r === 'base' ? '0' : r.replace('L57', 'L5-7')}</span>${MAP_COLS.map(c => `<span class="mm-cell">${((TABLE[r] || {})[c] || []).map(dot).join('')}</span>`).join('')}`).join('')}</div>
+    ${showCount ? `<div class="mm-count"><b>${n}</b><span> / ${ids.length}</span></div>` : ''}
+  </div>`;
+}
+/** where the given terms sit, grouped by place: "L3 · アドレス・番号: IPアドレス, ホスト部" */
+export function placesHTML(ids) {
+  const by = {};
+  ids.filter(id => PLACE[id]).forEach(id => { const p = PLACE[id], k = p.row + '|' + p.col; (by[k] = by[k] || []).push(id); });
+  return `<ul class="mm-places">${Object.entries(by).map(([k, list]) => { const [r, c] = k.split('|');
+    return `<li><span class="mp-f-place">${rowName(r)} · ${colName(c)}</span>${list.map(id => chip(id, '', 'mapGo')).join('')}</li>`; }).join('')}</ul>`;
+}
+/** open the map on one term (its links) */
+export function openMap(id) {
+  const M = st(); M.tab = 'table'; M.sel = id || M.sel; M.ch = 0;
+  if (location.hash === '#/map') X.render(); else location.hash = '#/map';
+  setTimeout(() => { const el = document.getElementById('mp-side'); if (el && innerWidth < 1100) el.scrollIntoView({ block: 'start' }); }, 60);
+}
+/** the terms to learn together with this one (links of the kind "compare") */
+export const vsLinksOf = id => LINKS.filter(([a, r, b]) => r === 'vs' && (a === id || b === id)).map(([a, , b]) => a === id ? b : a);
+
 export function installMap(ctx) {
   X = ctx;
   Object.assign(X.actions, {
@@ -123,5 +153,6 @@ export function installMap(ctx) {
       X.render();
     },
     mapFillNew() { newFill(); X.render(); },
+    mapGo(el) { if (X.closeModal) X.closeModal(); openMap(el.dataset.id); },
   });
 }

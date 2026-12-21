@@ -1686,4 +1686,9 @@ export default {
   "map.fill.pick": "先点下面的术语，再点表中的“？”。",
   "map.fill.done": "全部放回了！出错次数：{n}",
   "map.fill.again": "换别的术语再来一次",
+  "map.collect": "术语图鉴",
+  "map.collectSub": "答对的术语会上色，记住的颜色更深。点击打开术语地图。",
+  "map.seeLinks": "查看联系",
+  "map.compare": "对比着记：",
+  "map.newCells": "本课术语在表中的位置",
 };

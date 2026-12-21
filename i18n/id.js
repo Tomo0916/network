@@ -1686,4 +1686,9 @@ export default {
   "map.fill.pick": "Ketuk istilah di bawah, lalu ketuk “?” di tabel.",
   "map.fill.done": "Semua kembali! Salah: {n}",
   "map.fill.again": "Ulangi dengan istilah lain",
+  "map.collect": "Koleksi istilah",
+  "map.collectSub": "Istilah yang benar diberi warna, yang hafal lebih gelap. Ketuk untuk peta istilah.",
+  "map.seeLinks": "Lihat hubungannya",
+  "map.compare": "Bandingkan dengan:",
+  "map.newCells": "Letak istilah hari ini di tabel",
 };

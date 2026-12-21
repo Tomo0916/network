@@ -1686,4 +1686,9 @@ export default {
   "map.fill.pick": "Tap a term below, then a “?” in the table.",
   "map.fill.done": "All back in place! Mistakes: {n}",
   "map.fill.again": "Again with other terms",
+  "map.collect": "Term collection",
+  "map.collectSub": "Terms you answered right get coloured; known ones get darker. Tap for the term map.",
+  "map.seeLinks": "See its links",
+  "map.compare": "Learn by comparing:",
+  "map.newCells": "Where today’s terms go in the table",
 };

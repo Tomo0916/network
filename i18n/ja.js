@@ -1685,4 +1685,9 @@ export default {
   "map.fill.pick": "下の用語を押してから、表の「？」を押します。",
   "map.fill.done": "全部戻せました！ まちがえた回数：{n}",
   "map.fill.again": "別の用語でもう一度",
+  "map.collect": "用語の図鑑",
+  "map.collectSub": "正解した用語の点に色が付き、覚えた用語は濃くなります。押すと用語マップへ。",
+  "map.seeLinks": "つながりを見る",
+  "map.compare": "比べて覚えよう：",
+  "map.newCells": "周期表に入った用語",
 };

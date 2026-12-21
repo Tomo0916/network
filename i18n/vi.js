@@ -1686,4 +1686,9 @@ export default {
   "map.fill.pick": "Bấm một thuật ngữ bên dưới, rồi bấm “?” trong bảng.",
   "map.fill.done": "Đã về đủ chỗ! Số lần sai: {n}",
   "map.fill.again": "Làm lại với thuật ngữ khác",
+  "map.collect": "Bộ sưu tập thuật ngữ",
+  "map.collectSub": "Thuật ngữ đã trả lời đúng được tô màu, đã nhớ thì đậm hơn. Bấm để mở bản đồ.",
+  "map.seeLinks": "Xem liên hệ",
+  "map.compare": "So sánh để nhớ:",
+  "map.newCells": "Thuật ngữ hôm nay nằm ở đâu trong bảng",
 };

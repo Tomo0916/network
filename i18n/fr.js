@@ -1686,4 +1686,9 @@ export default {
   "map.fill.pick": "Touchez un terme ci-dessous, puis un « ? » du tableau.",
   "map.fill.done": "Tout est en place ! Erreurs : {n}",
   "map.fill.again": "Encore avec d’autres termes",
+  "map.collect": "Collection de termes",
+  "map.collectSub": "Les termes réussis se colorent, ceux connus foncent. Touchez pour la carte.",
+  "map.seeLinks": "Voir ses liens",
+  "map.compare": "À comparer :",
+  "map.newCells": "Où vont les termes du jour",
 };

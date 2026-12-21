@@ -1795,3 +1795,25 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .mp-fill-done { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .mp-entry { margin-bottom: 6px; }
 @media (max-width: 480px) { .map .tc-tab { padding: 10px 8px; font-size: .9rem; } }
+/* the small term table (home, end of a swipe lesson) */
+.mm { display: flex; align-items: center; gap: 12px; }
+.mm-grid { flex: 1; min-width: 0; display: grid; grid-template-columns: 30px repeat(5, minmax(0, 1fr)); gap: 3px; }
+.mm-rh { font-size: .62rem; font-weight: 700; color: var(--ink-3); display: flex; align-items: center; }
+.mm-cell { background: var(--surface-2); border-radius: 4px; padding: 3px; display: flex; flex-wrap: wrap; gap: 2px; min-height: 14px; align-content: flex-start; }
+.mm-cell i { width: 7px; height: 7px; border-radius: 2px; background: var(--line-2); }
+.mm-cell i.c { background: color-mix(in srgb, var(--gc) 45%, var(--surface)); }
+.mm-cell i.k { background: var(--gc); }
+.mm-cell i.lit { background: var(--gc); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); animation: mm-pulse 1.4s ease-in-out infinite; }
+@keyframes mm-pulse { 50% { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px transparent; } }
+@media (prefers-reduced-motion: reduce) { .mm-cell i.lit { animation: none; } }
+.mm-count { text-align: center; flex: none; }
+.mm-count b { font-size: 1.6rem; display: block; line-height: 1; }
+.mm-count span { font-size: .8rem; color: var(--ink-3); }
+.lp-map { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; text-decoration: none; color: var(--ink); }
+.lp-map-t { display: flex; flex-direction: column; }
+.sw-map { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.sw-map > b { display: flex; align-items: center; gap: 6px; justify-content: center; }
+.sw-map > b svg { width: 16px; height: 16px; }
+.mm-places { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.mm-places li { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.fb-vs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
