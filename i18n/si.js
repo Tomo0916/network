@@ -1788,4 +1788,10 @@ export default {
   "ex.pane.bank": "ප්‍රශ්න ගබඩාව",
   "ex.pane.paper": "පත්‍රය",
   "ex.pane.set": "ස්වයංක්‍රීය හා සැකසුම්",
+  "words.searchPh": "පදය, ඉංග්‍රීසි හෝ අර්ථයෙන් සොයන්න (උදා. ARP)",
+  "words.found": "පද {n}",
+  "words.searchAll": "සියලු පද තුළ සොයයි",
+  "words.fLabel": "මතකද නැද්ද",
+  "words.fNew": "තවම නැත",
+  "words.fKnown": "මතකයි",
 };

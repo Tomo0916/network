@@ -129,6 +129,7 @@ function render() {
   if (v === 'quiz' || v === 'review' || v === 'task' || (v === 'lesson' && S.route.tab === 'quiz')) afterQuizRender();
   if (v === 'quick') afterQuickRender();
   if (v === 'swipe') afterSwipeRender();
+  if (v === 'words') { const tb = document.querySelector('.topbar'); if (tb) document.documentElement.style.setProperty('--wl-top', tb.offsetHeight + 'px'); }
   if (v === 'words') { const s = document.getElementById('search'); if (s && S.query) { s.focus(); s.setSelectionRange(S.query.length, S.query.length); } }
 }
 /* ---------- learning roadmap: 7 stages along the packet's journey, with commands to try ---------- */
@@ -218,10 +219,10 @@ function stageHTML(i) {
 function navItems() {
   const due = dueWords(S.progress).length;
   const clsDot = S.cls && S.klass && ((S.klass.task && !taskDone()) || battleOf() || (quickOn() && !quickDone(S.klass.quick.id)));
-  const items = [['', I.book, 'learn'], ['practice', I.repeat, 'drill', due ? `<b class="badge">${due}</b>` : ''],
+  const items = [['', I.book, 'learn'], ['practice', I.repeat, 'drill', due ? `<b class="badge">${due}</b>` : ''], ['words', I.search, 'words'],
     ['class', I.users, 'class', clsDot ? '<b class="badge dot"></b>' : ''], ['me', I.eye, 'me']];
   const rv = S.route.view;
-  const tab = ['home', 'text', 'lesson', 'swipe', 'demos', 'roadmap'].includes(rv) ? '' : ['practice', 'cards', 'quiz', 'sort', 'review', 'words', 'map'].includes(rv) ? 'practice'
+  const tab = ['home', 'text', 'lesson', 'swipe', 'demos', 'roadmap'].includes(rv) ? '' : ['practice', 'cards', 'quiz', 'sort', 'review', 'map'].includes(rv) ? 'practice' : rv === 'words' ? 'words'
     : ['class', 'task', 'quick', 'battle'].includes(rv) ? 'class' : 'me';
   return items.map(([r, icon, k, extra = '']) => ({ r, icon, extra, only: '', on: tab === r, full: 'nav.' + k, short: 'nav.s.' + k }));
 }
@@ -638,19 +639,30 @@ function wordCard(w) {
     ${w.demo ? `<a class="linkbtn" href="#/demos/${w.demo}">${I.play} ${H('words.seeDemo')}</a>` : ''}
   </article>`;
 }
+/* search: full/half width, upper/lower case, katakana/hiragana and spaces do not matter;
+   it looks at the term, its reading, English and full names, the name in your language,
+   and the explanation and hint (your language and Japanese) */
+const norm = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[\s・･\-‐－_/／.。、,]/g, '');
+const plainT = k => T(k).replace(/\{([^|}]*)\|[^}]*\}/g, '$1').replace(/<[^>]+>/g, '');
+const hayOf = w => norm([w.term, w.yomi, w.en, w.full, T('nm.' + w.id) === 'nm.' + w.id ? '' : T('nm.' + w.id),
+  plainT(`w.${w.id}.desc`), plainT(`w.${w.id}.tip`), th(`w.${w.id}.desc`, 'ja'), th(`w.${w.id}.tip`, 'ja')].join(' '));
 function matches(w, q) {
-  if (!q) return true;
-  const hay = [w.term, w.yomi, w.en, T(`w.${w.id}.desc`), T(`w.${w.id}.tip`)].join(' ').toLowerCase();
-  return hay.includes(q.toLowerCase());
+  const n = norm(q);
+  return !n || hayOf(w).includes(n);
+}
+/* order while searching: the name is the word → starts with it → contains it → only the explanation */
+function hitRank(w, q) {
+  const n = norm(q), names = [w.term, w.yomi, w.en, w.full, T('nm.' + w.id)].filter(Boolean).map(x => norm(String(x).replace(/[（(].*$/, '')));
+  return names.some(x => x === n) ? 0 : names.some(x => x.startsWith(n)) ? 1 : names.some(x => x.includes(n)) ? 2 : 3;
 }
 /** the words shown, split into sections in the chosen order: lesson (by chapter) · group · kana */
-function wordSections(ws) {
+function wordSections(ws, rng) {
   const order = S.settings.wordOrder || 'lesson';
   if (order === 'kana') {
     const key = w => (w.yomi || w.term).replace(/[（(].*$/, '');
     return [{ title: '', words: [...ws].sort((a, b) => key(a).localeCompare(key(b), 'ja')) }];
   }
-  if (order === 'group') return groupsIn(curRange()).map(g => ({ g, title: `${H('g.' + g.id)} <span class="layer">${H('layer.' + g.layer)}</span>`, words: ws.filter(w => w.group === g.id) }));
+  if (order === 'group') return groupsIn(rng).map(g => ({ g, title: `${H('g.' + g.id)} <span class="layer">${H('layer.' + g.layer)}</span>`, words: ws.filter(w => w.group === g.id) }));
   return CHAPTERS.map(c => ({ ch: c.n, title: `<span class="ch-no">${c.n}</span>${H('ch.' + c.n)}`,
     words: ws.filter(w => w.lesson >= c.from && w.lesson <= c.to).sort((a, b) => a.lesson - b.lesson) }));
 }
@@ -664,10 +676,24 @@ function wordRow(w, i) {
     <td class="wt-known"><button class="wt-chk ${k ? 'on' : ''}" data-act="toggleKnown" data-id="${w.id}" aria-pressed="${k}" title="${esc(T('cards.known'))}">${I.check}</button></td>
   </tr>`;
 }
+/* searching looks in every term, whatever the range (but not outside a lesson's own list) */
+const listRange = () => S.query.trim() && !S.route.scope ? 'all' : curRange();
 function wordListHTML() {
-  const ws = words().filter(w => matches(w, S.query));
-  if (!ws.length) return `<p class="muted empty-line">${H('words.none')}</p>`;
-  const secs = wordSections(ws).filter(x => x.words.length);
+  const f = S.settings.wordKnown || 'all', q = S.query.trim();
+  const ws = wordsIn(listRange()).filter(w => matches(w, q) && (f === 'all' || !!S.progress.known[w.id] === (f === 'known')));
+  const head = `<p class="wl-found" aria-live="polite">${H('words.found', { n: ws.length })}${q && !S.route.scope && curRange() !== 'all' ? ` <span class="muted">· ${H('words.searchAll')}</span>` : ''}</p>`;
+  if (!ws.length) return head + `<p class="muted empty-line">${H('words.none')}</p>`;
+  if (q) {   /* while searching: one list, name matches first */
+    const rk = new Map(ws.map(w => [w.id, hitRank(w, q)]));
+    const one = [{ title: '', words: ws.map((w, k) => [w, k]).sort((a, b) => rk.get(a[0].id) - rk.get(b[0].id) || a[1] - b[1]).map(x => x[0]) }];
+    return head + (S.settings.wordView === 'cards' ? `<div class="wgrid">${one[0].words.map(wordCard).join('')}</div>` : tableHTML(one));
+  }
+  const secs = wordSections(ws, listRange()).filter(x => x.words.length);
+  if (S.settings.wordView === 'cards') return head + secs.map(x => `<section class="grp" style="--gc:${x.g ? `var(--g-${x.g.id})` : 'var(--accent)'}">${x.title ? `<h2>${x.title}</h2>` : ''}
+      <div class="wgrid">${x.words.map(wordCard).join('')}</div></section>`).join('');
+  return head + tableHTML(secs);
+}
+function tableHTML(secs) {
   if (S.settings.wordView === 'cards') return secs.map(x => `<section class="grp" style="--gc:${x.g ? `var(--g-${x.g.id})` : 'var(--accent)'}">${x.title ? `<h2>${x.title}</h2>` : ''}
       <div class="wgrid">${x.words.map(wordCard).join('')}</div></section>`).join('');
   let n = 0;
@@ -680,8 +706,9 @@ function wordListHTML() {
 function wordsHTML() {
   const seg = (k, v, key, def) => `<label class="seg-i"><input type="radio" name="${k}" data-wset="${k}" value="${v}" ${(S.settings[k] || def) === v ? 'checked' : ''}><span>${H(key)}</span></label>`;
   return `<main class="wrap">${pageHead('nav.words')}
+    <div class="wl-sbar"><label class="search wl-search">${I.search}<input id="search" type="search" value="${esc(S.query)}" placeholder="${esc(T('words.searchPh'))}" aria-label="${esc(T('words.search'))}" enterkeyhint="search" autocomplete="off"></label></div>
     <div class="wl-ctl">
-      <label class="search">${I.search}<input id="search" type="search" value="${esc(S.query)}" placeholder="${esc(T('words.search'))}" aria-label="${esc(T('words.search'))}"></label>
+      <div class="seg small-seg" role="group" aria-label="${esc(T('words.fLabel'))}">${seg('wordKnown', 'all', 'cards.all', 'all')}${seg('wordKnown', 'new', 'words.fNew', 'all')}${seg('wordKnown', 'known', 'words.fKnown', 'all')}</div>
       <div class="seg small-seg" role="group" aria-label="${esc(T('words.view'))}">${seg('wordView', 'table', 'words.viewTable', 'table')}${seg('wordView', 'cards', 'words.viewCards', 'table')}</div>
       ${S.route.scope ? '' : `<div class="seg small-seg" role="group" aria-label="${esc(T('words.order'))}">${seg('wordOrder', 'lesson', 'words.byLesson', 'lesson')}${seg('wordOrder', 'group', 'words.byGroup', 'lesson')}${seg('wordOrder', 'kana', 'words.byKana', 'lesson')}</div>`}
       <button class="btn btn-ghost btn-sm" data-act="printWords">${I.print}${H('words.print')}</button>

@@ -1788,4 +1788,10 @@ export default {
   "ex.pane.bank": "প্রশ্ন ভাণ্ডার",
   "ex.pane.paper": "পাতা",
   "ex.pane.set": "স্বয়ংক্রিয় ও সেটিং",
+  "words.searchPh": "শব্দ, ইংরেজি বা অর্থ দিয়ে খুঁজুন (যেমন ARP)",
+  "words.found": "{n}টি শব্দ",
+  "words.searchAll": "সব শব্দে খোঁজা হচ্ছে",
+  "words.fLabel": "মনে আছে কি না",
+  "words.fNew": "এখনও না",
+  "words.fKnown": "মনে আছে",
 };

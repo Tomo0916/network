@@ -1787,4 +1787,10 @@ export default {
   "ex.pane.bank": "もんだい",
   "ex.pane.paper": "かみ",
   "ex.pane.set": "おまかせ・せってい",
+  "words.searchPh": "ことば・えいご・いみで さがす（れい：IP、あてさき）",
+  "words.found": "{n} ご",
+  "words.searchAll": "ぜんぶの なかから さがしています",
+  "words.fLabel": "おぼえたか どうか",
+  "words.fNew": "まだ",
+  "words.fKnown": "おぼえた",
 };

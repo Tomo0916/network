@@ -1788,4 +1788,10 @@ export default {
   "ex.pane.bank": "Question bank",
   "ex.pane.paper": "Sheet",
   "ex.pane.set": "Auto & settings",
+  "words.searchPh": "Search by term, English or meaning (e.g. ARP, address)",
+  "words.found": "{n} terms",
+  "words.searchAll": "searching all terms",
+  "words.fLabel": "Known or not",
+  "words.fNew": "Not yet",
+  "words.fKnown": "Known",
 };

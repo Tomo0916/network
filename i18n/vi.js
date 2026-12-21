@@ -1788,4 +1788,10 @@ export default {
   "ex.pane.bank": "Kho câu hỏi",
   "ex.pane.paper": "Tờ đề",
   "ex.pane.set": "Tự động & cài đặt",
+  "words.searchPh": "Tìm theo thuật ngữ, tiếng Anh hoặc nghĩa (vd. ARP, địa chỉ)",
+  "words.found": "{n} thuật ngữ",
+  "words.searchAll": "tìm trong tất cả thuật ngữ",
+  "words.fLabel": "Đã nhớ hay chưa",
+  "words.fNew": "Chưa nhớ",
+  "words.fKnown": "Đã nhớ",
 };

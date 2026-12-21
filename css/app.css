@@ -1922,3 +1922,12 @@ body.sw-on #app { height: 100dvh; min-height: 0; }
 .fx-fr.lit small { color: #fff; opacity: .9; }
 
 .ex-side-c .ex-saved { border-bottom: 0; padding-bottom: 0; }
+/* word list: the search box stays at the top */
+.wl-sbar { position: sticky; top: var(--wl-top, 0px); z-index: 6; background: var(--bg); padding: 8px 0; margin: -8px 0 6px; }
+.wl-sbar .search { margin: 0; }
+@media (max-width: 760px) {
+  .wl-ctl { flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin-bottom: 10px; padding-bottom: 4px; scrollbar-width: none; }
+  .wl-ctl::-webkit-scrollbar { display: none; }
+  .wl-ctl .seg { flex: none; } .wl-ctl .seg-i span { white-space: nowrap; }
+}
+.wl-found { margin: 4px 0 8px; font-weight: 700; font-size: .88rem; }

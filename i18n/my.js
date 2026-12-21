@@ -1788,4 +1788,10 @@ export default {
   "ex.pane.bank": "မေးခွန်း စုစည်းမှု",
   "ex.pane.paper": "စာရွက်",
   "ex.pane.set": "အလိုအလျောက်နှင့် ဆက်တင်",
+  "words.searchPh": "ဝေါဟာရ၊ အင်္ဂလိပ် သို့မဟုတ် အဓိပ္ပာယ်ဖြင့် ရှာ (ဥပမာ ARP)",
+  "words.found": "ဝေါဟာရ {n} ခု",
+  "words.searchAll": "ဝေါဟာရ အားလုံးတွင် ရှာနေသည်",
+  "words.fLabel": "မှတ်မိ/မမှတ်မိ",
+  "words.fNew": "မမှတ်မိသေး",
+  "words.fKnown": "မှတ်မိပြီး",
 };

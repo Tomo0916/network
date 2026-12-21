@@ -1788,4 +1788,10 @@ export default {
   "ex.pane.bank": "Banque",
   "ex.pane.paper": "Feuille",
   "ex.pane.set": "Auto et réglages",
+  "words.searchPh": "Chercher par terme, anglais ou sens (ex. ARP, adresse)",
+  "words.found": "{n} termes",
+  "words.searchAll": "recherche dans tous les termes",
+  "words.fLabel": "Su ou pas",
+  "words.fNew": "Pas encore",
+  "words.fKnown": "Su",
 };

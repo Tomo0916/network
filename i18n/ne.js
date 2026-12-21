@@ -1788,4 +1788,10 @@ export default {
   "ex.pane.bank": "प्रश्न भण्डार",
   "ex.pane.paper": "पाना",
   "ex.pane.set": "स्वचालित र सेटिङ",
+  "words.searchPh": "शब्द, अंग्रेजी वा अर्थबाट खोज्नुहोस् (जस्तै ARP)",
+  "words.found": "{n} शब्द",
+  "words.searchAll": "सबै शब्दमा खोज्दै",
+  "words.fLabel": "याद भयो कि भएन",
+  "words.fNew": "अझै छैन",
+  "words.fKnown": "याद भयो",
 };

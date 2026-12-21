@@ -1788,4 +1788,10 @@ export default {
   "ex.pane.bank": "题库",
   "ex.pane.paper": "试卷",
   "ex.pane.set": "自动·设置",
+  "words.searchPh": "按术语、英文或含义搜索（如 ARP、地址）",
+  "words.found": "{n} 个术语",
+  "words.searchAll": "在全部术语中搜索",
+  "words.fLabel": "是否记住",
+  "words.fNew": "未记住",
+  "words.fKnown": "已记住",
 };

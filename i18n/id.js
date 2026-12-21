@@ -1788,4 +1788,10 @@ export default {
   "ex.pane.bank": "Bank soal",
   "ex.pane.paper": "Lembar",
   "ex.pane.set": "Otomatis & pengaturan",
+  "words.searchPh": "Cari dengan istilah, bahasa Inggris, atau arti (mis. ARP, alamat)",
+  "words.found": "{n} istilah",
+  "words.searchAll": "mencari di semua istilah",
+  "words.fLabel": "Sudah hafal atau belum",
+  "words.fNew": "Belum",
+  "words.fKnown": "Hafal",
 };

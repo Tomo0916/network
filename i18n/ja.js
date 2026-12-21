@@ -1787,4 +1787,10 @@ export default {
   "ex.pane.bank": "問題ストック",
   "ex.pane.paper": "紙",
   "ex.pane.set": "おまかせ・設定",
+  "words.searchPh": "用語・英語・意味でさがす（例：ARP、ルーター、宛先）",
+  "words.found": "{n} 語",
+  "words.searchAll": "検索は全部の範囲から",
+  "words.fLabel": "覚えたかどうか",
+  "words.fNew": "まだ",
+  "words.fKnown": "覚えた",
 };
