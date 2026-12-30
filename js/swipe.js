@@ -82,6 +82,7 @@ function endCard(n, deck) {
   const nx = X.navNext(n), hasNext = nx && X.hasPage(nx);
   return `<div class="sw-end"><div class="sw-end-mark">${X.I.check}</div><h2>${X.H('sw.done')}</h2><p class="muted">${X.H('sw.doneSub', { n })}</p>
     <ul class="sw-stats">${checks.length ? `<li>${X.I.quiz}${X.H('sw.checkScore', { n: right, m: checks.length })}</li>` : ''}${terms.length ? `<li>${X.I.list}${X.H('sw.wordsGot', { n: got, m: terms.length })}</li>` : ''}</ul>
+    ${terms.length ? `<div class="sw-map"><b>${X.I.list}${X.H('map.newCells')}</b>${X.miniMapHTML({ lit: terms.map(c => c.id), showCount: false })}${X.placesHTML(terms.map(c => c.id))}</div>` : ''}
     <div class="sw-flags"><b>${X.I.flag}${X.H('sw.flagged')}</b>${flags.length ? `<div class="sw-flag-list">${flags.map(no => `<button class="chip" data-act="swGo" data-no="${no}">${label(deck[no])}</button>`).join('')}</div>` : `<p class="muted small">${X.H('sw.noFlag')}</p>`}</div>
     <div class="sw-end-btns">${hasNext ? `<a class="btn btn-primary" href="#/swipe/${nx}">${X.H('sw.nextLesson')}${X.I.next}</a>` : ''}
       <a class="btn btn-ghost" href="#/lesson/${n}/quiz">${X.I.quiz}${X.H('lsn.quizGo')}</a>
@@ -244,7 +245,7 @@ export function installSwipe(ctx) {
       redraw(no); setTimeout(() => goTo(no + 1), 250);
     },
     swCheck(el) {
-      const m = X.checkMap(); m[el.dataset.id] = el.dataset.o; X.Store.set('netw.checks', m); X.pushSoon();
+      const m = X.checkMap(); m[el.dataset.id] = el.dataset.o; X.Store.set('netw.checks', m); X.pushSoon(); X.logCheck(el.dataset.id, el.dataset.o);
       redraw(+el.closest('.sw-card').dataset.no);
     },
     swGo(el) { goTo(+el.dataset.no); },

@@ -21,12 +21,13 @@ import { LESSON_PAGES, hasPage, termRefs, PAGE_LIST, HELP_PAGES, HELP_FOR } from
 import { DRILL_SETS, makeDrill, isRight, PLACES } from './drill.js';
 import { FIGURES, termLabels } from './figures.js';
 import { STAGES, CMDS, FLOW, LINKS, JOURNEY } from './roadmap.js';
-import { RANGES, RANGE_SETS, isRange, wordsIn, groupsIn, makeQuiz, makeSort, poolSize, taskQuiz, taskKey, qidOf } from './quiz.js';
+import { RANGES, RANGE_SETS, isRange, wordsIn, groupsIn, makeQuiz, makeSort, poolSize, taskQuiz, taskKey, qidOf, quickQuiz, ckKey, quizLessons } from './quiz.js';
 import { FACT_BY_ID } from './facts.js';
 import { Store, loadSettings, saveSettings, loadProgress, saveProgress, recordAnswer, dueWords } from './store.js';
 import * as BE from './backend.js';
 import { I, applySettings, langSelect, langOptions, modal, closeModal, seededRandom, toast, shuffle } from './ui.js';
 import { termHTML, enName, rangeLabel as rangeLabelOf, rangeOptions, speakBtn as speakBtnOf, speak, canSpeak, choiceHTML } from './common.js';
+import { installMap, mapHTML, miniMapHTML, placesHTML, vsLinksOf, factsHTML } from './map.js';
 import { installSwipe, swipeHTML, afterSwipeRender, swipeKey, swipeDeck } from './swipe.js';
 import { installBattle, battleHTML, battleBanner, battleChanged, battleBoard, battleKey, battleOf } from './battle-st.js';
 
@@ -84,7 +85,7 @@ function rangeSelect() {
 /* ---------- routing ---------- */
 function parseRoute() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
-  if (['words', 'cards', 'quiz', 'sort', 'review', 'class', 'task', 'quick', 'practice', 'battle', 'me'].includes(h[0])) return { view: h[0] };
+  if (['words', 'cards', 'quiz', 'sort', 'review', 'class', 'task', 'quick', 'practice', 'battle', 'me', 'map'].includes(h[0])) return { view: h[0] };
   if (h[0] === 'demos') return { view: 'demos', id: DEMOS.includes(h[1]) ? h[1] : DEMOS[0] };
   if (h[0] === 'text') return { view: 'text' };
   if (h[0] === 'help') return { view: 'help', id: HELP_PAGES[h[1]] ? h[1] : 'bin' };
@@ -112,8 +113,8 @@ window.addEventListener('hashchange', () => {
 function render() {
   applySettings(S.settings, htmlLang(L()));
   const v = S.route.view;
-  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, battle: battleHTML, text: textHTML, lesson: lessonView, swipe: swipeHTML, me: meHTML, practice: practiceHTML, roadmap: roadmapView, help: helpView, drill: drillHTML }[v]();
-  document.title = (v === 'home' ? '' : (v === 'lesson' || v === 'swipe' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'battle' ? 'bt.title' : v === 'roadmap' ? 'rd.title' : v === 'practice' ? 'nav.drill' : v === 'help' ? 'help.title' : v === 'drill' ? 'dr.title' : 'nav.' + v)) + ' · ') + T('app.name');
+  const body = { home: homeHTML, words: wordsHTML, cards: cardsHTML, quiz: quizHTML, review: quizHTML, task: quizHTML, sort: sortHTML, demos: demosHTML, class: classHTML, quick: quickHTML, battle: battleHTML, text: textHTML, lesson: lessonView, swipe: swipeHTML, me: meHTML, map: mapHTML, practice: practiceHTML, roadmap: roadmapView, help: helpView, drill: drillHTML }[v]();
+  document.title = (v === 'home' ? '' : (v === 'lesson' || v === 'swipe' ? T('lesson.' + S.route.n) : T(v === 'task' ? 'cls.task' : v === 'class' ? 'cls.title' : v === 'quick' ? 'cls.quick' : v === 'battle' ? 'bt.title' : v === 'roadmap' ? 'rd.title' : v === 'practice' ? 'nav.drill' : v === 'map' ? 'map.title' : v === 'help' ? 'help.title' : v === 'drill' ? 'dr.title' : 'nav.' + v)) + ' · ') + T('app.name');
   /* an animation keeps running (and keeps its state, e.g. a switch's MAC table) when the page is drawn again
      for the same page and language, e.g. after a class update */
   const keep = new Map();
@@ -132,6 +133,7 @@ function render() {
   if (v === 'quiz' || v === 'review' || v === 'task' || (v === 'lesson' && S.route.tab === 'quiz')) afterQuizRender();
   if (v === 'quick') afterQuickRender();
   if (v === 'swipe') afterSwipeRender();
+  if (v === 'words') { const tb = document.querySelector('.topbar'); if (tb) document.documentElement.style.setProperty('--wl-top', tb.offsetHeight + 'px'); }
   if (v === 'drill') afterDrillRender();
   if (v === 'words') { const s = document.getElementById('search'); if (s && S.query) { s.focus(); s.setSelectionRange(S.query.length, S.query.length); } }
 }
@@ -222,10 +224,10 @@ function stageHTML(i) {
 function navItems() {
   const due = dueWords(S.progress).length;
   const clsDot = S.cls && S.klass && ((S.klass.task && !taskDone()) || battleOf() || (quickOn() && !quickDone(S.klass.quick.id)));
-  const items = [['', I.book, 'learn'], ['practice', I.repeat, 'drill', due ? `<b class="badge">${due}</b>` : ''],
+  const items = [['', I.book, 'learn'], ['practice', I.repeat, 'drill', due ? `<b class="badge">${due}</b>` : ''], ['words', I.search, 'words'],
     ['class', I.users, 'class', clsDot ? '<b class="badge dot"></b>' : ''], ['me', I.eye, 'me']];
   const rv = S.route.view;
-  const tab = ['home', 'text', 'lesson', 'swipe', 'demos', 'roadmap'].includes(rv) ? '' : ['practice', 'cards', 'quiz', 'sort', 'review', 'words'].includes(rv) ? 'practice'
+  const tab = ['home', 'text', 'lesson', 'swipe', 'demos', 'roadmap'].includes(rv) ? '' : ['practice', 'cards', 'quiz', 'sort', 'review', 'map'].includes(rv) ? 'practice' : rv === 'words' ? 'words'
     : ['class', 'task', 'quick', 'battle'].includes(rv) ? 'class' : 'me';
   return items.map(([r, icon, k, extra = '']) => ({ r, icon, extra, only: '', on: tab === r, full: 'nav.' + k, short: 'nav.s.' + k }));
 }
@@ -290,9 +292,10 @@ function homeHTML() {
         <div class="lp-cont-btns"><a class="btn btn-primary" href="#/swipe/${cont}">${I.cards}${H(pos ? 'learn.swipeGo' : 'learn.swipeStart')}${I.next}</a><a class="btn btn-ghost" href="#/lesson/${cont}">${I.book}${H('sw.readPage')}</a></div></div>
       <a class="lp-rev card ${due ? '' : 'none'}" href="#/review"><span class="mode-icon">${I.repeat}</span><span><b>${H(due ? 'learn.reviewN' : 'learn.reviewNone', { n: due })}</b><span class="muted small">${due ? H('learn.reviewMin', { m: Math.max(1, Math.ceil(due / 5)) }) : bi('review.sub')}</span></span>${I.next}</a>
       ${classCardHTML()}
+      <a class="card lp-map" href="#/map"><div class="lp-map-t"><b>${H('map.collect')}</b><span class="muted small">${bi('map.collectSub')}</span></div>${miniMapHTML()}</a>
     </section>
     ${path}
-    <nav class="lp-more"><a href="#/text">${I.list}${H('learn.toc')}</a><a href="#/demos/${DEMOS[0]}">${I.play}${H('nav.demos')}</a><a href="#/roadmap">${I.flag}${H('nav.roadmap')}</a></nav>
+    <nav class="lp-more"><a href="#/text">${I.list}${H('learn.toc')}</a><a href="#/map">${I.list}${H('map.title')}</a><a href="#/demos/${DEMOS[0]}">${I.play}${H('nav.demos')}</a><a href="#/roadmap">${I.flag}${H('nav.roadmap')}</a></nav>
   </main>`;
 }
 /* 「グループ別の進み具合」: open on wide screens, folded on phones, until the student opens or closes it */
@@ -494,13 +497,14 @@ function quickHTML() {
   const q = S.klass && S.klass.quick;
   if (q && quickOn() && (!S.qt || S.qt.id !== q.id)) {
     const run = Store.get('netw.qrun', null), past = Store.get('netw.quicks', {})[q.id];
-    const def = { range: q.range, mode: q.mode, n: q.n, at: q.at };
+    const def = { range: q.range, mode: q.mode, n: q.n, at: q.at, ...(q.items ? { items: q.items, title: q.title || '' } : {}) };
     S.qt = { id: q.id, def, list: quickList(q.id, def), ans: past && past.ans ? past.ans : run && run.id === q.id ? run.ans : [] };
   }
   const st = quickState(), qt = S.qt;
+  if (qt && !quizTextsReady(qt.list)) return `<main class="wrap narrow"><div class="loading"><div class="spinner"></div></div></main>`;
   if (st === 'none') return `<main class="wrap narrow"><section class="card empty"><div class="empty-icon">${I.flag}</div><h1>${H('cls.quick')}</h1><p class="muted">${H('cls.noQuick')}</p><div class="row-btns"><a class="btn btn-ghost" href="#/">${H('nav.home')}</a></div></section>${pastQuicksHTML()}</main>`;
   if (st === 'wait') return `<main class="wrap narrow"><section class="card empty quick-wait"><h1>${H('cls.quick')}</h1>
-    <p class="muted">${H('cls.taskInfo', { range: rangeLabel(q.range), mode: T('quiz.m.' + q.mode), n: q.n })}${q.end ? ' · ' + H('cls.quickLimit', { t: mmss(Date.parse(q.end) - Date.parse(q.at)) }) : ''}</p>
+    <p class="muted">${q.items ? `<b>${esc(q.title || T('ex.defTitle'))}</b> · ${H('cls.examInfo', { n: q.n })}` : H('cls.taskInfo', { range: rangeLabel(q.range), mode: T('quiz.m.' + q.mode), n: q.n })}${q.end ? ' · ' + H('cls.quickLimit', { t: mmss(Date.parse(q.end) - Date.parse(q.at)) }) : ''}</p>
     <div class="countdown" id="qt-count">${Math.max(0, Math.ceil((Date.parse(q.at) - now()) / 1000))}</div><p>${H('cls.quickSoon')}</p></section></main>`;
   if (st === 'done') {
     finishQuick();
@@ -512,17 +516,26 @@ function quickHTML() {
       <div class="row-btns"><a class="btn btn-ghost" href="#/">${H('nav.home')}</a></div></section>${pastQuicksHTML(qt.id)}</main>`;
   }
   const x = qt.list[qt.ans.length], w = WORD_BY_ID[x.id];
-  return `<main class="wrap narrow">
+  return `<main class="wrap narrow">${q.items && q.title ? `<p class="muted small qt-title">${esc(q.title)}</p>` : ''}
     <div class="qhead"><h1 class="page-title">${H('cls.quick')}</h1><div class="qhead-r">${q.end ? `<span class="qt-timer" id="qt-timer">${I.repeat}${mmss(Date.parse(q.end) - now())}</span>` : ''}<span class="count">${qt.ans.length + 1} / ${qt.list.length}</span></div></div>
     <div class="bar"><i style="width:${qt.ans.length / qt.list.length * 100}%"></i></div>
-    <p class="prompt">${H('quiz.' + x.type)} ${x.type === 's2t' || x.type === 'fact' ? '' : groupTag(GROUP_BY_ID[w.group])}</p>
+    <p class="prompt">${H('quiz.' + x.type)} ${x.type === 's2t' || x.type === 'fact' || !w ? '' : groupTag(GROUP_BY_ID[w.group])}</p>
     ${qBox(x)}
     <div class="opts">${x.opts.map((v, i) => `<button class="opt" data-act="qtAnswer" data-id="${v}"><span class="k">${i + 1}</span>${qOpt(x, v, false)}</button>`).join('')}</div>
   </main>`;
 }
 /* the questions of a quick test: the same for everyone, and the same again later (seeded by its id) */
-const quickList = (id, def) => taskQuiz({ range: def.range, mode: def.mode, n: def.n, seed: id, at: def.at }, seededRandom);
-const optText = (x, v) => x.type === 'fact' ? choiceHTML(FACT_BY_ID[x.fact].opts[+v], T) : x.type === 't2d' ? bi(`w.${v}.desc`) : termHTML(WORD_BY_ID[v]) + enName(WORD_BY_ID[v]);
+const quickList = (id, def) => quickQuiz({ ...def, id }, seededRandom);
+/* a test sent from the written test builder may ask the textbook's questions: their texts are loaded first */
+const unlinkT = s => String(s).replace(/\[\[[a-z0-9-]+:([^\]]*)\]\]/g, '$1');
+function quizTextsReady(list) {
+  const ls = quizLessons(list || []); if (!ls.length) return true;
+  const langs = [...new Set([L(), 'en', S.settings.second].filter(Boolean))];
+  if (langs.every(l => ls.every(n => textReady(l, String(n))))) return true;
+  Promise.all(langs.flatMap(l => ls.map(n => loadText(l, String(n))))).then(() => render());
+  return false;
+}
+const optText = (x, v) => x.type === 'ck' ? unlinkT(bi(ckKey(x.ck) + v)) : x.type === 'fact' ? choiceHTML(FACT_BY_ID[x.fact].opts[+v], T) : x.type === 't2d' ? bi(`w.${v}.desc`) : termHTML(WORD_BY_ID[v]) + enName(WORD_BY_ID[v]);
 /* every question with ○ × –, the right answer and (when wrong) what the student chose */
 function qtReviewList(list, ans) {
   return `<ol class="qt-review">${list.map((x, i) => {
@@ -546,7 +559,7 @@ function pastQuicksHTML(skip) {
   if (!rows.length) return '';
   return `<section class="card panel qt-past"><h2>${H('cls.qtPast')}</h2><ul>${rows.map(([id, r]) => {
     const wrong = r.n - r.score;
-    return `<li><div><b>${r.score} / ${r.n}</b><span class="muted small">${esc(new Date(r.at).toLocaleDateString())} · ${esc(rangeLabel(r.def.range))}</span></div>
+    return `<li><div><b>${r.score} / ${r.n}</b><span class="muted small">${esc(new Date(r.at).toLocaleDateString())} · ${esc(r.def.items ? r.def.title || T('ex.defTitle') : rangeLabel(r.def.range))}</span></div>
       <div class="row-btns left">${wrong ? `<button class="btn btn-ghost btn-sm" data-act="qtPractice" data-id="${esc(id)}" data-which="wrong">${I.repeat}${H('cls.qtReview', { n: wrong })}</button>` : ''}
       <button class="btn btn-ghost btn-sm" data-act="qtPractice" data-id="${esc(id)}" data-which="all">${I.reset}${H('cls.qtRetry')}</button></div></li>`; }).join('')}</ul></section>`;
 }
@@ -554,7 +567,8 @@ function startQuickPractice(id, which) {
   const r = Store.get('netw.quicks', {})[id];
   const list = S.qt && S.qt.id === id ? S.qt.list : r && r.def ? quickList(id, r.def) : [];
   const ans = S.qt && S.qt.id === id ? S.qt.ans : r ? r.ans || [] : [];
-  const pick = which === 'wrong' ? list.filter((x, i) => !(ans[i] && ans[i].ok)) : list;
+  /* practice uses the quiz screen, which asks about terms: the textbook's questions are left out of it */
+  const pick = (which === 'wrong' ? list.filter((x, i) => !(ans[i] && ans[i].ok)) : list).filter(x => x.type !== 'ck');
   if (!pick.length) return;
   clearAuto();
   S.quiz = { practice: { id, which }, review: false, mode: 'mix', list: pick.map(x => ({ ...x, opts: shuffle([...x.opts]) })), i: 0, score: 0, ans: null, missed: [], state: 'q', spoken: -1 };
@@ -573,7 +587,7 @@ function qtAnswer(v) {
   if (!qt || quickState() !== 'q') return;
   const i = qt.ans.length, x = qt.list[i], ok = v === x.answer;
   qt.ans.push({ v, ok });
-  recordAnswer(S.progress, x.id, ok, false); save();
+  if (WORD_BY_ID[x.id]) { recordAnswer(S.progress, x.id, ok, false); save(); }
   BE.logAttempt({ class_id: S.cls.id, word: x.id, qid: qidOf(x), kind: 'quick', seed: qt.id, pos: i, choice: String(v).slice(0, 40), ok });
   Store.set('netw.qrun', { id: qt.id, ans: qt.ans });
   render(); window.scrollTo(0, 0);
@@ -630,19 +644,30 @@ function wordCard(w) {
     ${w.demo ? `<a class="linkbtn" href="#/demos/${w.demo}">${I.play} ${H('words.seeDemo')}</a>` : ''}
   </article>`;
 }
+/* search: full/half width, upper/lower case, katakana/hiragana and spaces do not matter;
+   it looks at the term, its reading, English and full names, the name in your language,
+   and the explanation and hint (your language and Japanese) */
+const norm = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[\s・･\-‐－_/／.。、,]/g, '');
+const plainT = k => T(k).replace(/\{([^|}]*)\|[^}]*\}/g, '$1').replace(/<[^>]+>/g, '');
+const hayOf = w => norm([w.term, w.yomi, w.en, w.full, T('nm.' + w.id) === 'nm.' + w.id ? '' : T('nm.' + w.id),
+  plainT(`w.${w.id}.desc`), plainT(`w.${w.id}.tip`), th(`w.${w.id}.desc`, 'ja'), th(`w.${w.id}.tip`, 'ja')].join(' '));
 function matches(w, q) {
-  if (!q) return true;
-  const hay = [w.term, w.yomi, w.en, T(`w.${w.id}.desc`), T(`w.${w.id}.tip`)].join(' ').toLowerCase();
-  return hay.includes(q.toLowerCase());
+  const n = norm(q);
+  return !n || hayOf(w).includes(n);
+}
+/* order while searching: the name is the word → starts with it → contains it → only the explanation */
+function hitRank(w, q) {
+  const n = norm(q), names = [w.term, w.yomi, w.en, w.full, T('nm.' + w.id)].filter(Boolean).map(x => norm(String(x).replace(/[（(].*$/, '')));
+  return names.some(x => x === n) ? 0 : names.some(x => x.startsWith(n)) ? 1 : names.some(x => x.includes(n)) ? 2 : 3;
 }
 /** the words shown, split into sections in the chosen order: lesson (by chapter) · group · kana */
-function wordSections(ws) {
+function wordSections(ws, rng) {
   const order = S.settings.wordOrder || 'lesson';
   if (order === 'kana') {
     const key = w => (w.yomi || w.term).replace(/[（(].*$/, '');
     return [{ title: '', words: [...ws].sort((a, b) => key(a).localeCompare(key(b), 'ja')) }];
   }
-  if (order === 'group') return groupsIn(curRange()).map(g => ({ g, title: `${H('g.' + g.id)} <span class="layer">${H('layer.' + g.layer)}</span>`, words: ws.filter(w => w.group === g.id) }));
+  if (order === 'group') return groupsIn(rng).map(g => ({ g, title: `${H('g.' + g.id)} <span class="layer">${H('layer.' + g.layer)}</span>`, words: ws.filter(w => w.group === g.id) }));
   return CHAPTERS.map(c => ({ ch: c.n, title: `<span class="ch-no">${c.n}</span>${H('ch.' + c.n)}`,
     words: ws.filter(w => w.lesson >= c.from && w.lesson <= c.to).sort((a, b) => a.lesson - b.lesson) }));
 }
@@ -656,10 +681,24 @@ function wordRow(w, i) {
     <td class="wt-known"><button class="wt-chk ${k ? 'on' : ''}" data-act="toggleKnown" data-id="${w.id}" aria-pressed="${k}" title="${esc(T('cards.known'))}">${I.check}</button></td>
   </tr>`;
 }
+/* searching looks in every term, whatever the range (but not outside a lesson's own list) */
+const listRange = () => S.query.trim() && !S.route.scope ? 'all' : curRange();
 function wordListHTML() {
-  const ws = words().filter(w => matches(w, S.query));
-  if (!ws.length) return `<p class="muted empty-line">${H('words.none')}</p>`;
-  const secs = wordSections(ws).filter(x => x.words.length);
+  const f = S.settings.wordKnown || 'all', q = S.query.trim();
+  const ws = wordsIn(listRange()).filter(w => matches(w, q) && (f === 'all' || !!S.progress.known[w.id] === (f === 'known')));
+  const head = `<p class="wl-found" aria-live="polite">${H('words.found', { n: ws.length })}${q && !S.route.scope && curRange() !== 'all' ? ` <span class="muted">· ${H('words.searchAll')}</span>` : ''}</p>`;
+  if (!ws.length) return head + `<p class="muted empty-line">${H('words.none')}</p>`;
+  if (q) {   /* while searching: one list, name matches first */
+    const rk = new Map(ws.map(w => [w.id, hitRank(w, q)]));
+    const one = [{ title: '', words: ws.map((w, k) => [w, k]).sort((a, b) => rk.get(a[0].id) - rk.get(b[0].id) || a[1] - b[1]).map(x => x[0]) }];
+    return head + (S.settings.wordView === 'cards' ? `<div class="wgrid">${one[0].words.map(wordCard).join('')}</div>` : tableHTML(one));
+  }
+  const secs = wordSections(ws, listRange()).filter(x => x.words.length);
+  if (S.settings.wordView === 'cards') return head + secs.map(x => `<section class="grp" style="--gc:${x.g ? `var(--g-${x.g.id})` : 'var(--accent)'}">${x.title ? `<h2>${x.title}</h2>` : ''}
+      <div class="wgrid">${x.words.map(wordCard).join('')}</div></section>`).join('');
+  return head + tableHTML(secs);
+}
+function tableHTML(secs) {
   if (S.settings.wordView === 'cards') return secs.map(x => `<section class="grp" style="--gc:${x.g ? `var(--g-${x.g.id})` : 'var(--accent)'}">${x.title ? `<h2>${x.title}</h2>` : ''}
       <div class="wgrid">${x.words.map(wordCard).join('')}</div></section>`).join('');
   let n = 0;
@@ -672,8 +711,9 @@ function wordListHTML() {
 function wordsHTML() {
   const seg = (k, v, key, def) => `<label class="seg-i"><input type="radio" name="${k}" data-wset="${k}" value="${v}" ${(S.settings[k] || def) === v ? 'checked' : ''}><span>${H(key)}</span></label>`;
   return `<main class="wrap">${pageHead('nav.words')}
+    <div class="wl-sbar"><label class="search wl-search">${I.search}<input id="search" type="search" value="${esc(S.query)}" placeholder="${esc(T('words.searchPh'))}" aria-label="${esc(T('words.search'))}" enterkeyhint="search" autocomplete="off"></label></div>
     <div class="wl-ctl">
-      <label class="search">${I.search}<input id="search" type="search" value="${esc(S.query)}" placeholder="${esc(T('words.search'))}" aria-label="${esc(T('words.search'))}"></label>
+      <div class="seg small-seg" role="group" aria-label="${esc(T('words.fLabel'))}">${seg('wordKnown', 'all', 'cards.all', 'all')}${seg('wordKnown', 'new', 'words.fNew', 'all')}${seg('wordKnown', 'known', 'words.fKnown', 'all')}</div>
       <div class="seg small-seg" role="group" aria-label="${esc(T('words.view'))}">${seg('wordView', 'table', 'words.viewTable', 'table')}${seg('wordView', 'cards', 'words.viewCards', 'table')}</div>
       ${S.route.scope ? '' : `<div class="seg small-seg" role="group" aria-label="${esc(T('words.order'))}">${seg('wordOrder', 'lesson', 'words.byLesson', 'lesson')}${seg('wordOrder', 'group', 'words.byGroup', 'lesson')}${seg('wordOrder', 'kana', 'words.byKana', 'lesson')}</div>`}
       <button class="btn btn-ghost btn-sm" data-act="printWords">${I.print}${H('words.print')}</button>
@@ -766,6 +806,9 @@ function scheduleAuto() {
 /* one question: the box above the options, and the text of one option (shown = the answer is known) */
 function qBox(q) {
   const w = WORD_BY_ID[q.id];
+  /* the teacher's own wording (a test from the written test builder), and the textbook's questions */
+  if (q.qt) return `<div class="qbox"><p class="desc">${esc(q.qt)}</p></div>`;
+  if (q.type === 'ck') return `<div class="qbox"><p class="desc">${unlinkT(bi(ckKey(q.ck) + 'q'))}</p></div>`;
   return {
     s2t: () => `<div class="qbox scene">${I.scene}<p class="desc">${bi('s.' + q.scene)}</p></div>`,
     fact: () => `<div class="qbox scene">${I.hash}<p class="desc">${bi('f.' + q.fact)}</p></div>`,
@@ -778,6 +821,7 @@ function qBox(q) {
   }[q.type]();
 }
 function qOpt(q, v, shown) {
+  if (q.type === 'ck') return `<span>${unlinkT(bi(ckKey(q.ck) + v))}</span>`;
   const f = q.fact && FACT_BY_ID[q.fact];
   if (q.type === 'fact') return `<span class="fact-opt">${choiceHTML(f.opts[+v], T)}</span>`;
     const o = WORD_BY_ID[v];
@@ -836,6 +880,7 @@ function quizHTML() {
       ${q.type === 't2d' || q.type === 'd2t' && ok ? '' : `<p>${bi(`w.${w.id}.desc`)}</p>`}
       ${q.type === 'tip2t' ? '' : `<p class="tip"><b>${H('words.tip')}</b>${bi(`w.${w.id}.tip`)}</p>`}
       ${w.demo ? `<a class="linkbtn" href="#/demos/${w.demo}">${I.play} ${H('words.seeDemo')}</a>` : ''}
+      ${!ok && vsLinksOf(w.id).length ? `<p class="fb-vs"><b>${H('map.compare')}</b>${vsLinksOf(w.id).map(id => `<button class="mp-chip" style="--gc:var(--g-${WORD_BY_ID[id].group})" data-act="termPop" data-id="${id}"><span lang="ja">${esc(WORD_BY_ID[id].term)}</span></button>`).join('')}<button class="linkbtn" data-act="mapGo" data-id="${w.id}">${I.list}${H('map.seeLinks')}</button></p>` : ''}
       <button class="btn btn-primary" data-act="quizNext" id="next-btn">${H(Q.i < Q.list.length - 1 ? 'btn.next' : 'btn.results')}${I.next}</button></div>` : ''}
   </main>`;
 }
@@ -995,6 +1040,9 @@ function lessonTextReady(n) {
   return false;
 }
 /* lessons that can be opened: an explanation is written, or the lesson has words */
+/* a check question answered in class is sent, so the teacher sees how often it is answered right (written test builder) */
+/* only the lessons' own check questions are recorded (the help page's, like bin.1, are not) */
+function logCheck(id, o) { if (S.cls && BE.enabled && /^\d+\./.test(id)) BE.logAttempt({ class_id: S.cls.id, word: 'ls' + id.split('.')[0], qid: 'c:' + id, kind: 'check', choice: o, ok: o === 'a' }); }
 const LESSON_NAV = LESSONS.filter(n => hasPage(n) || wordsIn('lesson-' + n).length);
 const navPrev = n => LESSON_NAV.filter(x => x < n).pop(), navNext = n => LESSON_NAV.find(x => x > n);
 /* the top of every lesson tab: where we are, the lesson's title, the tabs, the way to the lesson before / after */
@@ -1037,6 +1085,7 @@ function practiceHTML() {
     <div class="dr-modes">${[['cards', I.cards, 'nav.cards'], ['quiz', I.quiz, 'nav.quiz'], ['sort', I.sort, 'nav.sort'], ['words', I.list, 'drill.list']].map(([to, icon, key]) => `<button class="btn btn-ghost btn-sm" data-act="setGo" data-r="${r}" data-to="${to}">${icon}${H(key)}</button>`).join('')}</div></section>`;
   return `<main class="wrap narrow drill"><div class="page-head"><div><h1 class="page-title">${H('nav.drill')}</h1><p class="muted">${bi('drill.sub')}</p></div></div>
     <a class="lp-rev big card ${due ? '' : 'none'}" href="#/review"><span class="mode-icon">${I.repeat}</span><span><b>${H(due ? 'learn.reviewN' : 'learn.reviewNone', { n: due })}</b><span class="muted small">${due ? H('learn.reviewMin', { m: Math.max(1, Math.ceil(due / 5)) }) + ' · ' : ''}${bi('review.sub')}</span></span>${I.next}</a>
+    <a class="card mode mp-entry" href="#/map"><span class="mode-icon">${I.list}</span><span><b>${H('map.title')}</b><span class="muted">${bi('map.openSub')}</span></span>${I.next}</a>
     <section class="modes modes-2">
       <a class="card mode" href="#/drill"><span class="mode-icon mono txt-ic">01</span><span><b>${H('dr.title')}</b><span class="muted">${bi('dr.modeSub')}</span></span>${I.next}</a>
       <a class="card mode" href="#/help"><span class="mode-icon">${I.bulb}</span><span><b>${H('help.title')}</b><span class="muted">${bi('help.cardSub')}</span></span>${I.next}</a>
@@ -1061,6 +1110,7 @@ function meHTML() {
     <h2 class="sec-title">${H('me.more')}</h2>
     <section class="modes modes-2">
       <button class="card mode" data-act="settings"><span class="mode-icon">${I.gear}</span><span><b>${H('set.title')}</b><span class="muted">${H('me.setSub')}</span></span>${I.next}</button>
+      <a class="card mode" href="#/map"><span class="mode-icon">${I.list}</span><span><b>${H('map.title')}</b><span class="muted">${bi('map.openSub')}</span></span>${I.next}</a>
       <a class="card mode" href="#/words"><span class="mode-icon">${I.list}</span><span><b>${H('nav.words')}</b><span class="muted">${bi('mode.words')}</span></span>${I.next}</a>
       <a class="card mode" href="#/demos/${DEMOS[0]}"><span class="mode-icon">${I.play}</span><span><b>${H('nav.demos')}</b><span class="muted">${bi('mode.demos')}</span></span>${I.next}</a>
       <a class="card mode" href="#/roadmap"><span class="mode-icon">${I.flag}</span><span><b>${H('nav.roadmap')}</b><span class="muted">${bi('rd.homeSub')}</span></span>${I.next}</a>
@@ -1272,8 +1322,9 @@ function termPop(id) {
   modal(`<div class="modal-head"><h2 class="term-row">${termHTML(w)}${speakBtn(w)}</h2><button class="icon-btn" data-act="closeModal" aria-label="${esc(T('btn.close'))}">${I.x}</button></div>
     <div class="modal-body">${w.full === w.en ? '' : enName(w)}${localName(w)} ${groupTag(GROUP_BY_ID[w.group])}
       ${fullHTML(w)}
-      <p class="desc">${autoLink(bi(`w.${w.id}.desc`), [w.id])}</p><p class="tip"><b>${H('words.tip')}</b>${autoLink(bi(`w.${w.id}.tip`), [w.id])}</p>
+      <p class="desc">${autoLink(bi(`w.${w.id}.desc`), [w.id])}</p>${factsHTML(w.id)}<p class="tip"><b>${H('words.tip')}</b>${autoLink(bi(`w.${w.id}.tip`), [w.id])}</p>
       ${w.lesson && hasPage(w.lesson) && !(S.route.view === 'lesson' && S.route.n === w.lesson) ? `<p><a href="#/lesson/${w.lesson}" data-act="goLesson" data-n="${w.lesson}">${I.book}${H('range.lesson', { n: w.lesson })} ${H('lesson.' + w.lesson)}</a></p>` : ''}
+      <p><button class="btn btn-ghost btn-sm" data-act="mapGo" data-id="${w.id}">${I.list}${H('map.seeLinks')}</button></p>
     </div>`);
 }
 
@@ -1324,7 +1375,7 @@ const actions = {
   },
   cardsReset() { words().forEach(w => delete S.progress.known[w.id]); save(); S.cards.i = 0; render(); },
   termPop(el) { termPop(el.dataset.id); },
-  checkPick(el) { const m = checkMap(); m[el.dataset.id] = el.dataset.o; Store.set('netw.checks', m); pushSoon(); const y = window.scrollY; render(); window.scrollTo(0, y); },
+  checkPick(el) { const m = checkMap(); m[el.dataset.id] = el.dataset.o; Store.set('netw.checks', m); pushSoon(); logCheck(el.dataset.id, el.dataset.o); const y = window.scrollY; render(); window.scrollTo(0, y); },
   checkReset(el) { const m = checkMap(), n = el.dataset.n; Object.keys(m).forEach(k => { if (k.split('.')[0] === n) delete m[k]; }); Store.set('netw.checks', m); const y = window.scrollY; render(); window.scrollTo(0, y); },
   figZoom(el) { figZoom(el.closest('figure')); },
   copyCmd(el) { const c = el.dataset.cmd; const ok = () => toast(T('rd.copied')); if (navigator.clipboard) navigator.clipboard.writeText(c).then(ok, () => {}); },
@@ -1384,7 +1435,8 @@ const actions = {
     S.progress = { known: {}, review: {}, stats: {} }; save(); closeModal(); render();
   }
 };
-installSwipe({ S, H, T, bi, esc, I, Store, LESSON_PAGES, FIGURES, CHAPTERS, WORD_BY_ID, figLabels, autoLink, linkTerms, lessonWords, termHTML, enNameB, localName, boldInitials, speakBtn, recordAnswer, save, pushSoon: () => pushSoon(), markRead, navNext, hasPage, lessonTextReady, checkMap, actions });
+installMap({ S, H, T, L, th, bi, esc, I, Store, WORD_BY_ID, CHAPTERS, termHTML, enNameB, localName, shuffle, render, actions, closeModal });
+installSwipe({ miniMapHTML, placesHTML, logCheck, S, H, T, bi, esc, I, Store, LESSON_PAGES, FIGURES, CHAPTERS, WORD_BY_ID, figLabels, autoLink, linkTerms, lessonWords, termHTML, enNameB, localName, boldInitials, speakBtn, recordAnswer, save, pushSoon: () => pushSoon(), markRead, navNext, hasPage, lessonTextReady, checkMap, actions });
 installBattle({ S, H, T, bi, esc, I, qBox, qOpt, now, BE, Store, render, toast, actions, rangeLabel, record: (id, ok) => { recordAnswer(S.progress, id, ok, false); save(); } });
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
