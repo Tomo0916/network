@@ -526,6 +526,38 @@ Object.assign(FIGURES, {
       ${txt(350, 168, T('fg.andRule'), 'small')}
     </svg>`;
   },
+  /* help page: binary is the sum of the weights of the 1-bits (192 = 128 + 64) */
+  placeValue(T) {
+    const W = [128, 64, 32, 16, 8, 4, 2, 1], b = bin8(192), x0 = 75, cw = 46;
+    return `${svgOpen(470, 170, T('fg.placeValueAlt'))}
+      ${txt(x0 - 10, 34, T('fg.weight'), 'small b', 'end')}${W.map((w, i) => txt(x0 + cw * i + cw / 2, 34, String(w), 'small mono b')).join('')}
+      ${txt(x0 - 10, 70, T('fg.binary'), 'small b', 'end')}${cells(x0, 46, 38, [...b].map(c => ({ w: cw, label: c, cls: (c === '1' ? 'c1' : 'c0') + ' bit' })))}
+      ${arrow(x0 + cw / 2, 90, x0 + cw / 2, 112)}${arrow(x0 + cw * 1.5, 90, x0 + cw * 1.5, 112)}
+      ${txt(x0 + cw, 134, '128 + 64 = 192', 'mono b accent', 'start')}
+      ${txt(x0 - 10, 162, T('fg.decimal'), 'small b', 'end')}${txt(x0, 162, '192', 'mono b', 'start')}
+    </svg>`;
+  },
+  /* help page: decimal to binary — take the weights away from the largest (200 = 128 + 64 + 8) */
+  decToBin(T) {
+    const W = [128, 64, 32, 16, 8, 4, 2, 1], b = bin8(200), x0 = 75, cw = 46;
+    const steps = ['200 − 128 = 72', '72 − 64 = 8', '8 − 8 = 0'];
+    return `${svgOpen(470, 196, T('fg.decToBinAlt'))}
+      ${steps.map((s, i) => txt(20, 26 + i * 24, s, 'mono small', 'start')).join('')}
+      ${txt(250, 50, '→ 128 · 64 · 8', 'mono small b accent', 'start')}
+      ${txt(x0 - 10, 110, T('fg.weight'), 'small b', 'end')}${W.map((w, i) => txt(x0 + cw * i + cw / 2, 110, String(w), 'small mono b')).join('')}
+      ${txt(x0 - 10, 146, T('fg.binary'), 'small b', 'end')}${cells(x0, 122, 38, [...b].map(c => ({ w: cw, label: c, cls: (c === '1' ? 'c1' : 'c0') + ' bit' })))}
+      ${txt(x0, 186, '200 = 11001000', 'mono b', 'start')}
+    </svg>`;
+  },
+  /* help page: a number of a subnet mask has its 1-bits packed to the left, so only 9 values exist */
+  maskOctets(T) {
+    const V = [0, 128, 192, 224, 240, 248, 252, 254, 255], rh = 24, y0 = 40;
+    return `${svgOpen(470, y0 + V.length * rh + 10, T('fg.maskOctetsAlt'))}
+      ${txt(150, 26, T('fg.binary'), 'small b')}${txt(320, 26, T('fg.decimal'), 'small b')}${txt(420, 26, T('fg.onesCol'), 'small b')}
+      ${V.map((v, i) => { const y = y0 + i * rh, b = bin8(v);
+        return `${cells(54, y, rh - 4, [...b].map(c => ({ w: 24, label: c, cls: (c === '1' ? 'c1' : 'c0') + ' bit tiny' })))}${txt(320, y + 15, String(v), 'mono b')}${txt(420, y + 15, String(i), 'mono small')}`; }).join('')}
+    </svg>`;
+  },
   /* L24: classes waste addresses */
   classWaste(T) {
     return `${svgOpen(470, 190, T('fg.classWasteAlt'))}

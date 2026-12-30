@@ -2,7 +2,7 @@
 export default {
   "ls.21.lead": "[[ipaddress:Địa chỉ IP]] là con số phân biệt các thiết bị trong liên mạng. Ở đây ta xem cách viết địa chỉ IPv4 và nội dung của nó.",
   "ls.21.h1": "32 bit chia làm 4 phần",
-  "ls.21.p1": "Địa chỉ IPv4 dài 32 bit. 32 số 0 và 1 rất khó đọc, nên ta chia thành 4 nhóm 8 bit, viết mỗi nhóm bằng số thập phân và nối bằng dấu chấm. 8 bit biểu diễn được từ 0 đến 255, nên mỗi số đều nằm trong khoảng 0–255.",
+  "ls.21.p1": "Địa chỉ IPv4 dài 32 bit. 32 số 0 và 1 rất khó đọc, nên ta chia thành bốn nhóm 8 bit, viết mỗi nhóm bằng số thập phân và nối bằng dấu chấm. 8 bit biểu diễn được các số từ 0 (00000000) đến 255 (11111111), nên mỗi số trong bốn số đều nằm trong khoảng 0 đến 255. Trang trợ giúp hướng dẫn từng bước cách đổi nhị phân sang thập phân.",
   "ls.21.cap1": "Viết 192.168.1.10 ở dạng nhị phân sẽ được 4 nhóm 8 bit.",
   "ls.21.h2": "Phần mạng và phần host",
   "ls.21.p2": "Địa chỉ IP chia làm hai phần trước và sau. Phần trước là [[netpart:phần mạng]], cho biết mạng nào. Phần sau là [[hostpart:phần host]], cho biết thiết bị nào trong mạng đó. Các thiết bị cùng mạng có phần mạng giống nhau.",

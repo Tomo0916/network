@@ -2,7 +2,7 @@
 export default {
   "ls.21.lead": "Une [[ipaddress:adresse IP]] est un numéro qui distingue les appareils dans un interréseau. Voyons comment s'écrit une adresse IPv4 et ce qu'elle contient.",
   "ls.21.h1": "32 bits en quatre parties",
-  "ls.21.p1": "Une adresse IPv4 fait 32 bits. Trente-deux 0 et 1 sont difficiles à lire ; on les coupe donc en quatre groupes de 8 bits, on écrit chaque groupe en décimal et on les relie par des points. Avec 8 bits on peut écrire de 0 à 255 ; chaque nombre est donc entre 0 et 255.",
+  "ls.21.p1": "Une adresse IPv4 fait 32 bits. Trente-deux 0 et 1 sont difficiles à lire ; on les coupe donc en quatre groupes de 8 bits, on écrit chaque groupe en décimal et on les relie par des points. Avec 8 bits, on peut écrire les nombres de 0 (00000000) à 255 (11111111) ; chacun des quatre nombres est donc entre 0 et 255. La page d'aide explique pas à pas comment passer du binaire au décimal.",
   "ls.21.cap1": "En binaire, 192.168.1.10 donne quatre groupes de 8 bits.",
   "ls.21.h2": "Partie réseau et partie hôte",
   "ls.21.p2": "Une adresse IP a deux parties. La partie avant est la [[netpart:partie réseau]] : elle indique quel réseau. La partie arrière est la [[hostpart:partie hôte]] : elle indique quel appareil dans ce réseau. Les appareils d'un même réseau ont la même partie réseau.",

@@ -5,7 +5,7 @@ export default {
   "ls.22.p1": "With [[ipclass:IP address classes]], the first number decides the length of the network part. In class A the first 8 bits are the network part, in class B the first 16 bits, and in class C the first 24 bits. Class A is for large networks, and class C is for small ones.",
   "ls.22.cap1": "The lengths of the network part and host part in classes A, B and C, and the range of the first number.",
   "ls.22.h2": "Host part all 0s or all 1s",
-  "ls.22.p2": "The address whose host part bits are all 0 is the [[netaddr:network address]]; it stands for the network itself. The address with all 1s is the [[bcastaddr:broadcast address]]; it is used to send to everyone in the network. These two cannot be given to devices, so the number you can use is the number of host part patterns minus 2.",
+  "ls.22.p2": "The address whose host part bits are all 0 is the [[netaddr:network address]]; it stands for the network itself. The address with all 1s is the [[bcastaddr:broadcast address]]; it is used to send to everyone in the network. For example, in the network 192.168.1.0 to 192.168.1.255, 192.168.1.0 is the network address and 192.168.1.255 is the broadcast address. These two cannot be given to devices, so devices can use 1 to 254: 254 addresses.",
   "ls.22.cap2": "The network 192.168.1.0–255. Devices can use 1–254: 254 addresses.",
   "ls.22.h3": "An address for yourself",
   "ls.22.p3": "Addresses starting with 127 are [[loopback:loopback addresses]]; they mean the device itself. 127.0.0.1 is the most common. Data sent to this address does not go out to the network but comes back to you, so it is handy for testing programs on your own computer.",

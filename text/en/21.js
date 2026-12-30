@@ -2,7 +2,7 @@
 export default {
   "ls.21.lead": "An [[ipaddress:IP address]] is a number that tells devices apart in an internetwork. Here we look at how IPv4 addresses are written and what is inside them.",
   "ls.21.h1": "32 bits in four parts",
-  "ls.21.p1": "An IPv4 address is 32 bits. Thirty-two 0s and 1s are hard for people to read, so we split them into four groups of 8 bits, write each group as a decimal number, and join them with dots. 8 bits can show the numbers 0 to 255, so each of the four numbers is between 0 and 255.",
+  "ls.21.p1": "An IPv4 address is 32 bits. Thirty-two 0s and 1s are hard for people to read, so we split them into four groups of 8 bits, write each group as a decimal number, and join them with dots. 8 bits can show the numbers 0 (00000000) to 255 (11111111), so each of the four numbers is between 0 and 255. The help page goes through changing binary to decimal step by step.",
   "ls.21.cap1": "Written in binary, 192.168.1.10 becomes four groups of 8 bits.",
   "ls.21.h2": "Network part and host part",
   "ls.21.p2": "An IP address has two parts, a front part and a back part. The front part is the [[netpart:network part]]; it shows which network. The back part is the [[hostpart:host part]]; it shows which device in that network. Devices in the same network have the same network part.",

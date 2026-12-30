@@ -27,6 +27,7 @@ const { SCENES } = await imp('js/scenes.js');
 const { FACTS, factKeys } = await imp('js/facts.js');
 const { makeQuiz, poolSize } = await imp('js/quiz.js');
 const { LESSON_PAGES, lessonKeys, termRefs } = await imp('js/lessons.js');
+const { drillKeys } = await imp('js/drill.js');
 const WORD_BY_ID = Object.fromEntries(WORDS.map(w => [w.id, w]));
 
 let errors = 0, warnings = 0;
@@ -146,6 +147,8 @@ LAYERS.forEach(l => used.add('layer.' + l));
 DEMOS.forEach(d => used.add('demo.' + d));
 for (let i = 0; i < 6; i++) used.add('dm.cs' + i);
 lessonKeys().forEach(k => used.add(k));
+drillKeys().forEach(k => used.add(k));
+['bin', 'mask', 'addr', 'mix'].forEach(s => { used.add('dr.set.' + s); used.add('dr.set.' + s + 'Sub'); });
 for (const n of Object.keys(LESSON_PAGES)) used.add('lesson.' + n);
 /* the quiz battle: keys made from parts */
 { const B = await imp('js/battle.js'), A = await imp('js/battle-art.js');

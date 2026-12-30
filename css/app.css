@@ -1221,6 +1221,46 @@ svg tspan.ftr { font-size: .74em; font-weight: 500; fill-opacity: .78; font-fami
 .live-tbl tr.idle th.nm .seen { color: var(--bad); }
 .live-tbl tr.idle-sep td { text-align: left; font-size: .75rem; color: var(--ink-2); background: var(--surface-2); padding: 4px 8px; }
 
+/* ---------- binary lamps (demo "bits", drill) ---------- */
+.bits-stage { padding: 18px 14px; display: grid; gap: 8px; justify-items: center; }
+.bits-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 30rem; }
+.bits-w span { text-align: center; font-size: .8rem; font-weight: 700; color: var(--ink-2); }
+.bits-lamp { aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--line-2); background: var(--surface-2); color: var(--ink-3); font-size: 1.4rem; font-weight: 800; cursor: pointer; padding: 0; }
+.bits-lamp.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 0 0 4px var(--accent-soft); }
+.bits-lamp:disabled { cursor: default; }
+.bits-eq { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; min-height: 2.4rem; }
+.bits-sum { color: var(--ink-2); font-size: 1rem; }
+.bits-dec { font-size: 2rem; font-weight: 800; color: var(--accent); }
+.bits-stage.pulse .bits-dec { animation: snpop .45s ease; }
+.bits-in { width: 5.5em; font-size: 1.05rem; padding: 6px 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .bits-stage.pulse .bits-dec { animation: none; } }
+@media (max-width: 640px) { .bits-row { gap: 4px; } .bits-lamp { font-size: 1.1rem; border-radius: 9px; } .bits-w span { font-size: .7rem; } }
+
+/* ---------- help page card (lessons 21–24, contents, drill) ---------- */
+.help-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 14px; align-items: center; padding: 14px 16px; margin: 14px 0 18px; border-left: 6px solid var(--g-subnet, var(--accent)); }
+.lsn .help-card { max-width: 46rem; }
+.help-body { display: grid; gap: 2px; }
+.help-btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (min-width: 720px) { .help-card { grid-template-columns: auto minmax(0, 1fr) auto; } .help-btns { grid-column: auto; } }
+.help-for { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; }
+.mode-icon.txt-ic { font-weight: 800; font-size: .95rem; }
+
+/* ---------- drill ---------- */
+.dr-best { margin-top: 6px; display: inline-flex; }
+.dr-q { text-align: center; }
+.dr-prompt { font-size: 1.15rem; line-height: 1.8; }
+.dr-prompt .nb, .dr-x .nb { font-weight: 800; white-space: nowrap; }
+.dr-prompt .nb { color: var(--accent); }
+.dr-num { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.dr-num input { width: 8em; font-size: 1.6rem; text-align: center; padding: 8px 10px; border: 2px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.dr-num input:focus { outline: none; border-color: var(--accent); }
+.dr-bits { display: grid; gap: 8px; justify-items: center; }
+.dr-bits.ok .bits-lamp.on { background: var(--ok); border-color: var(--ok); }
+.dr-bits.ng .bits-lamp.on { background: var(--bad); border-color: var(--bad); }
+.dr-bits .row-btns { justify-content: center; }
+.dr-how { margin: 4px 0 0; font-size: .95rem; }
+.dr-x { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; line-height: 1.7; align-self: stretch; }
+.dr-x .bi, .dr-prompt .bi { display: block; font-size: .88em; color: var(--ink-2); }
 /* ---------- quiz battle (battle-st.js · battle-tc.js) ---------- */
 .bt-banner { background: #8e4ec6; }
 .bt-page .bt-wait { text-align: center; display: grid; gap: 12px; justify-items: center; }

@@ -359,5 +359,12 @@ export default {
   "fg.nEthernet": "Ethernet",
   "fg.nRouter": "Router",
   "fg.nSwitch": "Switch",
-  "fg.nHub": "Hub"
+  "fg.nHub": "Hub",
+  "fg.placeValueAlt": "Bobot 8 bit dari kiri adalah 128, 64, 32, 16, 8, 4, 2, dan 1. Pada 11000000 tempat 128 dan 64 bernilai 1: 128 + 64 = 192.",
+  "fg.decToBinAlt": "200 dikurangi 128, 64, dan 8 berturut-turut sampai menjadi 0. Tempat-tempat itu bernilai 1: 11001000.",
+  "fg.maskOctetsAlt": "Bilangan 8 bit dengan satu angka 1 bertambah dari kiri setiap kali: 0, 128, 192, 224, 240, 248, 252, 254, 255.",
+  "fg.weight": "Bobot",
+  "fg.binary": "Biner",
+  "fg.decimal": "Desimal",
+  "fg.onesCol": "Jumlah 1",
 };

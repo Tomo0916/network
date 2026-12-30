@@ -160,10 +160,12 @@ const ckNo = r => { const [n, i] = r.split('.'); if (i[0] !== 'e') return +i; co
 const LV_TEXT = ['1112', '2221', '1311', '1222', '1211', '2222', '1211', '1212', '1211', '1211', '2112', '2122', '2321', '1112', '1111',
   '2211', '2312', '2112', '1211', '1212', '1211', '1111', '3123', '1232', '1121', '1113', '1312', '2322', '2112', '2322', '1112',
   '1111', '1112', '1121', '2213', '1221', '1211', '2121', '1211', '1122', '3212', '1112', '1112', '1312'];
+/* a third check question (lessons 23 and 24 have one; LV_TEXT holds Q1, Q2, e1, e2): both ask for a calculation, so 使う */
+const LV_MORE = { '23.3': 3, '24.3': 3 };
 const chOfWord = id => { const w = WORD_BY_ID[id]; const c = w && CHAPTERS.find(x => w.lesson >= x.from && w.lesson <= x.to); return c ? c.n : 1; };
 /** 1 easy · 2 normal · 3 hard */
 function levelOf(kind, ref) {
-  if (kind === 'check') { const [n, i] = ref.split('.'), k = i[0] === 'e' ? 1 + +i.slice(1) : +i - 1; return +((LV_TEXT[n - 1] || '')[k] || 2); }
+  if (kind === 'check') { if (LV_MORE[ref]) return LV_MORE[ref]; const [n, i] = ref.split('.'), k = i[0] === 'e' ? 1 + +i.slice(1) : +i - 1; return +((LV_TEXT[n - 1] || '')[k] || 2); }
   if (kind === 'choice' || kind === 'desc' || kind === 'write') return 1;
   if (kind === 'scene') return 3;
   if (kind === 'fact') return (FACT_BY_ID[ref] || { opts: [] }).opts.some(o => o && o.seq) ? 2 : 1;
